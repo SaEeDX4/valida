@@ -1,0 +1,13 @@
+# Normalise line endings: text files are stored with LF.
+* text=auto eol=lf
+
+# Binary assets — never diff or merge as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.zip binary

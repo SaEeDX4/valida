@@ -83,3 +83,14 @@ desktop.ini
 .vite/
 .cache/
 .npm/
+
+# ---------------------------------------------------------------------------
+# Repository tidy-up additions: Python tooling caches, and a blanket rule
+# for environment files. Real .env files are never committed; the example
+# files ARE committed and stay visible through the exceptions below.
+# ---------------------------------------------------------------------------
+__pycache__/
+*.pyc
+.env.*
+!.env.example
+!.env.*.example

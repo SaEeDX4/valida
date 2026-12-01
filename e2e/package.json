@@ -1,6 +1,6 @@
 {
   "name": "valida-e2e",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Valida critical browser E2E (Doc 17 sections 197-214; Doc 18 section 161): a production frontend build, the real Express backend, a disposable MongoDB database, private local storage and a local SMTP test server.",

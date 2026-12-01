@@ -1,35 +1,17 @@
 # scripts/
 
-Controlled operational utilities.
+This directory is retained as a pointer. It holds no operational scripts.
 
-Declared in the canonical repository structure:
-- `07_TECHNICAL_ARCHITECTURE.md` section 13
-- `15_DEVOPS_DEPLOYMENT.md` section 18
-- `18_IMPLEMENTATION_ROADMAP.md` section 24
+The operational scripts live with the packages that own them:
 
-## Planned contents
-
-| Script | Purpose | Milestone |
-| --- | --- | --- |
-| Job provisioning utility | Create/update Job records without editing frontend source | B3 (Doc 18 section 109) |
-| Index check / apply | `db:indexes:check`, `db:indexes:apply` | B2 (Doc 18 section 102) |
-| Storage reconciliation | `ops:storage:reconcile` | Doc 15 section 928 area |
-| Development seed utilities | Synthetic local data only | B2/B3 |
+| Location | What lives there |
+| --- | --- |
+| `backend/scripts/` | The backend operator commands: Job provisioning, database index check/apply, identity, backup and restore, notifications, storage reconciliation, monitoring test events and the stage verification scripts (`verify-b2` … `verify-b7`). They are run through the `npm` scripts in `backend/package.json` (for example `npm run db:indexes:check`). |
+| `frontend/scripts/` | Build-time frontend tooling: the production quality-budget gate (`check-quality-budgets.mjs`, run as `npm run verify:budgets`) and the monitoring test-event helper. |
+| `ops/` | Operations tooling that is not part of either package: the CI audit gate (`ops/ci/`), the read-only review-host checker (`ops/review-host/`) and the résumé scanner image (`ops/scanner/`). |
 
 ## Rule
 
 Scripts must not become an uncontrolled shadow Admin system
 (`07_TECHNICAL_ARCHITECTURE.md` section 13). Anything that changes operational
 state must validate its input and respect the same business rules as the API.
-
-## Status
-
-No operational script exists yet; the planned utilities above arrive with
-Release B.
-
-Frontend build tooling is deliberately kept with the frontend package rather
-than here: the A6 quality budget gate is
-`frontend/scripts/check-quality-budgets.mjs`, run with
-`npm run verify:budgets` from `frontend/`. It measures the production build and
-changes no operational state, so it is not an operational utility in the sense
-of this directory.

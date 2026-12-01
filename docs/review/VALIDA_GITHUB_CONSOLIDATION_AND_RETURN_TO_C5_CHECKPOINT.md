@@ -8,7 +8,7 @@
 | Accepted implementation | **`2193433aff2f8b4aa6d5aae5ab7d1ae0cee2d200`**, C4, owner-accepted (tree `a879201c2985cd9d1e98f8432bc8e4e0327f39e2`) |
 | Acceptance record | **`081e666be46701d45618522600ef57d427e7769f`**, whose parent is `2193433`. It adds [`OWNER_RECORD_2026-11-10_C4_ACCEPTANCE.md`](OWNER_RECORD_2026-11-10_C4_ACCEPTANCE.md) |
 | This checkpoint | The commit that adds this file, whose parent is `081e666`. A commit cannot contain its own SHA, so that SHA is recorded **outside** the repository, in the external audit manifest and the consolidation handoff |
-| Repository | `https://github.com/SaEeDX4/valida.git` (public; default branch `main`) |
+| Repository | `https://github.com/[owner]/valida.git` (public; default branch `main`) |
 
 ## 1. The return baseline
 

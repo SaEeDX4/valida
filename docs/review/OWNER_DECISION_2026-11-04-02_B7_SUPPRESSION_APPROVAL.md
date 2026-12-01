@@ -4,7 +4,7 @@
 | --- | --- |
 | Identifier | **OD-2026-11-04-02**. This is the next free identifier after OD-2026-11-04-01, the B6 acceptance and B7 handoff. No existing identifier is reused. |
 | Date | 2026-11-04 |
-| Decided by | The owner (the owner), relayed in the B7 authorisation message of 2026-11-04 |
+| Decided by | The owner, relayed in the B7 authorisation message of 2026-11-04 |
 | Applies to | [`RECIPIENT_SUPPRESSION_DESIGN.md`](../architecture/RECIPIENT_SUPPRESSION_DESIGN.md) **rev 8** and [`B7_SUPPRESSION_DECISION_PROPOSAL.md`](B7_SUPPRESSION_DECISION_PROPOSAL.md) (decisions S1–S6) |
 | Checkpoint | B6 accepted and published at `2b00a6288ae8c1037dfa972c56c45ec94816e44d` (not reopened). Local `b7-work` at `6b8e9ca802d8f40acde97a30989ada166b697005` holds design rev 8. |
 

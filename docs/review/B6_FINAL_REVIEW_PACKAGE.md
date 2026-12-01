@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Milestone | Release B → **B6 — Notification Integration** (Doc 18 §§133–138); next: B7 (§§139–143) |
-| Build | **`b6-3`** — runtime unchanged since r6 (`templates.js` `46d0df76…57a3a9`, `emailLogo.js` `b52996c7…e2dc`, masthead `ac67a2cb…ea3b`); baseline GitHub `SaEeDX4/valida` `ec15048980c9e3e8134de4b3d7eeadc89b1aef96` |
+| Build | **`b6-3`** — runtime unchanged since r6 (`templates.js` `46d0df76…57a3a9`, `emailLogo.js` `b52996c7…e2dc`, masthead `ac67a2cb…ea3b`); baseline GitHub `[owner]/valida` `ec15048980c9e3e8134de4b3d7eeadc89b1aef96` |
 | Supersedes | [`B6_ACCEPTANCE_PACKAGE_R10.md`](B6_ACCEPTANCE_PACKAGE_R10.md) (kept as history) |
 | r12 scope | Records and publication only: B6-2 approved and the test configuration cleanup confirmed ([OD-2026-11-03-01](OWNER_DECISION_2026-11-03-01_B6_BOUNCE_PROCEDURE_APPROVAL.md)); evidence provenance corrected — the received Outlook screenshots are Outlook **classic** (B-OC), both Gmail web messages have rendering screenshots, GPT's inspection of the received Gmail acknowledgement, the approved R1 assignment as fact ([OR-2026-11-03-01 §7](OWNER_RECORD_2026-11-03_B6_R1_LIVE_RUNS.md)); Stage 3 reconciled requirement by requirement ([checklist §0](B6_ACCEPTANCE_CHECKLIST.md)); one documentation commit on top of the GPT-verified r11 commit. r11 scope is kept in the r11 package. **No code, test, asset or evidence file changed; no test rerun; no email; nothing pushed** |
 | Labels | SOURCE / TEST / SIMULATION / **CLAUDE-INSPECTED** / **GPT-INSPECTED** / **PASTED, GPT-REVIEWED** / **OWNER-REPORTED** — never interchangeable ([OR-2026-11-03-01 §7.1](OWNER_RECORD_2026-11-03_B6_R1_LIVE_RUNS.md)) |
@@ -71,8 +71,8 @@ Reconciled requirement by requirement in [checklist §0.2](B6_ACCEPTANCE_CHECKLI
 | Place | State |
 | --- | --- |
 | Claude's recovered working copy (private source of the review packages) | Branch `b6-recovered-r9-rev6` at `ec15048`; the B6 work is uncommitted there by design |
-| Claude's sandbox clone of `SaEeDX4/valida` | Branch **`b6-work`**: **two local commits** — `6da01e83958b3d886ca2518eb30382abcfde633d` (r11; GPT verified its 334 changes) and, on top of it, the r12 documentation commit, whose SHA is in the delivery note and the include-list header (a file cannot contain the hash of the commit that contains it). **Not pushed** |
-| GitHub (`SaEeDX4/valida`, **public**) | `main` = `ec15048`; **no `b6-work` branch** on the remote |
+| Claude's sandbox clone of `[owner]/valida` | Branch **`b6-work`**: **two local commits** — `6da01e83958b3d886ca2518eb30382abcfde633d` (r11; GPT verified its 334 changes) and, on top of it, the r12 documentation commit, whose SHA is in the delivery note and the include-list header (a file cannot contain the hash of the commit that contains it). **Not pushed** |
+| GitHub (`[owner]/valida`, **public**) | `main` = `ec15048`; **no `b6-work` branch** on the remote |
 | The owner's machines | Not touched by Claude |
 
 **Publication** ([`B6_PUBLICATION_MANIFEST.md`](B6_PUBLICATION_MANIFEST.md)): reviewed code, tests, scripts and assets byte for byte; documentation byte for byte except **sanitized copies** where a personal workstation path or a masked personal mailbox address is replaced by a placeholder (rules P1–P3, each file listed with its original and published SHA-256). Withheld: the owner's screenshots and messages, output from the owner's machine and the live-run files (W1–W5). Not published because `.gitignore` excludes them: `*.log`. Private originals stay in the review packages and are cited by hash. A comment in `backend/src/server.js` naming an example path under the owner's workspace was already published in `main` at `ec15048`; B6 does not add it, and the code is left unchanged.

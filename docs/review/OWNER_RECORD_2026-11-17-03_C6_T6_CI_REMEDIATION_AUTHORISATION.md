@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-17 (America/Vancouver) |
-| Decided by | the owner (owner) |
+| Decided by | the owner |
 | Source | The owner's instruction "Valida — consolidated local C6-T6 CI remediation" (2026-11-17), continuing from `e743e898a63fb64de59eb2f4b49203b07bec2667` on `c6-work` |
 | Recorded by | Claude, on the local branch `c6-work`. Nothing is pushed |
 | Governing | Doc 00 §5 (change control); Doc 13 §§133–134 (dependencies), §313; Doc 15 §7; Doc 17 (evidence); C6 plan r3 §6; the C6-T6 record and its correction 1 |

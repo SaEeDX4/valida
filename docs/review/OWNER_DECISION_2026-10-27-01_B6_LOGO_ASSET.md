@@ -4,7 +4,7 @@
 | --- | --- |
 | Decision ID | **OD-2026-10-27-01**, the next unused identifier. OD-2026-10-25-01, OD-2026-10-26-01, -02 and -03 are preserved unchanged. |
 | Date | **2026-10-27**, the owner's message at 04:32 (America/Vancouver) |
-| Decided by | the owner (owner), under Doc 00 §5 and Doc 18 §364 |
+| Decided by | the owner, under Doc 00 §5 and Doc 18 §364 |
 | Source | The owner's message in the Claude session, which begins "I approve the specific derived logo asset: valida-logo-email-316x72.candidate.png SHA-256: b8c541749d0869f2473cc3344e6de5e8ecea9813bb106feb1fc3531602c8341a" and states "I accept its existing black background as shown in the supplied previews." and "This approves the asset and its Stage 2 integration only." |
 | Resolves | The derived-logo checkpoint of OD-2026-10-26-03 (decision 4) |
 | Status | **B6 NOT ACCEPTED.** G-SUP **CLOSED**. G-COPY **PROPOSED, NOT APPROVED**. B7 not started; the body-discard issue **OPEN**. The real vacancy **DRAFT**. All independent gates remain in place. |

@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Packages (in the output folder, not in the repository) | `valida-B6-stage2-logo-r6-cumulative.zip` + `…-cumulative.manifest.sha256`; `…-r6-update.zip` + `…-update.manifest.sha256`; `…-r6-delta.zip` + `…-delta.manifest.sha256`; `…-r6-reconstruction-check.log`; `…-r6-SHA256SUMS.txt` (hashes of all of these) |
-| Baseline | GitHub `SaEeDX4/valida` @ `ec15048980c9e3e8134de4b3d7eeadc89b1aef96` |
+| Baseline | GitHub `[owner]/valida` @ `ec15048980c9e3e8134de4b3d7eeadc89b1aef96` |
 | Previous checkpoint | r5 cumulative `valida-B6-stage2-logo-r5-cumulative.zip`, SHA-256 `1d83969a65d33689eb2ca2ce05c49d0e3c70a0162bb6e2e77ded94472072ad44` |
 | Excluded from every package | `.env`, secrets, `node_modules`, `.git`, database files, runtime storage, real personal data |
 
@@ -21,7 +21,7 @@
 
 ```powershell
 # In an empty folder
-git clone https://github.com/SaEeDX4/valida.git valida-r6
+git clone https://github.com/[owner]/valida.git valida-r6
 cd valida-r6
 git checkout ec15048980c9e3e8134de4b3d7eeadc89b1aef96
 # Check the ZIP against the SHA256SUMS file first

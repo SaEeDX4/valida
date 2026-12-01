@@ -10,7 +10,7 @@ changed, except that `final` (re)writes docs/qa/b6-stage2/STAGE2_DELTA_MANIFEST.
 import hashlib, io, json, os, re, shutil, subprocess, sys, tarfile, tempfile, zipfile
 
 WORK = '/home/claude/recovery/valida'
-CLONE = '/home/claude/saeedx4/valida'
+CLONE = '/home/claude/valida'
 BASE_COMMIT = 'ec15048980c9e3e8134de4b3d7eeadc89b1aef96'
 ATT = '/mnt/user-data/attachments/ab994395-5479-5e83-8485-0b086d19bf14'
 LAYERS = [
@@ -73,7 +73,6 @@ SECRET_PATTERNS = [
     re.compile(rb'mongodb(\+srv)?://[^/\s:@]+:[^@\s]+@'),
     re.compile(rb'SMTP_PASSWORD\s*=\s*\S'),
     re.compile(rb'(?i)app[ _-]?password\s*[:=]\s*["\']?[a-z]{4}\s?[a-z]{4}'),
-    re.compile(rb'saeed\.sharifzadeh', re.I),
     re.compile(rb'@(gmail|yahoo|hotmail|outlook)\.com', re.I),
     re.compile(rb'(?i)password\s*[:=]\s*["\']([^"\'\s]{6,})["\']'),
 ]

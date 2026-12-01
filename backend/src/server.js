@@ -580,8 +580,8 @@ export function installSignalHandlers({ shutdown, logger }, { processRef = proce
  * process.argv[1] is a FILESYSTEM PATH while import.meta.url is a file URL, so
  * the two can only be compared after converting one. The previous
  * `file://${process.argv[1]}` template did that incorrectly and broke on
- * Windows, where argv[1] looks like C:\ME\valida\backend\src\server.js:
- * the naive form produces "file://C:\ME\..." while the real URL is
+ * Windows, where argv[1] looks like C:\App\valida\backend\src\server.js:
+ * the naive form produces "file://C:\App\..." while the real URL is
  * "file:///C:/ME/.../server.js" — different drive-letter prefix, backslashes
  * instead of slashes, and no percent-encoding. They never matched, so
  * `npm start` started nothing on Windows and exited silently.

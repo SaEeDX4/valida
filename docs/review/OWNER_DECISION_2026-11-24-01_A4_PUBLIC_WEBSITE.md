@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Decided by | Saeed (owner), in session on 2026-11-24 |
+| Decided by | the owner, in session on 2026-11-24 |
 | Decision | Put cybervalida.com live with recruitment CLOSED, within the approved budget. Public recruitment (A-6) and further live test email stay separate approvals. |
 | Contact | careers@cybervalida.com, and the company address exactly as given: Valida MB, Arkos g. 1, Avižienių sen., LT-14180 Klevinės k., Lithuania. No apartment number anywhere. |
 | Implementation | `/contact` (Doc 04 section 5), one footer link (Doc 06 sections 193, 197), and the Privacy section "Questions or Requests" (Doc 06 section 167, first sentence). The sitemap lists six static pages. |

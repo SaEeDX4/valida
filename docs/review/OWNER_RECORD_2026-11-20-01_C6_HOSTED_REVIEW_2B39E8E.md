@@ -4,11 +4,11 @@
 | --- | --- |
 | Status | **DRAFT — prepared by Claude for the owner's written confirmation.** It records results and the owner's in-session deviation acceptance; it decides nothing else |
 | Date | Review window 2026-11-19 14:52Z → 2026-11-20 23:08Z |
-| Decided by | Saeed (owner): the G-ACCESS deviation acceptance of 2026-11-20 ("Accept, proceed"), §3. Everything else here is a result, not a decision |
+| Decided by | the owner: the G-ACCESS deviation acceptance of 2026-11-20 ("Accept, proceed"), §3. Everything else here is a result, not a decision |
 | Source | The owner's instructions of 2026-11-19 (authorised private hosted Review, CAD 75 ceiling, Render and Atlas only) and 2026-11-20 (prepare the C6 owner record) |
 | Recorded by | Claude, on the local branch `c6-work`. **Not committed, not pushed** |
 | Governing | Doc 18 C6 (§§176–180); runbooks 1–3 (`docs/operations/C6_RUNBOOK_*`); CR-2026-11-18-AN (Atlas-native recovery) |
-| Evidence | `C:\ME\Valida-C6-hosted-review-2026-11-20\HANDOFF.md` and `evidence/` (157 files; scanned: no address, no credential) |
+| Evidence | `C:\App\Valida-C6-hosted-review-2026-11-20\HANDOFF.md` and `evidence/` (157 files; scanned: no address, no credential) |
 | Not an owner-decision identifier | No `OD-` identifier. This record cannot be used as `RECRUITMENT_PUBLIC_AUTHORISATION` and does not accept the Review/release SHA (RG) |
 
 ## 1. Reviewed
@@ -50,7 +50,7 @@
 
 ## 5. H2 hosted session (2026-11-21, `2b39e8e`, torn down) and what stays open before RG
 
-Evidence: `C:\ME\Valida-H2-2026-11-21\HANDOFF.md` and `evidence\`. G-ACCESS passed again on both new hostnames (deviations A and C as above). The new deviation **D**: the unlisted vantage point was Render egress via the web Shell, not a tethered phone.
+Evidence: `C:\App\Valida-H2-2026-11-21\HANDOFF.md` and `evidence\`. G-ACCESS passed again on both new hostnames (deviations A and C as above). The new deviation **D**: the unlisted vantage point was Render egress via the web Shell, not a tethered phone.
 
 | Item | H2 result |
 | --- | --- |
@@ -72,4 +72,4 @@ No implementation, publication, `main` change, Production resource, DNS change, 
 
 ---
 
-Owner confirmation: ☐ I confirm §§1–5 (and deviation D) as the record of the C6 hosted Review of 2b39e8e. — Saeed, date: ________
+Owner confirmation: ☐ I confirm §§1–5 (and deviation D) as the record of the C6 hosted Review of 2b39e8e. — the owner, date: ________

@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-16 |
-| Decided by | Saeed (owner), after Astra's review of C6-T3 and its correction 1 |
+| Decided by | the owner, after Astra's review of C6-T3 and its correction 1 |
 | Source | The owner's instruction authorising "C6-T4, local private résumé storage" (2026-11-16), which names the accepted local `c6-work` baseline |
 | Recorded by | Claude, on the local branch `c6-work`. Nothing is pushed |
 | Governing | Doc 00 §5 (change control); Doc 18 C6 (§§173–176); C6 plan revision 3, §10 step 2a |
@@ -39,7 +39,7 @@ The behaviour is accepted as implemented at that commit. That includes the remai
 - verification through the real application paths with a disposable database, synthetic résumé bytes and a local S3-compatible test double;
 - documentation, and one handoff for Astra.
 
-**Outside this authorisation:** provider selection or provisioning, purchases, real credentials, GitHub writes, deployment, DNS, live email, changes to `C:\ME\Valida`, and later C6 implementation. Production candidate acknowledgements stay disabled. The genuine vacancy stays Draft through the Release E gates, including E6.
+**Outside this authorisation:** provider selection or provisioning, purchases, real credentials, GitHub writes, deployment, DNS, live email, changes to `C:\App\Valida`, and later C6 implementation. Production candidate acknowledgements stay disabled. The genuine vacancy stays Draft through the Release E gates, including E6.
 
 ## 3. Still open, tracked separately
 

@@ -4,7 +4,7 @@
 | --- | --- |
 | Decision ID | **OD-2026-11-02-02**, the next unused identifier. Earlier decisions (OD-2026-10-25-01, OD-2026-10-26-01, -02, -03, OD-2026-10-27-01, OD-2026-11-02-01), owner feedback OF-2026-10-27-01 and owner record OR-2026-11-01-01 are preserved unchanged. |
 | Date | **2026-11-02** (America/Los_Angeles) |
-| Decided by | Saeed (owner), under Doc 00 §5 (explicit owner change to a baselined requirement) |
+| Decided by | the owner, under Doc 00 §5 (explicit owner change to a baselined requirement) |
 | Sources | (1) The owner's message in this session: "D-6 is explicitly approved as a narrowly scoped Outlook Classic scrolling deviation, not a reflow PASS." (2) The record prepared by GPT QA from the owner's explicit instruction (request `560ac0d7-5b63-4d51-8e89-a0c1302d83c7`), supplied in the owner's ZIP `B6_D6_Decision_and_Original_Evidence.zip` (SHA-256 `39737f37a140c19f30228ba10c96a997a866f0463a06336c0b83a40f183d1b2d`) and preserved byte for byte as [`owner-sources/OD-2026-11-02-02/B6_D6_OWNER_DECISION_AND_EVIDENCE_RECONCILIATION.md`](owner-sources/OD-2026-11-02-02/B6_D6_OWNER_DECISION_AND_EVIDENCE_RECONCILIATION.md) (SHA-256 `6bbe68842afd4581fc62d3ce35af9e1423fcf8fa0b81f75e3b4dac95dad3b9d0`) |
 | Status | **B6 NOT ACCEPTED.** G-SUP **CLOSED**. G-COPY **PROPOSED, NOT APPROVED**. The B7 body-discard issue **OPEN**. The real vacancy **DRAFT**. No merge, deployment or next-milestone permission. |
 

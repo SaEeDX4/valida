@@ -43,7 +43,7 @@ describe('checkTestDatabaseTarget — the reviewer example', () => {
 });
 
 describe('checkTestDatabaseTarget — database naming', () => {
-  it.each(['valida_test', 'valida_test_ci', 'valida_test_saeed2', 'valida_test_run_42'])('accepts %s', (name) => {
+  it.each(['valida_test', 'valida_test_ci', 'valida_test_dev2', 'valida_test_run_42'])('accepts %s', (name) => {
     expect(check({ MONGODB_TEST_URI: `mongodb://127.0.0.1:27017/${name}` })).toEqual({
       ok: true, uri: `mongodb://127.0.0.1:27017/${name}`, databaseName: name,
     });

@@ -4,7 +4,7 @@
 | --- | --- |
 | Identifier | **OD-2026-11-21-01**, the next free identifier after [OD-2026-11-15-01](OWNER_DECISION_2026-11-15-01_C6_T1_RECRUITMENT_MODE.md). No identifier is reused |
 | Date | 2026-11-21 |
-| Decided by | Saeed (owner), under Doc 00 §5 change control (source hierarchy level 1: an explicit approved change) |
+| Decided by | the owner, under Doc 00 §5 change control (source hierarchy level 1: an explicit approved change) |
 | Source | The owner's instruction of 2026-11-21: "I approve SA-1. Record this narrow sequencing change under Doc 00 and start E1–E5 now…", in reply to `docs/operations/COMPLETE_LAUNCH_REQUEST_2026-11-21.md` §2 |
 | Baseline | `main` = `2b39e8e799329428f0f68b4fb70f88f85c6eda69` (RG accepted, act I done on 2026-11-21) |
 | Recorded against | **Doc 18** §188 ("Do not build before C complete": *full Admin*) and §218 (Release E entry gate) |

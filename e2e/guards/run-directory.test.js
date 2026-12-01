@@ -83,11 +83,11 @@ describe('isInside: canonical containment, not a "starts with .." test', () => {
     it(`${candidate} -> ${expected ? 'inside' : 'outside'}`, () => assert.equal(isInside(root, candidate), expected));
   }
   it('Windows paths (path.win32 on any platform): "..qa" inside, another drive outside, case ignored', () => {
-    const repo = 'C:\\ME\\valida';
-    assert.equal(isInside(repo, 'C:\\ME\\valida\\..qa', path.win32), true);
-    assert.equal(isInside(repo, 'c:\\me\\VALIDA\\e2e\\..qa', path.win32), true);
-    assert.equal(isInside(repo, 'C:\\ME\\valida..qa', path.win32), false);
-    assert.equal(isInside(repo, 'C:\\ME', path.win32), false);
+    const repo = 'C:\\App\\valida';
+    assert.equal(isInside(repo, 'C:\\App\\valida\\..qa', path.win32), true);
+    assert.equal(isInside(repo, 'c:\\app\\VALIDA\\e2e\\..qa', path.win32), true);
+    assert.equal(isInside(repo, 'C:\\App\\valida..qa', path.win32), false);
+    assert.equal(isInside(repo, 'C:\\App', path.win32), false);
     assert.equal(isInside(repo, 'D:\\valida-e2e\\run', path.win32), false);
   });
 });

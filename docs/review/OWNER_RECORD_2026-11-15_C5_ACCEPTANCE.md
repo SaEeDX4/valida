@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Source | The owner's instruction of 2026-11-15 ("I formally accepted C5 on 15 November 2026 at `a6a0fe11b60a3e8dd37d896fdefe1e9466c77c4b` and approved all four decisions"), with the technical instruction "Valida C5 final owner acceptance and C6 planning assignment" (15 November 2026; decision authority: Saeed; technical coordinator and independent reviewer: Astra) and two owner records of the same date supplied with it |
+| Source | The owner's instruction of 2026-11-15 ("I formally accepted C5 on 15 November 2026 at `a6a0fe11b60a3e8dd37d896fdefe1e9466c77c4b` and approved all four decisions"), with the technical instruction "Valida C5 final owner acceptance and C6 planning assignment" (15 November 2026; decision authority: the owner; technical coordinator and independent reviewer: Astra) and two owner records of the same date supplied with it |
 | Recorded by | Claude, in one signed, documentation-only commit whose parent is the accepted implementation `a6a0fe1` |
 | Nature | A record of decisions already made by the owner. **It decides nothing new.** Claude does not declare acceptance; it records the owner's |
 | Supersedes | The wording "acceptance pending", "C5 is not accepted" and "under review" in the earlier C5 records and status lines. Those records are kept as written, as the history of their dates |

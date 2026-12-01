@@ -4,7 +4,7 @@
 | --- | --- |
 | Decision ID | **OD-2026-10-26-02** — the next unused identifier. It maps the owner's record reference `VALIDA03-2026-10-26-SIX-APPROVALS`. **OD-2026-10-26-01 is not overwritten.** |
 | Date | **2026-10-26** (America/Vancouver) |
-| Decided by | Saeed (owner), under Doc 00 §5 (change control) and Doc 18 §364 (change control after baseline) |
+| Decided by | the owner, under Doc 00 §5 (change control) and Doc 18 §364 (change control after baseline) |
 | Source | Part I of the owner's record `Valida_B6_Owner_Approvals_and_Stage2_Draft_2026-10-26.md` (received as `0e7301de-…`, SHA-256 `39c4f1adee6879e147d23a1915735ade57be557d4cb45c51f5a6883cf69bcc27`). Part I cites the owner's explicit message in VALIDA 03 on 2026-10-26 beginning "I officially approve all six recommended choices from your latest rev5 review", and states that this is direct owner approval, not an inference from GPT's recommendations. On 2026-10-26 at 13:35 the owner instructed Claude to integrate Part I. Claude did not see the VALIDA 03 message itself. |
 | Type | **Addendum.** It supplements decision package rev 5 and OD-2026-10-26-01, and overwrites neither. Where it changes a status recorded there, those documents now point here. |
 | Scope rule | **Only the six choices in §1 are approved.** Every other item keeps its recorded status (§3). |
@@ -19,7 +19,7 @@
 | 3 | **D4 — timestamp** | **APPROVED:** Option 1, `Received (UTC): YYYY-MM-DD HH:MM:SS`. The value is UTC whatever the process or recipient time zone. | Implementation and test T-10: Stage 2 |
 | 4 | **D4 — logo** | **APPROVED:** the official dark horizontal Valida logo, delivered inline as a CID image. No crop, redraw or recolouring. | The **derived file** (316 × 72, resampled only) is not yet produced; its bytes, hash and side-by-side comparison need their own owner approval in Stage 2. Email-client testing is Stage 3. |
 | 5 | **D4 — subject rule** | **APPROVED:** the title segment has at most 120 extended grapheme clusters, the ellipsis included; the subject prefix and suffix are preserved; a longer title keeps 119 clusters, has trailing white space trimmed and gets `…`; the body keeps the full title (Concept A specification §6.2). | Implementation and test T-05: Stage 2 |
-| 6 | **D2 — operations** | **APPROVED:** Saeed monitors `notifications@` every calendar day, 365 days a year, including weekends and holidays. Escalation happens on the **same calendar day the delivery problem is discovered**, including weekends and holidays. | The backup monitor and unexpected-absence coverage stay **UNRESOLVED**. The rest of the bounce procedure text stays **PROPOSED**. |
+| 6 | **D2 — operations** | **APPROVED:** the owner monitors `notifications@` every calendar day, 365 days a year, including weekends and holidays. Escalation happens on the **same calendar day the delivery problem is discovered**, including weekends and holidays. | The backup monitor and unexpected-absence coverage stay **UNRESOLVED**. The rest of the bounce procedure text stays **PROPOSED**. |
 
 ## 2. Exact approved copy
 

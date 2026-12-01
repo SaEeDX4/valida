@@ -87,7 +87,7 @@ Source: `docs/review/B6_TITAN_AMENDMENTS.md`, SHA-256 `6a01fb0ba89e91a9a448393ea
 
 Source: `docs/review/B6_DECISION_PACKAGE.md`, SHA-256 `663b11d4a2ead5b9bfef81a06d9a76861c3bcfc8975cdf3406d5d2e6728b52b0`. DEV-B6-04 proposed text, lines 155–161 — **PROPOSED**:
 
-> **DEV-B6-04 (Phase 1 interim — PROPOSED).** Until D3, the "equivalent operational mechanism" of §117 for automated mail is this: delivery-failure reports arrive as messages in the `notifications@` Inbox and are handled under the B6 bounce procedure (`docs/operations/B6_BOUNCE_PROCEDURE_DRAFT.md`) by the owner-designated primary monitor (Saeed) with a named backup (**AWAITING INPUT** — unassigned), every calendar day, including weekends and holidays (cadence approved, OD-2026-10-26-01). Each report is matched to its Application through the Valida Message-ID of the returned original.
+> **DEV-B6-04 (Phase 1 interim — PROPOSED).** Until D3, the "equivalent operational mechanism" of §117 for automated mail is this: delivery-failure reports arrive as messages in the `notifications@` Inbox and are handled under the B6 bounce procedure (`docs/operations/B6_BOUNCE_PROCEDURE_DRAFT.md`) by the owner-designated primary monitor with a named backup (**AWAITING INPUT** — unassigned), every calendar day, including weekends and holidays (cadence approved, OD-2026-10-26-01). Each report is matched to its Application through the Valida Message-ID of the returned original.
 >
 > The backend records relay acceptance only: `SENT` means "accepted by the relay", never "delivered". Per §118 it keeps no `DELIVERED` / `BOUNCED` / `DEFERRED` / `SUPPRESSED` state from bounces. It never re-sends a `SENT` channel and never automatically retries a permanent relay refusal, which meets §121 for each channel.
 >
@@ -105,7 +105,7 @@ SUP-1 as amended (rev 4), line 142 of the same file — **PROPOSED** (an accepta
 
 ## B6-2 — the rest of the bounce procedure text
 
-The parts already approved — the mechanism, the primary monitor (Saeed), the cadence and the escalation timing — are marked as approved inside the texts and are **not** asked again. Points still open within the text, as the sources state them:
+The parts already approved — the mechanism, the primary monitor, the cadence and the escalation timing — are marked as approved inside the texts and are **not** asked again. Points still open within the text, as the sources state them:
 
 - the remaining business-day timings of the English draft: §3 "After any authorised live test — Check within 1 hour, then the next business day"; §4.7 step 4 "after 1 business day"; §5 "any `OPEN` entry older than 5 business days";
 - the backup monitor (**UNASSIGNED**) and the unexpected-absence arrangement (**UNRESOLVED**, Persian procedure §9);
@@ -124,7 +124,7 @@ These open points are set out one by one, with recommended wording and whether e
 | Revision | **rev 1** (2026-10-25 evening, after GPT's review). DSNs and returned originals are treated as personal data everywhere, and HR is told only the Application reference, through a restricted channel. Repeated hard bounces are recognised and escalated (§4.5), because no suppression list exists (Doc 14 §120 is **not met**; gate G-SUP). New test T5. **rev 3 package (2026-10-25):** §2 no longer says that Doc 14 §38 forbids shared passwords; it quotes MAIL-013 and the conditional §38 exactly. **Stage 1 package (2026-10-26):** the header records the owner's D2 decision (primary monitor; backup UNASSIGNED; cadence PROPOSED) and links the Persian procedure and the suppression design ([`docs/architecture/RECIPIENT_SUPPRESSION_DESIGN.md`](../architecture/RECIPIENT_SUPPRESSION_DESIGN.md)); the body is otherwise unchanged. **rev 5 (2026-10-26):** the cadence is recorded as **APPROVED** in the header and in §3; backup coverage and the unexpected-absence procedure are **UNRESOLVED**; the body is otherwise unchanged. **rev 6 (2026-10-26):** the escalation timing is approved (OD-2026-10-26-02); "same business day" is replaced by "the same calendar day as discovery, including weekends and holidays" in §4.5, §5, T3 and T5; HR is told the Application reference through an *authorised* restricted channel (§4.4, T3). The other business-day timings (§3, §4.7, §5) are unchanged and remain part of the PROPOSED procedure text. |
 | Scope | Email sent by the backend from `notifications@cybervalida.com`: `APPLICATION_RECEIVED_INTERNAL` (to `hr@`) and `APPLICATION_ACKNOWLEDGEMENT` (to candidates). Phase 1 interim, until Milestone D3. Human mail is out of scope. |
 | Governing text | Doc 14 §§117–121, 166–167, 178; MAIL-042; Doc 17 §311; Doc 09 §§132–135; Doc 13 §§172, 177–178, 183 |
-| Responsible person | **Saeed — owner-designated primary monitor** (APPROVED, OD-2026-10-26-01), every calendar day, 365 days a year (OD-2026-10-26-02). Access: his existing authorised Webmail access with 2FA (not inspected here); never the backend's SMTP app password. |
+| Responsible person | **The owner — owner-designated primary monitor** (APPROVED, OD-2026-10-26-01), every calendar day, 365 days a year (OD-2026-10-26-02). Access: his existing authorised Webmail access with 2FA (not inspected here); never the backend's SMTP app password. |
 | Backup | **UNASSIGNED** — not assigned automatically to anyone. Planned absence: PROPOSED; unexpected absence: **UNRESOLVED** (Persian procedure §9) |
 | Monitoring frequency | **APPROVED: every calendar day, including weekends and holidays** (OD-2026-10-26-01). **PROPOSED:** a review after any authorised configuration change or unusual submission activity, and the event-driven checks in §3. **APPROVED** (OD-2026-10-26-02): escalation of repeats, sender-side failures and provider warnings on the same calendar day as discovery, including weekends and holidays. Daily review cannot prevent an hourly provider restriction (suppression design §7). |
 
@@ -327,7 +327,7 @@ These are the limits of DEV-B6-04, to be closed by suppression (proposed for B7)
 
 | | |
 | --- | --- |
-| مبنا | تصمیم مالک **OD-2026-10-26-01**: سازوکار بررسی دستی **تأییدشده** است. پایشگر اصلی: **سعید** (تأییدشده). |
+| مبنا | تصمیم مالک **OD-2026-10-26-01**: سازوکار بررسی دستی **تأییدشده** است. پایشگر اصلی: **مالک** (تأییدشده). |
 | وضعیت این رویه | **دورهٔ بررسی: تأییدشده** — هر روز تقویمی، ۳۶۵ روز سال، از جمله آخر هفته‌ها و تعطیلات (OD-2026-10-26-01، در بازنگری rev 5 درست ثبت شد؛ OD-2026-10-26-02). **زمان ارجاع: تأییدشده** — همان روز تقویمیِ شناسایی مشکل، شامل آخر هفته و تعطیلات (OD-2026-10-26-02). **بقیهٔ متن این رویه** — بررسی‌های اضافه، سایر قواعد ارجاع و برنامهٔ غیبت برنامه‌ریزی‌شده — هنوز **پیشنهادی (PROPOSED)** است. پایشگر پشتیبان و رویهٔ غیبت پیش‌بینی‌نشده **حل‌نشده (UNRESOLVED)** است. نسخهٔ کامل انگلیسی: `docs/operations/B6_BOUNCE_PROCEDURE_DRAFT.md`. |
 | پایشگر پشتیبان | **UNASSIGNED** — هنوز کسی تعیین نشده است. |
 | دسترسی | فقط با دسترسی مجاز فعلی خودتان به Webmail صندوق `notifications@`، با **2FA روشن**. این دسترسی در این جلسه بررسی نشده است (UNVERIFIED). **به رمز SMTP بک‌اند دست نزنید:** از آن استفاده نکنید، آن را تغییر ندهید و با کسی به اشتراک نگذارید. |
@@ -421,7 +421,7 @@ These are the limits of DEV-B6-04, to be closed by suppression (proposed for B7)
   - پیام‌های برگشتی را به ترتیب تاریخ بررسی کنید؛
   - هیچ تأییدیهٔ معوقه‌ای خودکار فرستاده نمی‌شود؛
   - فعال کردن دوبارهٔ تأییدیه‌ها تصمیمی جداگانه است.
-- **غیبت پیش‌بینی‌نشده: حل‌نشده (UNRESOLVED).** هنوز تصمیم گرفته نشده است که اگر سعید بی‌خبر در دسترس نباشد، بررسی روزانه را چه کسی انجام دهد و آیا تأییدیه‌ها متوقف شوند یا نه. تا آن تصمیم، این رویه فقط این را می‌گوید: پس از بازگشت، فاصلهٔ بررسی‌نشده را ثبت کنید و پیام‌ها را به ترتیب تاریخ رسیدگی کنید.
+- **غیبت پیش‌بینی‌نشده: حل‌نشده (UNRESOLVED).** هنوز تصمیم گرفته نشده است که اگر مالک بی‌خبر در دسترس نباشد، بررسی روزانه را چه کسی انجام دهد و آیا تأییدیه‌ها متوقف شوند یا نه. تا آن تصمیم، این رویه فقط این را می‌گوید: پس از بازگشت، فاصلهٔ بررسی‌نشده را ثبت کنید و پیام‌ها را به ترتیب تاریخ رسیدگی کنید.
 ````
 
 ☐ Approve as written  ☐ Approve with these changes: ______________________  ☐ Not approved

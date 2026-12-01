@@ -126,7 +126,7 @@ API, storage and log evidence is test-executed against real Express, real socket
 Use a **separate clone**, so the original workspace and its uncommitted work are not touched. The B7 commits arrive as a Git bundle; the bundle is not a push.
 
 ```powershell
-git clone https://github.com/SaEeDX4/valida.git valida-b7-review
+git clone https://github.com/[owner]/valida.git valida-b7-review
 cd valida-b7-review
 git fetch origin b6-work
 git bundle verify ..\valida-b7-work.bundle

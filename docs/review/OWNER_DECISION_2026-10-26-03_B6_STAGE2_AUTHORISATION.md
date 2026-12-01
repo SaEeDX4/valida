@@ -4,7 +4,7 @@
 | --- | --- |
 | Decision ID | **OD-2026-10-26-03**, the next unused identifier. **OD-2026-10-26-01 and OD-2026-10-26-02 are preserved unchanged**, including the six approvals of OD-2026-10-26-02. |
 | Date | **2026-10-26** (America/Vancouver), owner's message at 14:16 |
-| Decided by | Saeed (owner), under Doc 00 §5 and Doc 18 §364 |
+| Decided by | the owner, under Doc 00 §5 and Doc 18 §364 |
 | Source | The owner's instruction, received as `ded4d113-attachment.txt` (SHA-256 `ec3800335fad21603ca0c7120469050898c468d86a8a7fabffb210996fe27b0b`), which begins "Continue Valida from the recovered B6 r9 + rev6 working copy." and states "I explicitly AUTHORISE Stage 2 and preparation of its test environment in your sandbox, within the scope below." |
 | Supersedes | The "DRAFT ONLY / Stage 2 not authorised" status of Part II of the 2026-10-26 owner record (OD-2026-10-26-02 §6). Nothing else is superseded. |
 | Status | **B6 NOT ACCEPTED.** G-SUP **CLOSED**. G-COPY **PROPOSED, NOT APPROVED**. B7 not started; the body-discard issue is **OPEN**. The real vacancy is **DRAFT**. All independent security, privacy and QA requirements remain intact. Stage 2 implementation is not B6 acceptance. |

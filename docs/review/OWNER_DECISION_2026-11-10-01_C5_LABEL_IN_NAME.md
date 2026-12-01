@@ -4,7 +4,7 @@
 | --- | --- |
 | Identifier | **OD-2026-11-10-01**, the next free identifier after [OD-2026-11-09-03](OWNER_DECISION_2026-11-09-03_C4_CARD_REVISION_SHARING_COPY_SEQ1.md). No identifier is reused |
 | Date | 2026-11-10 |
-| Decided by | Saeed (owner), under Doc 00 change control: a narrow, explicit approval of three accessible names in Doc 06 |
+| Decided by | the owner, under Doc 00 change control: a narrow, explicit approval of three accessible names in Doc 06 |
 | Source | The owner's instruction "Valida C5 — Focused QA corrections and README reconciliation" (2026-11-10), item 1, answering **OD-C5-1** of [`docs/qa/C5_INTEGRATED_SITE_QUALITY.md`](../qa/C5_INTEGRATED_SITE_QUALITY.md) |
 | Baseline | `c5-work` at `6487968a224557228be09957e090d549afc8b17f` |
 | Scope rule | **Only these three accessible names are decided here.** Visible labels stay exactly as they are. Everything else in Doc 06 keeps its status |

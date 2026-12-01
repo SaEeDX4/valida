@@ -4,7 +4,7 @@
 | --- | --- |
 | Decision ID | **OD-2026-11-03-01**, the next unused identifier. Earlier decisions and records (OD-2026-10-25-01 … OD-2026-11-02-03; OF-2026-10-27-01; OR-2026-11-01-01; OR-2026-11-03-01) are unchanged. |
 | Date | **2026-11-03** (America/Vancouver) |
-| Decided by | Saeed (owner), under Doc 00 §5 |
+| Decided by | the owner, under Doc 00 §5 |
 | Source | The owner's handoff "Complete the final B6 evidence reconciliation and prepare the B7 handoff" (message text; no byte copy held): "Owner confirmed test configuration cleanup and approved the corrected bounce procedures, including planned absence." |
 | Status kept | **B6 NOT ACCEPTED** until GPT's final recommendation and the owner's explicit acceptance. G-SUP **CLOSED**. G-COPY **PROPOSED**. B7 body-discard issue **OPEN**. Real vacancy **DRAFT**. |
 

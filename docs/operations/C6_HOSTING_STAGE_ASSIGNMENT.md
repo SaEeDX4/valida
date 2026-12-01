@@ -119,7 +119,7 @@ accepted local SHA (aa92ed5; candidate = acceptance-record commit, same code tre
 - `main` is `e2c7ce7`, which has **no `.github/workflows/` directory at all** (checked: `git ls-tree e2c7ce7 .github/workflows/` is empty).
 
 **The resolution [P].** The Review rehearsal uses the same code, at the same SHA, as **operator-run commands**, not GitHub Actions:
-1. The owner makes a **fresh clone** of the published SHA in a new folder. This is not `C:\ME\Valida` and not the development workspace.
+1. The owner makes a **fresh clone** of the published SHA in a new folder. This is not `C:\App\Valida` and not the development workspace.
 2. In that clone's `backend/`, the owner runs `npm ci`. The Review-only role variables go in a local `.env`; `.env` is git-ignored, and the scripts read it with `--env-file-if-exists`. **Review keys and Review buckets only**: never Production values, never in chat, never committed. The file is deleted after the rehearsal.
 3. The commands are `npm run ops:backup:copy`, `ops:backup:manifest`, `ops:backup:delete-application` and `ops:backup:restore` (`backend/package.json`), following runbook 2 §§4–6 and plan r3 correction 1, **both** rehearsals: damaged and healthy snapshot.
 4. Atlas network access: the operator's address is added to the **Review** project's access list for the rehearsal only, then removed.

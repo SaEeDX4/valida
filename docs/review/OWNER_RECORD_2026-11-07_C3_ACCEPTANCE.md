@@ -17,7 +17,7 @@
 
 - **Frozen publication range:** `eabd604..f07ea35`, exactly 18 Release C commits.
 - **Accepted C3 r3 bundle SHA-256:** `0b7293bdb3f2d764a7ed28f75bb2c430a649e190518b429ceb3c262068cd369b`.
-- **Proposed publication destination:** `refs/heads/c3-work` on `https://github.com/SaEeDX4/valida.git`.
+- **Proposed publication destination:** `refs/heads/c3-work` on `https://github.com/[owner]/valida.git`.
 
 ## The four states, kept separate
 

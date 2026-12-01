@@ -15,7 +15,7 @@
  * preferred qualifications, employment type, schedule wording or screening
  * questions. Everything below in those fields is therefore clearly-marked
  * synthetic placeholder text and must never be published as real Job content.
- * A real Job record approved by Saeed supplies them before publication.
+ * A real Job record approved by the owner supplies them before publication.
  */
 
 /** Prefix that makes fixture-only content unmistakable on screen. */

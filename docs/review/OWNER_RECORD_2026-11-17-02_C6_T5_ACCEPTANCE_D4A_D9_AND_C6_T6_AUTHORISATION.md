@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-17 |
-| Decided by | Saeed (owner), after Astra's review of C6-T5 |
+| Decided by | the owner, after Astra's review of C6-T5 |
 | Source | The owner's instruction "Valida — C6-T6: consolidated local implementation and evidence package" (2026-11-17) |
 | Recorded by | Claude, on the local branch `c6-work`. Nothing is pushed |
 | Governing | Doc 00 §5 (change control); Doc 13 §§112–118, 213, SEC-059–SEC-063; Doc 15 §§176–198; Doc 17 QA-085–QA-088, §407; Doc 18 §§176–180; C6 plan revision 3, §10 steps 2e and 2f, §4.5, §5, §6, §7.1, §8.5, §11 (D-4a, D-9); the plan r3 correction 1 (restore rehearsal: damaged and healthy snapshots) |
@@ -51,7 +51,7 @@ Not authorised by D-9: creating the workflow on GitHub, the protected environmen
 
 **The accepted T2–T5 decisions govern** wherever older plan text differs (for example: the Jobs API and document cache contracts of T2, the private-Review refusal of T3, the version-bound deletion of T4, the CSP and release header of T5, no HSTS before P9).
 
-**Outside this authorisation:** GitHub writes or workflow dispatch, provider purchases or provisioning, deployment, DNS, live email, production changes and modifications to `C:\ME\Valida`. Production candidate acknowledgements stay disabled. The genuine vacancy stays Draft through E6.
+**Outside this authorisation:** GitHub writes or workflow dispatch, provider purchases or provisioning, deployment, DNS, live email, production changes and modifications to `C:\App\Valida`. Production candidate acknowledgements stay disabled. The genuine vacancy stays Draft through E6.
 
 ## 5. Still open, tracked separately
 

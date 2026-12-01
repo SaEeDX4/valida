@@ -4,7 +4,7 @@
 | --- | --- |
 | Identifier | **OD-2026-11-09-01**. No decision dated 2026-11-09 existed; the previous one is [OD-2026-11-07-01](OWNER_DECISION_2026-11-07-01_C4_DATE_LABELS.md). No identifier is reused. |
 | Date | 2026-11-09 |
-| Decided by | Saeed (owner), under Doc 00 §5 (change control) and Doc 18 §364 (change control after baseline) |
+| Decided by | the owner, under Doc 00 §5 (change control) and Doc 18 §364 (change control after baseline) |
 | Source | The owner's instruction "Valida — Complete the independent C4 work and record the recruitment decisions" (2026-11-09) |
 | Recorded by | Claude, on local `c4-work` after the reviewed commit `767d6c96d749b7021a207e019a814f3a80de2fc9`. Nothing is pushed. |
 | Recorded once | This file is the only record of these decisions. Other documents link here and do not restate them. |

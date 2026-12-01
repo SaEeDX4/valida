@@ -15,7 +15,7 @@ The recovered working copy `/home/claude/recovery/valida` (local branch `b6-reco
 
 | Layer | Identity |
 | --- | --- |
-| GitHub baseline | `SaEeDX4/valida` @ `ec15048980c9e3e8134de4b3d7eeadc89b1aef96` |
+| GitHub baseline | `[owner]/valida` @ `ec15048980c9e3e8134de4b3d7eeadc89b1aef96` |
 | B6 final r9 | `valida-B6-final-r9.zip`, SHA-256 `f11d21e65f56ba956f452dd4c7015495323b5dbbb8ab333418a31a38768634ec` (53 files) |
 | rev 4 documentation | `valida-B6-r9-acceptance-docs-rev4-stage1.zip`, `f03b4be80176f6d7864e0da2eb470aa9cb74b6301da16bd3fafc56a5973d240b` |
 | rev 6 overlay | `valida-B6-r9-acceptance-docs-rev6-overlay.zip`, `b91137ab217556579f653d36356a65e869b87af659e4493bb4a0fd53bae0c5a9` |
@@ -165,7 +165,7 @@ Run this on the **integrated** package; the superseded no-logo build needs no Wi
 
 ```powershell
 # 1. A clean copy of the GitHub baseline (no commit is made)
-git clone https://github.com/SaEeDX4/valida.git valida-b6-stage2-logo
+git clone https://github.com/[owner]/valida.git valida-b6-stage2-logo
 cd valida-b6-stage2-logo
 git checkout --detach ec15048980c9e3e8134de4b3d7eeadc89b1aef96
 

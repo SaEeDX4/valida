@@ -21,7 +21,7 @@ One repository. One React frontend. One Express backend. One MongoDB database
 Four states are kept apart below, and one does not imply another:
 
 - **Accepted** — the owner's acceptance of the milestone at the named commit.
-- **Branch-published** — the milestone branch is on GitHub (`SaEeDX4/valida`). Remote branch heads as observed on **2026-11-10 at 22:38 UTC** (read-only `git ls-remote`): `main` `389c421`, `c4-work` `389c421`, `c3-work` `f07ea35`, `b7-work` `eabd604`, `b6-work` `2b00a62`, `b5-work` `ec15048`; no `c1-work`, `c2-work` or `c5-work`; no tags. An observation is true for its date only.
+- **Branch-published** — the milestone branch is on GitHub (`[owner]/valida`). Remote branch heads as observed on **2026-11-10 at 22:38 UTC** (read-only `git ls-remote`): `main` `389c421`, `c4-work` `389c421`, `c3-work` `f07ea35`, `b7-work` `eabd604`, `b6-work` `2b00a62`, `b5-work` `ec15048`; no `c1-work`, `c2-work` or `c5-work`; no tags. An observation is true for its date only.
 - **Merged** — contained in `main`. On 2026-11-10 `main` was fast-forwarded from `ec15048` (B5) to the **consolidation checkpoint `389c421a72fb090dc2c08c8251b664bada73d9a0`** (11:00:40 UTC, on the owner's authorisation, verified by a fresh fetch). `main` therefore includes B6, B7, C1, C2, C3 and C4, the C4 acceptance record and the checkpoint. `c4-work` was created at the same commit (10:29:32 UTC). Publication on GitHub is not deployment.
 - **Deployed** — running in production. Nothing is deployed; deployment is C6.
 

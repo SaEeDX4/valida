@@ -110,7 +110,7 @@ describe('local root rules — POSIX paths', () => {
 });
 
 describe('local root rules — Windows paths (checked with path.win32 on any platform)', () => {
-  const check = (value, applicationRoot = 'C:\\ME\\valida') =>
+  const check = (value, applicationRoot = 'C:\\App\\valida') =>
     checkLocalStorageRoot(value, { pathApi: path.win32, applicationRoot });
 
   it.each([
@@ -128,11 +128,11 @@ describe('local root rules — Windows paths (checked with path.win32 on any pla
     ['\\\\fileserver\\share\\', 'RESUME_STORAGE_LOCAL_ROOT_FILESYSTEM_ROOT'],
     ['C:\\Users\\Public\\resumes', 'RESUME_STORAGE_LOCAL_ROOT_PUBLIC_DIRECTORY'],
     ['C:\\inetpub\\wwwroot\\resumes', 'RESUME_STORAGE_LOCAL_ROOT_PUBLIC_DIRECTORY'],
-    ['C:\\ME\\valida\\backend\\storage', 'RESUME_STORAGE_LOCAL_ROOT_INSIDE_APPLICATION'],
-    ['c:\\me\\VALIDA\\frontend', 'RESUME_STORAGE_LOCAL_ROOT_INSIDE_APPLICATION'],
-    ['C:\\ME', 'RESUME_STORAGE_LOCAL_ROOT_INSIDE_APPLICATION'],
-    ['C:\\ME\\valida\\..qa', 'RESUME_STORAGE_LOCAL_ROOT_INSIDE_APPLICATION'],
-    ['C:\\ME\\valida..qa', null],
+    ['C:\\App\\valida\\backend\\storage', 'RESUME_STORAGE_LOCAL_ROOT_INSIDE_APPLICATION'],
+    ['c:\\app\\VALIDA\\frontend', 'RESUME_STORAGE_LOCAL_ROOT_INSIDE_APPLICATION'],
+    ['C:\\App', 'RESUME_STORAGE_LOCAL_ROOT_INSIDE_APPLICATION'],
+    ['C:\\App\\valida\\..qa', 'RESUME_STORAGE_LOCAL_ROOT_INSIDE_APPLICATION'],
+    ['C:\\App\\valida..qa', null],
   ])('%j -> %s', (value, expected) => {
     expect(check(value)).toBe(expected);
   });

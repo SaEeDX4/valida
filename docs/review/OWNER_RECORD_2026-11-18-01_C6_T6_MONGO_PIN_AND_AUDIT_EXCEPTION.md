@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-17 22:31 America/Vancouver = **2026-11-18T05:31:00Z** |
-| Decided by | Saeed (owner) |
+| Decided by | the owner |
 | Source | The owner's instruction "Valida — final consolidated C6-T6 local CI correction and hosting handoff", continuing from `edd286eb7cda7c4ff0e4908b3da4dfd334ef45ab` on `c6-work` |
 | Recorded by | Claude, on the local branch `c6-work`. Nothing is pushed |
 | Governing | Doc 00 §5 (change control); Doc 13 §136 (dependency scanning in CI), §137 (a high-risk dependency issue is release-blocking until mitigated, upgraded or **explicitly risk-accepted**), §310 (risk acceptance: reason, risk, assets, mitigating control, owner, expiry), SEC-100; Doc 15 (CI); Doc 18 C6 §178 |
@@ -33,7 +33,7 @@ The pin fixes the bytes CI runs; a later `mongo:8.0` re-tag has no effect until 
 | **Risk** | A crafted glob pattern could block the event loop of the process that evaluates it |
 | **Affected assets** | Development and build tooling only: `vite`, `vitest`, `tinyglobby`, `fdir`, `@vitest/coverage-v8` (backend), `@vitejs/plugin-react` (frontend). Not in the API runtime; not in the browser bundle |
 | **Mitigating controls** | The patterns are the repository's own configuration, never request input. The production dependency audit is clean. The gate fails if any part of this changes (below) |
-| **Owner** | Saeed |
+| **Owner** | the owner |
 | **Period** | **Start `2026-11-18T05:31:00Z`; expiry `2026-12-18T05:31:00Z`** — exactly 30 days, recorded once, here and in `ops/ci/audit-policy.json`. **Never extended automatically.** At the expiry the gate fails |
 | **Exact scope** | Package `picomatch` at `node_modules/picomatch`, version **4.0.7** only, advisory range `<=4.0.7` as reviewed. The dependent packages, node paths and versions listed per package in `ops/ci/audit-policy.json` (backend: vite 8.3.3, vitest 5.0.3, @vitest/coverage-v8 5.0.3, tinyglobby 0.2.17, fdir 6.5.0; frontend: vite 8.2.4, vitest 5.0.3, @vitejs/plugin-react 6.1.1, tinyglobby 0.2.17, fdir 6.5.0), each a development dependency in the lock file |
 | **Mechanism** | `ops/ci/audit-gate.mjs` with `ops/ci/audit-policy.json`, in the `backend` and `frontend` CI jobs. It runs `npm audit --json` over **all** dependencies (no `--omit=dev`), keeps the raw report and npm's exit code as a CI artifact, and reports **PASS WITH APPROVED EXCEPTION**, naming the advisory and the period, on every run |
@@ -58,6 +58,6 @@ When a patched `picomatch` release appears, the gate fails on its own (`REMEDIAT
 - **Outside this authorisation:**
   - any GitHub push, pull request or workflow dispatch;
   - purchases, provisioning, deployment, DNS, live email and production changes;
-  - any change to `C:\ME\Valida`;
+  - any change to `C:\App\Valida`;
   - history rewriting and unrelated refactoring.
 - Production candidate acknowledgements stay disabled. The genuine vacancy stays Draft through E6.

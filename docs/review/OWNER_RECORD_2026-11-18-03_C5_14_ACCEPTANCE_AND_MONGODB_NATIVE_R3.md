@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-18 |
-| Decided by | Saeed (owner) |
+| Decided by | the owner |
 | Source | The owner's instruction "Owner decision — accept C5-14 and proceed with one signed MongoDB correction on c6-work" (2026-11-18) |
 | Recorded by | Claude, in the signed commit that carries the R3 change on `c6-work` |
 | Governing | Doc 00 §5 (change control); Doc 13 §§70–74, 157–166; Doc 15 §§97–102, 176–208; Doc 18 C6 (§§173–182) |

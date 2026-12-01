@@ -4,7 +4,7 @@
 | --- | --- |
 | Decision ID | **OD-2026-11-02-03**, the next unused identifier. Earlier decisions (OD-2026-10-25-01; OD-2026-10-26-01, -02, -03; OD-2026-10-27-01; OD-2026-11-02-01; OD-2026-11-02-02), OF-2026-10-27-01 and OR-2026-11-01-01 are preserved unchanged. |
 | Date | **2026-11-02** (America/Los_Angeles) |
-| Decided by | Saeed (owner), under Doc 00 §5 |
+| Decided by | the owner, under Doc 00 §5 |
 | Source | The owner's handoff "VALIDA — Consolidated B6 Offline Completion and Review Handoff", preserved byte for byte as [`owner-sources/OD-2026-11-02-03/owner-instruction-2026-11-02-b6-offline-completion.txt`](owner-sources/OD-2026-11-02-03/owner-instruction-2026-11-02-b6-offline-completion.txt) (SHA-256 `4bec67a51b569e922474bcbda74d2b45f69943732a35b5726ad4e1e51e8b7030`), section "Approved decisions" |
 | Status | **B6 NOT ACCEPTED.** G-SUP **CLOSED** — production candidate acknowledgements stay disabled. G-COPY **PROPOSED**. The B7 body-discard issue **OPEN**. The real vacancy **DRAFT**. GPT / Astra review independently; final acceptance is the owner's. |
 

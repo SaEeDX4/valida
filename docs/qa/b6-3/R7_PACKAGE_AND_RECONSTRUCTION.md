@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Packages (in the output folder, not in the repository) | `valida-B6-stage2-logo-r7-cumulative.zip` + `…-cumulative.manifest.sha256`; `…-r7-update.zip` + `…-update.manifest.sha256`; `…-r7-delta.zip` + `…-delta.manifest.sha256`; `…-r7-reconstruction-check.log`; `…-r7-SHA256SUMS.txt` (hashes of all of these) |
-| Baseline | GitHub `SaEeDX4/valida` @ `ec15048980c9e3e8134de4b3d7eeadc89b1aef96` |
+| Baseline | GitHub `[owner]/valida` @ `ec15048980c9e3e8134de4b3d7eeadc89b1aef96` |
 | Previous checkpoint | r6 cumulative `valida-B6-stage2-logo-r6-cumulative.zip`, SHA-256 `cbcc2e3ecaa399206b823ff6d3c50c488759a4f4a5303678fb19dbde30c7c057` — the package the owner ran on Windows (EV-B6-3-W1) |
 | What r7 changes | **Documentation, preserved owner evidence and QA tools only.** No file under `backend/` or `frontend/`, no `package*.json`, no test, no asset, no verification script. **No file deleted.** The runtime is byte-identical to r6, so EV-B6-3-W1 covers it |
 | Excluded from every package | `.env`, secrets, `node_modules`, `.git`, database files, runtime storage, real personal data |

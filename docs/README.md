@@ -43,7 +43,7 @@ never evidence that the feature works.
 | [`brand/social-card-preview/README.md`](brand/social-card-preview/README.md) | The 1200 × 630 social card: source, inputs, rendering command, both revisions' checksums, the revision 2 spacing measurements and approved alt text; its integration (OD-2026-11-09-02/-03). Revision 2 approved with C4's acceptance | C4 |
 
 The canonical documents 00-18 are maintained outside the repository. Copying
-them in is a documentation decision for Saeed, not an implementation
+them in is a documentation decision for the owner, not an implementation
 requirement.
 
 The QA matrix records what must be checked by a person. Until it is executed it

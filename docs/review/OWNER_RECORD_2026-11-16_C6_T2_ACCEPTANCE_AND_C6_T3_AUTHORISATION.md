@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-16 |
-| Decided by | Saeed (owner), after Astra's review of the C6-T2 handoff |
+| Decided by | the owner, after Astra's review of the C6-T2 handoff |
 | Source | The owner's instruction "Message for Claude — Valida C6-T3" (2026-11-16) |
 | Recorded by | Claude, on the local branch `c6-work`. Nothing is pushed |
 | Governing | Doc 00 §5 (change control); Doc 18, C6 (§§173–182); C6 plan revision 3, §§4.6.2–4.6.5 |
@@ -38,7 +38,7 @@ The three private-Review choices of the C6-T2 planning note, and the whole-site 
 
 Configuration rule: Review requires `private` with a valid, non-empty allowlist; Production requires `public`; invalid or unsafe combinations are refused before listening, in both services.
 
-**Unchanged and still required:** production candidate acknowledgements disabled; the genuine vacancy Draft through the Release E gates, including E6; no GitHub write, merge, settings change, purchase, provisioning, DNS change, deployment, live email, real vacancy publication, change to `C:\ME\Valida`, or later-stage work.
+**Unchanged and still required:** production candidate acknowledgements disabled; the genuine vacancy Draft through the Release E gates, including E6; no GitHub write, merge, settings change, purchase, provisioning, DNS change, deployment, live email, real vacancy publication, change to `C:\App\Valida`, or later-stage work.
 
 ## 3. Canonical edits still awaiting synchronisation
 

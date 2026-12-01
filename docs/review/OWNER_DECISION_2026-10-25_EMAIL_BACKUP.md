@@ -4,7 +4,7 @@
 | --- | --- |
 | Decision ID | **OD-2026-10-25-01** |
 | Date | **2026-10-25** (America/Vancouver). Recorded the same day from the owner's instruction in this working session. |
-| Decided by | Saeed (owner), under Doc 00 §5 (Level 1 — explicit approved product change) and Doc 18 §364 (change control after baseline) |
+| Decided by | the owner, under Doc 00 §5 (Level 1 — explicit approved product change) and Doc 18 §364 (change control after baseline) |
 | Type | **Superseding business decision.** It replaces an earlier owner request; no baselined canonical requirement is deleted (§4). |
 | Status of this record | The **business direction is APPROVED** by the owner. **Everything technical below is PROPOSED** and remains subject to GPT review and owner approval: tool steps, folder scope, security tooling, devices, manifest format and the automated-message copy design. **B6 remains NOT ACCEPTED.** |
 | Record revision | **rev 3** (2026-10-25). Corrections only; the approved direction (§1) and the acknowledgements (§2) are unchanged. §3: the Titan sign-in row no longer says that 2FA blocks third-party clients (R3-01); the `shervin@` row quotes the governing Doc 14 text exactly (R3-06); rows added for the local-data inventory and the cache encryption boundary (R3-03, R3-04). §5: AMD-OD-01 and AMD-OD-03 extended (no sending or source change; content completeness). §6: the G-COPY reference corrected to copy design **§6**, and G-COPY described as a proposed gate, not a B6 blocker (R3-06). |
@@ -39,7 +39,7 @@
 | Encryption tool for portable copies (and for local sets, if Device Encryption is unavailable) | **PROPOSED:** VeraCrypt (backup proposal §6). Not installed or enabled. |
 | Second storage device | **AWAITING CONFIRMATION.** Not bought, configured or verified. |
 | Automated-mail Sent-copy gap | **PROPOSED design** ([`AUTOMATED_MESSAGE_COPY_DESIGN.md`](../architecture/AUTOMATED_MESSAGE_COPY_DESIGN.md)); a B7 candidate needing separate authorisation |
-| Bounce monitor and backup person (D2) | **Unchanged — UNASSIGNED.** Being the monthly backup operator does not make Saeed the daily bounce monitor. |
+| Bounce monitor and backup person (D2) | **Unchanged — UNASSIGNED.** Being the monthly backup operator does not make the owner the daily bounce monitor. |
 
 ## 4. Affected requirements and tracker entries
 

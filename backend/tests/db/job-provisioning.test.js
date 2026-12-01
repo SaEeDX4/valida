@@ -31,7 +31,23 @@ import { requireTestDatabase, assertConnectedToTestDatabase } from './testDataba
  */
 const { uri: TEST_URI, databaseName: TEST_DATABASE } = requireTestDatabase();
 const backendRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const REAL_ROLE_FILE = join(backendRoot, 'provisioning', 'jobs', 'cybersecurity-specialist.json');
+
+// A synthetic DRAFT role with every approval-dependent field AWAITING INPUT.
+// (The committed real-role definition file was removed from the repository.)
+const draftRole = () => syntheticDefinition({
+    slug: 'qa-synthetic-draft-role',
+    title: 'QA Synthetic Draft Role',
+    awaitingInput: [
+      'location', 'eligibleWorkCountries', 'employmentType', 'schedule', 'description',
+      'responsibilities', 'requirements', 'preferredQualifications', 'screeningQuestions', 'closesAt',
+    ],
+    eligibleWorkCountries: [],
+    employmentType: null,
+    schedule: null,
+    description: '',
+    responsibilities: [],
+    requirements: [],
+  });
 
 async function clearJobsAndApplications() {
   assertConnectedToTestDatabase(mongoose.connection, TEST_DATABASE);
@@ -145,20 +161,19 @@ describe('create, re-run and update', () => {
   });
 });
 
-describe('the real initial role (Doc 18 section 110)', () => {
-  const realRole = () => JSON.parse(readFileSync(REAL_ROLE_FILE, 'utf8'));
+describe('a synthetic draft role', () => {
 
   it('is provisioned as a DRAFT that the public API does not expose', async () => {
-    const result = await provision(realRole());
+    const result = await provision(draftRole());
     expect(result.outcome).toBe('created');
     expect(result.plan.readiness.missing).toEqual(['employmentType', 'description', 'responsibilities', 'requirements']);
 
-    const job = await stored('cybersecurity-specialist');
+    const job = await stored('qa-synthetic-draft-role');
     expect(job).toMatchObject({
       status: 'DRAFT',
       publishedAt: null,
-      title: 'Cybersecurity Specialist',
-      internalOccupationalReference: 'NOC 21220',
+      title: 'QA Synthetic Draft Role',
+      internalOccupationalReference: 'NOC 99999 QA-INTERNAL',
       employmentType: null,
       schedule: null,
       description: '',
@@ -169,18 +184,18 @@ describe('the real initial role (Doc 18 section 110)', () => {
 
     const app = buildConnectedApp();
     expect((await request(app).get('/api/v1/jobs')).body.data.items).toEqual([]);
-    expect((await request(app).get('/api/v1/jobs/cybersecurity-specialist')).status).toBe(404);
+    expect((await request(app).get('/api/v1/jobs/qa-synthetic-draft-role')).status).toBe(404);
   });
 
   it('cannot be published while its content is AWAITING INPUT — nothing is written', async () => {
-    await provision(realRole());
-    const before = await stored('cybersecurity-specialist');
+    await provision(draftRole());
+    const before = await stored('qa-synthetic-draft-role');
 
-    const attempt = await provision({ ...realRole(), status: 'PUBLISHED' }, { confirmLifecycle: true });
+    const attempt = await provision({ ...draftRole(), status: 'PUBLISHED' }, { confirmLifecycle: true });
     expect(attempt.outcome).toBe('refused');
     expect(codes(attempt)).toEqual(['AWAITING_INPUT', 'NOT_PUBLISH_READY']);
 
-    const after = await stored('cybersecurity-specialist');
+    const after = await stored('qa-synthetic-draft-role');
     expect(after.status).toBe('DRAFT');
     expect(after.updatedAt.getTime()).toBe(before.updatedAt.getTime());
   });
@@ -630,15 +645,22 @@ describe('the provisioning CLI against the test database', () => {
     }
   }, 120_000);
 
-  it('provisions the committed real initial role file as DRAFT through the CLI', async () => {
-    const result = cli(['apply', '--file', REAL_ROLE_FILE]);
-    expect(result.code).toBe(0);
-    expect(result.output).toMatch(/result\s+: CREATED/);
-    expect(result.output).toMatch(/awaiting input\s+: location, eligibleWorkCountries, employmentType, schedule, description/);
-    expect((await stored('cybersecurity-specialist')).status).toBe('DRAFT');
+  it('provisions a synthetic draft role file as DRAFT through the CLI', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'valida-b3-draft-cli-'));
+    try {
+      const file = join(dir, 'qa-draft-role.json');
+      writeFileSync(file, JSON.stringify(draftRole()));
+      const result = cli(['apply', '--file', file]);
+      expect(result.code).toBe(0);
+      expect(result.output).toMatch(/result\s+: CREATED/);
+      expect(result.output).toMatch(/awaiting input\s+: location, eligibleWorkCountries, employmentType, schedule, description/);
+      expect((await stored('qa-synthetic-draft-role')).status).toBe('DRAFT');
 
-    const publish = cli(['apply', '--file', REAL_ROLE_FILE, '--confirm-lifecycle']);
-    expect(publish.code).toBe(0); // status in the file is DRAFT: nothing to publish
-    expect(publish.output).toMatch(/UNCHANGED/);
+      const publish = cli(['apply', '--file', file, '--confirm-lifecycle']);
+      expect(publish.code).toBe(0); // status in the file is DRAFT: nothing to publish
+      expect(publish.output).toMatch(/UNCHANGED/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   }, 120_000);
 });

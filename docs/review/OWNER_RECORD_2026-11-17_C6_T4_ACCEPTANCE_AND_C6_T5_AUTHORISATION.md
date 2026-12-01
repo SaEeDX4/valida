@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-17 |
-| Decided by | Saeed (owner), after Astra's review of C6-T4 and its corrections 1 and 2 |
+| Decided by | the owner, after Astra's review of C6-T4 and its corrections 1 and 2 |
 | Source | The owner's instruction "Execute C6-T5 locally. The owner has approved D-6 and the full T5 scope" (2026-11-17), which names the accepted local `c6-work` baseline |
 | Recorded by | Claude, on the local branch `c6-work`. Nothing is pushed |
 | Governing | Doc 00 §5 (change control); Doc 13 §146; Doc 17 QA-040; Doc 18 C6 (§§173–179); C6 plan revision 3, §10 steps 2b and 2d, §8.4, §11 (D-2, D-6) |
@@ -41,7 +41,7 @@ The requirement that the S3 bucket have versioning enabled (`VERSION_BOUND_DELET
 
 D-2 (the document server is the frontend host) is the basis of step 2b, as plan §10 records.
 
-**Outside this authorisation:** GitHub writes, provisioning, purchases, deployment, DNS, production changes, live email, and changes to `C:\ME\Valida`. Later C6 implementation needs a separate approval. Production candidate acknowledgements stay disabled. The genuine vacancy stays Draft through the Release E gates, including E6.
+**Outside this authorisation:** GitHub writes, provisioning, purchases, deployment, DNS, production changes, live email, and changes to `C:\App\Valida`. Later C6 implementation needs a separate approval. Production candidate acknowledgements stay disabled. The genuine vacancy stays Draft through the Release E gates, including E6.
 
 ## 4. Still open, tracked separately
 

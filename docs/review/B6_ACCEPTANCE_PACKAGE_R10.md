@@ -5,7 +5,7 @@
 | | |
 | --- | --- |
 | Milestone | Release B → **B6 — Notification Integration** (Doc 18 §§133–138); next: B7 (§§139–143) |
-| Build | **`b6-3`** — runtime unchanged since r6 (`templates.js` `46d0df76…57a3a9`, `emailLogo.js` `b52996c7…e2dc`, masthead `ac67a2cb…ea3b`); baseline GitHub `SaEeDX4/valida` `ec15048980c9e3e8134de4b3d7eeadc89b1aef96` |
+| Build | **`b6-3`** — runtime unchanged since r6 (`templates.js` `46d0df76…57a3a9`, `emailLogo.js` `b52996c7…e2dc`, masthead `ac67a2cb…ea3b`); baseline GitHub `[owner]/valida` `ec15048980c9e3e8134de4b3d7eeadc89b1aef96` |
 | r10 scope | Records only: the owner-reported live runs ([OR-2026-11-03-01](OWNER_RECORD_2026-11-03_B6_R1_LIVE_RUNS.md)); three r9 corrections (D-2 timings, J8 coverage and C3, R1 assignment and role isolation); this gate reconciliation; the publication manifest. **No runtime, test, asset or script change; no test rerun** — no change justifies one. No email, account access, push or deployment |
 | Labels | SOURCE / TEST / SIMULATION / CLIENT / AT / **OWNER-REPORTED** — never interchangeable |
 | Status | **B6 NOT ACCEPTED.** G-SUP **CLOSED** (production candidate acknowledgements disabled). G-COPY **PROPOSED**. B7 body-discard issue **OPEN**. Real vacancy **DRAFT**. Claude claims no approval |

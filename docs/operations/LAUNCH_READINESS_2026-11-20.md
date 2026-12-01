@@ -12,7 +12,7 @@
 | Release | Requirement (Doc 18) | Status | Evidence / blocker |
 | --- | --- | --- | --- |
 | **C6** | Providers, Review/Production separation, CI, deployment evidence, backup | **Review done except H2 items** | Owner record draft §2; CI 9/9; restore RECOVERY VERIFIED; rollback rehearsed |
-| C6 | Monitoring, email, Safari/Lighthouse, R1, R10, closed-mode readiness | **H2 done 2026-11-21**: all PASS. Open: iOS Safari evidence, email auth headers, error/uptime alerting gaps | Owner record §5; `C:\ME\Valida-H2-2026-11-21\HANDOFF.md` |
+| C6 | Monitoring, email, Safari/Lighthouse, R1, R10, closed-mode readiness | **H2 done 2026-11-21**: all PASS. Open: iOS Safari evidence, email auth headers, error/uptime alerting gaps | Owner record §5; `C:\App\Valida-H2-2026-11-21\HANDOFF.md` |
 | C6 | RG: owner accepts the Review/release SHA; act I: `main` fast-forward | Open, after H2 | GHSA exception expires **2026-12-18T05:31Z** — RG and act I must land first |
 | C6 | Production services, domain, backup activation (D-11) | Open, after act I | Plan §4 |
 | **C7** | Live browser → frontend → API → production MongoDB → private storage → notification → response, with a QA candidate; all Doc 17 Phase 1 requirements | Not started | Needs Production (§4) |

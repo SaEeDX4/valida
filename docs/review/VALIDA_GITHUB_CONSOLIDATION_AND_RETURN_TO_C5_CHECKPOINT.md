@@ -8,7 +8,7 @@
 | Accepted implementation | **`2193433aff2f8b4aa6d5aae5ab7d1ae0cee2d200`**, C4, owner-accepted (tree `a879201c2985cd9d1e98f8432bc8e4e0327f39e2`) |
 | Acceptance record | **`081e666be46701d45618522600ef57d427e7769f`**, whose parent is `2193433`. It adds [`OWNER_RECORD_2026-11-10_C4_ACCEPTANCE.md`](OWNER_RECORD_2026-11-10_C4_ACCEPTANCE.md) |
 | This checkpoint | The commit that adds this file, whose parent is `081e666`. A commit cannot contain its own SHA, so that SHA is recorded **outside** the repository, in the external audit manifest and the consolidation handoff |
-| Repository | `https://github.com/SaEeDX4/valida.git` (public; default branch `main`) |
+| Repository | `https://github.com/[owner]/valida.git` (public; default branch `main`) |
 
 ## 1. The return baseline
 
@@ -20,7 +20,7 @@
   1. the separately authorised remote operations have occurred; and
   2. Astra has independently verified `main` at the exact candidate, the accepted history, and the expected remote effects.
 
-  Astra then issues the C5 assignment from the verified SHA. Astra also provides a status-first procedure for updating the owner's existing Windows folder (`C:\ME\Valida`) that preserves its local changes and configuration. That folder is not touched before then.
+  Astra then issues the C5 assignment from the verified SHA. Astra also provides a status-first procedure for updating the owner's existing Windows folder (`C:\App\Valida`) that preserves its local changes and configuration. That folder is not touched before then.
 
 ## 2. The original assignment — status of each part
 
@@ -127,7 +127,7 @@
 - live email;
 - real vacancy publication.
 
-**Left untouched:** the owner's single Windows project at `C:\ME\Valida`.
+**Left untouched:** the owner's single Windows project at `C:\App\Valida`.
 
 ## 6. Preserved references
 

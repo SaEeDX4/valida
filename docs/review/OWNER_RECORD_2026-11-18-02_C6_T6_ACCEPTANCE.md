@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-17 23:01 America/Vancouver = 2026-11-18T06:01Z |
-| Decided by | Saeed (owner), after Astra's independent review of the C6-T6 packages, including the audit-gate correction |
+| Decided by | the owner, after Astra's independent review of the C6-T6 packages, including the audit-gate correction |
 | Source | The owner's instruction "Valida — record C6-T6 acceptance and finalize the hosting assignment" |
 | Recorded by | Claude, on the local branch `c6-work`. Nothing is pushed. This record is documentation only |
 | Governing | Doc 00 §5 (change control); Doc 17 (review evidence); Doc 18 C6 (§§176–180); C6 plan revision 3 with correction 1 |
@@ -54,6 +54,6 @@ The authoritative Documents 00–18 are not held in this repository, so this rec
   - publication, pull requests and workflow dispatch;
   - purchases, provisioning, deployment, DNS and live email;
   - repository settings;
-  - changes to the Windows workspace (`C:\ME\Valida`).
+  - changes to the Windows workspace (`C:\App\Valida`).
 - Production candidate acknowledgements stay disabled. The genuine vacancy stays Draft through E6.
 - The hosting-stage assignment is a **proposal** (`docs/operations/C6_HOSTING_STAGE_ASSIGNMENT.md`). Each of its acts needs its own written authorisation.

@@ -4,7 +4,7 @@
 | --- | --- |
 | Identifier | **OD-2026-11-09-02**, the next free identifier after [OD-2026-11-09-01](OWNER_DECISION_2026-11-09-01_C4_RECRUITMENT_ORIGIN_TITLES_SOCIAL.md). No identifier is reused |
 | Date | 2026-11-09 |
-| Decided by | the owner (owner), under Doc 00 §§4–5 (a Level 1 explicit approved product change, recorded as a controlled amendment) and Doc 18 §364 |
+| Decided by | the owner, under Doc 00 §§4–5 (a Level 1 explicit approved product change, recorded as a controlled amendment) and Doc 18 §364 |
 | Source | The owner's instruction "Valida — Complete C4 locally from d69b5d3. Return one handoff for Astra's independent review." (2026-11-09) |
 | Baseline | `c4-work` at `d69b5d3c3468e98cc2bc7fe8b7a64352a20ff772`. The published C1–C3 tip is `f07ea35f6f2995d760bf06e8b5080187270e110e` |
 | Scope rule | **Only the changes this instruction covers are approved** (§1). The implementation choices in §2 are recorded for review. Everything in §3 keeps its earlier status |

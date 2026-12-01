@@ -4,7 +4,7 @@
 | --- | --- |
 | Identifier | **OD-2026-11-15-01**, the next free identifier after [OD-2026-11-10-01](OWNER_DECISION_2026-11-10-01_C5_LABEL_IN_NAME.md). No identifier is reused |
 | Date | 2026-11-15 |
-| Decided by | the owner (owner), under Doc 00 §5 change control |
+| Decided by | the owner, under Doc 00 §5 change control |
 | Source | The owner's instruction of 2026-11-15 authorising "local C6-T1 only", after Astra's review of the C6 plan, revision 3, §4.6.1 |
 | Baseline | `e2c7ce74a4555f38f1d40810016718a92ce2fa7e` — GitHub `main` and `c5-work`; the C5 acceptance record |
 | Recorded against | **Doc 13** (security: access control on public endpoints) and **Doc 15** (deployment: environment configuration) |

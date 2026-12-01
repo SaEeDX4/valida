@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-17 23:01 America/Vancouver = 2026-11-18T06:01Z |
-| Decided by | the owner (owner), after Astra's independent review of the C6-T6 packages, including the audit-gate correction |
+| Decided by | the owner, after Astra's independent review of the C6-T6 packages, including the audit-gate correction |
 | Source | The owner's instruction "Valida — record C6-T6 acceptance and finalize the hosting assignment" |
 | Recorded by | Claude, on the local branch `c6-work`. Nothing is pushed. This record is documentation only |
 | Governing | Doc 00 §5 (change control); Doc 17 (review evidence); Doc 18 C6 (§§176–180); C6 plan revision 3 with correction 1 |

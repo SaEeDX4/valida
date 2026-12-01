@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Repository | `SaEeDX4/valida` on GitHub — **public**; remote `main` = `ec15048980c9e3e8134de4b3d7eeadc89b1aef96`; existing branches `a6-work`, `b1-work` … `b5-work`, `main`; **no `b6-work` on the remote** (checked 2026-11-03) |
+| Repository | `[owner]/valida` on GitHub — **public**; remote `main` = `ec15048980c9e3e8134de4b3d7eeadc89b1aef96`; existing branches `a6-work`, `b1-work` … `b5-work`, `main`; **no `b6-work` on the remote** (checked 2026-11-03) |
 | Branch | **`b6-work`**, from `ec15048` — the existing naming convention. **Two local commits** in Claude's sandbox clone: `6da01e83958b3d886ca2518eb30382abcfde633d` (r11 — GPT verified its 334 changes) and, on top of it, the r12 documentation commit, whose SHA is in the delivery note and the include-list header (a file cannot contain the hash of its own commit). B7 later goes on its own branch from the accepted `b6-work` |
 | State | **Not pushed.** Pushed only after GPT's final recommendation, the owner's explicit B6 acceptance and the owner's authorisation, with a plain `git push origin b6-work` — never a force-push. Merging into `main` is a separate owner step |
 | Method | Every path added by an explicit list (`git add --pathspec-from-file`); no `git add -A` or `git add .`; no reset; `.gitignore` unchanged. After the commit, every published file is checked against the private original: identical, or equal to the original with rules P1–P3 applied |

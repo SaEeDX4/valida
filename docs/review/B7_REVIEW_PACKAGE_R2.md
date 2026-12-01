@@ -213,7 +213,7 @@ Use a **separate clone**, so the original workspace and its uncommitted work are
 **1. Get the reviewed commits** (PowerShell):
 
 ```powershell
-git clone https://github.com/SaEeDX4/valida.git valida-b7-review
+git clone https://github.com/[owner]/valida.git valida-b7-review
 cd valida-b7-review
 git fetch origin b6-work
 git bundle verify ..\valida-b7-work.bundle

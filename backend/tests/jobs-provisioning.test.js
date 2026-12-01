@@ -28,16 +28,30 @@ import {
 /**
  * Job provisioning — OFFLINE part.
  *
- * Definition validation, planning, screening-identifier resolution, the real
- * initial role's definition, and the CLI's argument/input handling (which
+ * Definition validation, planning, screening-identifier resolution, a synthetic draft
+ * role's definition, and the CLI's argument/input handling (which
  * refuses before contacting any database). Writing to MongoDB — create,
  * update, re-run, lifecycle, duplicate slugs, indexes — is proven against a
  * real database in tests/db/job-provisioning.test.js.
  */
 
 const backendRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
-const REAL_ROLE_FILE = join(backendRoot, 'provisioning', 'jobs', 'cybersecurity-specialist.json');
-const readRealRole = () => JSON.parse(readFileSync(REAL_ROLE_FILE, 'utf8'));
+// A synthetic DRAFT role with every approval-dependent field AWAITING INPUT.
+// (The committed real-role definition file was removed from the repository.)
+const syntheticDraftRole = () => syntheticDefinition({
+    slug: 'qa-synthetic-draft-role',
+    title: 'QA Synthetic Draft Role',
+    awaitingInput: [
+      'location', 'eligibleWorkCountries', 'employmentType', 'schedule', 'description',
+      'responsibilities', 'requirements', 'preferredQualifications', 'screeningQuestions', 'closesAt',
+    ],
+    eligibleWorkCountries: [],
+    employmentType: null,
+    schedule: null,
+    description: '',
+    responsibilities: [],
+    requirements: [],
+  })
 
 const parse = (raw) => {
   const result = parseJobDefinition(raw);
@@ -65,18 +79,18 @@ const storedFrom = (raw, extra = {}) => {
   };
 };
 
-describe('the real initial role definition (Doc 10 s70, Doc 12 ss44-45, Doc 18 s110)', () => {
+describe('a synthetic draft role definition', () => {
   it('is a valid definition', () => {
-    expect(parseJobDefinition(readRealRole()).ok).toBe(true);
+    expect(parseJobDefinition(syntheticDraftRole()).ok).toBe(true);
   });
 
-  it('keeps the stored planning data unchanged (OD-2026-11-09-01 marks the work location AWAITING INPUT, it deletes nothing)', () => {
-    const role = parse(readRealRole());
+  it('keeps the synthetic draft data unchanged through parsing (nothing is deleted or inferred)', () => {
+    const role = parse(syntheticDraftRole());
     expect(role).toMatchObject({
-      slug: 'cybersecurity-specialist',
-      title: 'Cybersecurity Specialist',
-      internalOccupationalReference: 'NOC 21220',
-      location: { displayName: 'British Columbia, Canada', countryCode: 'CA', regionCode: 'BC', locality: null },
+      slug: 'qa-synthetic-draft-role',
+      title: 'QA Synthetic Draft Role',
+      internalOccupationalReference: 'NOC 99999 QA-INTERNAL',
+      location: { displayName: 'QA Region, Canada', countryCode: 'CA', regionCode: 'QA', locality: null },
       workArrangement: 'FULLY_REMOTE',
       weeklyHours: 30,
       compensation: { currency: 'CAD', amountMinor: 3500, unit: 'HOUR', gross: true },
@@ -84,7 +98,7 @@ describe('the real initial role definition (Doc 10 s70, Doc 12 ss44-45, Doc 18 s
   });
 
   it('stays DRAFT, invents nothing, and declares every approval-dependent field AWAITING INPUT', () => {
-    const role = parse(readRealRole());
+    const role = parse(syntheticDraftRole());
     expect(role.status).toBe('DRAFT');
     expect(role).toMatchObject({
       employmentType: null,
@@ -96,11 +110,11 @@ describe('the real initial role definition (Doc 10 s70, Doc 12 ss44-45, Doc 18 s
       closesAt: null,
     });
     expect(role.applicationConfig.screeningQuestions).toEqual([]);
-    // OD-2026-11-09-02: explicitly none approved, never inferred from the BC planning location or NOC 21220.
+    // Explicitly none approved, never inferred from the location or the occupational reference.
     expect(role.eligibleWorkCountries).toEqual([]);
     expect(role.awaitingInput).toEqual([
-      'location', // OD-2026-11-09-01: the historical BC planning value is not an approved location
-      'eligibleWorkCountries', // OD-2026-11-09-01/-02: the work countries are OPEN
+      'location', // a stored planning value is not an approved location
+      'eligibleWorkCountries', // the work countries are OPEN
       'employmentType',
       'schedule',
       'description',
@@ -113,7 +127,7 @@ describe('the real initial role definition (Doc 10 s70, Doc 12 ss44-45, Doc 18 s
   });
 
   it('plans a DRAFT that is not public and not publish-ready', () => {
-    const plan = planJobProvisioning({ current: null, definition: parse(readRealRole()), now: QA_NOW });
+    const plan = planJobProvisioning({ current: null, definition: parse(syntheticDraftRole()), now: QA_NOW });
     expect(plan).toMatchObject({ action: 'create', transition: null, refusals: [], publicAfter: 'NOT_PUBLIC' });
     expect(plan.readiness).toEqual({
       ready: false,
@@ -124,7 +138,7 @@ describe('the real initial role definition (Doc 10 s70, Doc 12 ss44-45, Doc 18 s
   it('cannot be published by changing its status alone', () => {
     const plan = planJobProvisioning({
       current: null,
-      definition: parse({ ...readRealRole(), status: 'PUBLISHED' }),
+      definition: parse({ ...syntheticDraftRole(), status: 'PUBLISHED' }),
       now: QA_NOW,
     });
     expect(plan.refusals.map((refusal) => refusal.code)).toEqual(['AWAITING_INPUT', 'NOT_PUBLISH_READY']);
@@ -133,7 +147,7 @@ describe('the real initial role definition (Doc 10 s70, Doc 12 ss44-45, Doc 18 s
   it('cannot be published by emptying awaitingInput while content is missing', () => {
     const plan = planJobProvisioning({
       current: null,
-      definition: parse({ ...readRealRole(), status: 'PUBLISHED', awaitingInput: [] }),
+      definition: parse({ ...syntheticDraftRole(), status: 'PUBLISHED', awaitingInput: [] }),
       now: QA_NOW,
     });
     expect(plan.refusals.map((refusal) => refusal.code)).toEqual(['NOT_PUBLISH_READY']);
@@ -143,7 +157,7 @@ describe('the real initial role definition (Doc 10 s70, Doc 12 ss44-45, Doc 18 s
     const plan = planJobProvisioning({
       current: null,
       definition: parse({
-        ...readRealRole(),
+        ...syntheticDraftRole(),
         status: 'PUBLISHED',
         awaitingInput: [field],
         employmentType: 'PART_TIME',
@@ -635,22 +649,26 @@ describe('the provisioning CLI refuses before contacting any database', () => {
   }, 60_000);
 
   it('a valid definition without MONGODB_URI fails with the value-free configuration message', () => {
-    const { code, output } = run(['plan', '--file', REAL_ROLE_FILE]);
-    expect(code).toBe(1);
-    expect(output).toMatch(/MONGODB_URI: is required/);
+    withTempDefinition(syntheticDraftRole(), (file) => {
+      const { code, output } = run(['plan', '--file', file]);
+      expect(code).toBe(1);
+      expect(output).toMatch(/MONGODB_URI: is required/);
+    });
   }, 60_000);
 
   it('an unreachable database fails with a bounded message that never prints the connection string', () => {
     const uri = 'mongodb://qa-operator:qa-s3cr3t@127.0.0.1:1/valida_provision_probe';
-    const { code, output } = run(['apply', '--file', REAL_ROLE_FILE], {
-      APP_ENV: 'local',
-      NODE_ENV: 'test',
-      MONGODB_URI: uri,
-      MONGODB_CONNECT_TIMEOUT_MS: '1000',
+    withTempDefinition(syntheticDraftRole(), (file) => {
+      const { code, output } = run(['apply', '--file', file], {
+        APP_ENV: 'local',
+        NODE_ENV: 'test',
+        MONGODB_URI: uri,
+        MONGODB_CONNECT_TIMEOUT_MS: '1000',
+      });
+      expect(code).toBe(1);
+      expect(output).toMatch(/could not be reached\. Nothing was written/);
+      expect(output).not.toContain('qa-s3cr3t');
+      expect(output).not.toMatch(/mongodb:\/\//);
     });
-    expect(code).toBe(1);
-    expect(output).toMatch(/could not be reached\. Nothing was written/);
-    expect(output).not.toContain('qa-s3cr3t');
-    expect(output).not.toMatch(/mongodb:\/\//);
   }, 60_000);
 });

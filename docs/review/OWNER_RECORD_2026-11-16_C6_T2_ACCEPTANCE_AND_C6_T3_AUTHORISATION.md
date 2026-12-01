@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-16 |
-| Decided by | the owner (owner), after Astra's review of the C6-T2 handoff |
+| Decided by | the owner, after Astra's review of the C6-T2 handoff |
 | Source | The owner's instruction "Message for Claude — Valida C6-T3" (2026-11-16) |
 | Recorded by | Claude, on the local branch `c6-work`. Nothing is pushed |
 | Governing | Doc 00 §5 (change control); Doc 18, C6 (§§173–182); C6 plan revision 3, §§4.6.2–4.6.5 |

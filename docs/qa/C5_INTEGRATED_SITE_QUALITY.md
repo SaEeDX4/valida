@@ -355,7 +355,7 @@ All at `b354744` (the last commit that changes product or test code), 2026-11-10
 **Safe set-up on the exact candidate (Windows, PowerShell).**
 
 ```powershell
-git clone https://github.com/SaEeDX4/valida.git C:\Temp\valida-c5-review   # a NEW folder; main is 389c421
+git clone https://github.com/[owner]/valida.git C:\Temp\valida-c5-review   # a NEW folder; main is 389c421
 cd C:\Temp\valida-c5-review
 git fetch C:\path\to\<the handoff bundle> c5-work
 git checkout --detach <final SHA from the handoff>
@@ -799,7 +799,7 @@ From `5fc7fae` (tree `03c6fdf`), on Astra's instruction "focused motion-recorder
 > **WARNING: the set-up DELETES the database named in `MONGODB_TEST_URI` every time it starts.** Use a new, disposable name (`valida_test_c5_manual`). The suite refuses any name that is not `valida_test` or `valida_test_<suffix>`. Never point it at a database you want to keep. Use a **new folder**, never the working copy.
 
 ```powershell
-git clone https://github.com/SaEeDX4/valida.git C:\Temp\valida-c5-review
+git clone https://github.com/[owner]/valida.git C:\Temp\valida-c5-review
 cd C:\Temp\valida-c5-review
 git fetch C:\path\to\c5-work-389c421..<final>.bundle c5-work      # the cumulative bundle in the handoff
 git checkout --detach <final SHA from the handoff>

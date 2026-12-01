@@ -4,7 +4,7 @@
 | --- | --- |
 | Decision ID | **OD-2026-10-26-02** — the next unused identifier. It maps the owner's record reference `VALIDA03-2026-10-26-SIX-APPROVALS`. **OD-2026-10-26-01 is not overwritten.** |
 | Date | **2026-10-26** (America/Vancouver) |
-| Decided by | the owner (owner), under Doc 00 §5 (change control) and Doc 18 §364 (change control after baseline) |
+| Decided by | the owner, under Doc 00 §5 (change control) and Doc 18 §364 (change control after baseline) |
 | Source | Part I of the owner's record `Valida_B6_Owner_Approvals_and_Stage2_Draft_2026-10-26.md` (received as `0e7301de-…`, SHA-256 `39c4f1adee6879e147d23a1915735ade57be557d4cb45c51f5a6883cf69bcc27`). Part I cites the owner's explicit message in VALIDA 03 on 2026-10-26 beginning "I officially approve all six recommended choices from your latest rev5 review", and states that this is direct owner approval, not an inference from GPT's recommendations. On 2026-10-26 at 13:35 the owner instructed Claude to integrate Part I. Claude did not see the VALIDA 03 message itself. |
 | Type | **Addendum.** It supplements decision package rev 5 and OD-2026-10-26-01, and overwrites neither. Where it changes a status recorded there, those documents now point here. |
 | Scope rule | **Only the six choices in §1 are approved.** Every other item keeps its recorded status (§3). |

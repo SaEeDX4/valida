@@ -11,7 +11,7 @@
 | State | Status |
 | --- | --- |
 | Accepted | **Yes** — OD-2026-11-04-01 |
-| Published | `b6-work` pushed to `SaEeDX4/valida` with a normal push; remote head verified at `6173eea…4151` (2026-11-04) before this addendum was added on top as a separate documentation-only commit |
+| Published | `b6-work` pushed to `[owner]/valida` with a normal push; remote head verified at `6173eea…4151` (2026-11-04) before this addendum was added on top as a separate documentation-only commit |
 | Merged into `main` | **No** — not authorised |
 | Deployed | **No** — not authorised |
 

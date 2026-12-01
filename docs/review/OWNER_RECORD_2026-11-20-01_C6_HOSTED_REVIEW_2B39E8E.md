@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | **DRAFT — prepared by Claude for the owner's written confirmation.** It records results and the owner's in-session deviation acceptance; it decides nothing else |
 | Date | Review window 2026-11-19 14:52Z → 2026-11-20 23:08Z |
-| Decided by | the owner (owner): the G-ACCESS deviation acceptance of 2026-11-20 ("Accept, proceed"), §3. Everything else here is a result, not a decision |
+| Decided by | the owner: the G-ACCESS deviation acceptance of 2026-11-20 ("Accept, proceed"), §3. Everything else here is a result, not a decision |
 | Source | The owner's instructions of 2026-11-19 (authorised private hosted Review, CAD 75 ceiling, Render and Atlas only) and 2026-11-20 (prepare the C6 owner record) |
 | Recorded by | Claude, on the local branch `c6-work`. **Not committed, not pushed** |
 | Governing | Doc 18 C6 (§§176–180); runbooks 1–3 (`docs/operations/C6_RUNBOOK_*`); CR-2026-11-18-AN (Atlas-native recovery) |

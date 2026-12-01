@@ -4,7 +4,7 @@
 | --- | --- |
 | Decision ID | **OD-2026-11-02-01**, the next unused identifier. Earlier decisions (OD-2026-10-25-01, OD-2026-10-26-01, -02, -03, OD-2026-10-27-01), owner feedback OF-2026-10-27-01 and owner record OR-2026-11-01-01 are preserved unchanged. |
 | Date | **2026-11-02**, the owner's instruction, preserved as `docs/qa/b6-stage3/evidence/EV-S3-OC3-outlook-classic-c2p04-mockups-1to1/owner-instruction-2026-11-02.txt` (SHA-256 `58aa8bb64e81feb2a94b478da455ecff026968a89fc7a9efb27786943977873b`) |
-| Decided by | the owner (owner), under Doc 00 §5 and Doc 18 §364 |
+| Decided by | the owner, under Doc 00 §5 and Doc 18 §364 |
 | Source text | "This message records my explicit approval and sandbox implementation authorization." — "These decisions are APPROVED, not merely preferences" |
 | Status | **B6 NOT ACCEPTED.** G-SUP **CLOSED**. G-COPY **PROPOSED, NOT APPROVED**. The B7 body-discard issue **OPEN**. The real vacancy **DRAFT**. |
 

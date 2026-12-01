@@ -4,7 +4,7 @@
 | --- | --- |
 | Record ID | **OF-2026-10-27-01** — an owner-**feedback** record, not a decision. It approves, rejects or changes no runtime item by itself. Owner decisions keep their `OD-…` identifiers; none is created here. |
 | Date | **2026-10-27**, the owner's instruction of 16:10 (America/Vancouver), preserved as `docs/qa/b6-stage3/evidence/EV-S3-OC1-outlook-classic-offline/owner-instruction-2026-10-27-1610.txt` (SHA-256 `7de0a8e512cba0324e6fa3cf696a37c70e22d54cfbee5832264ad85179671659`) |
-| From | the owner (owner) |
+| From | the owner |
 | Source text | "The owner explicitly rejects the isolated black rectangle around the white Valida logo when Outlook displays a light message background." and "Record this as new visual feedback qualifying the previous asset approval; do not erase the historical approval." |
 | Evidence | EV-S3-OC1 — owner-run offline Outlook classic screenshots S2, S4, S6 (light message background) and the crop S3 ([addendum](../qa/b6-stage3/EV-S3-OC1_OUTLOOK_CLASSIC_OFFLINE_ADDENDUM.md)) |
 | Status kept | **B6 NOT ACCEPTED.** G-SUP **CLOSED**. G-COPY **PROPOSED, NOT APPROVED**. The B7 body-discard issue **OPEN**. The real vacancy **DRAFT**. |

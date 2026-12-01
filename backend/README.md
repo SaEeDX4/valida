@@ -128,8 +128,8 @@ npm run verify:b7      # B7 / Release B gate — see "B7 verification" below
 npm run test:coverage  # coverage diagnostic (offline suite; no threshold)
 npm run db:indexes:apply
 npm run db:indexes:check
-npm run jobs:provision:plan  -- --file provisioning/jobs/cybersecurity-specialist.json
-npm run jobs:provision:apply -- --file provisioning/jobs/cybersecurity-specialist.json
+npm run jobs:provision:plan  -- --file provisioning/jobs/<job-definition>.json
+npm run jobs:provision:apply -- --file provisioning/jobs/<job-definition>.json
 ```
 
 `npm test` deliberately excludes `tests/db`. Those tests need a real MongoDB;
@@ -1050,31 +1050,22 @@ state of one Job — and identified by its `slug`:
 | `title` … `closesAt` | every content field of Doc 10 §19, all present (use `null` / `""` / `[]` for empty). Money is `compensation.amountMinor` in integer minor units (`3500` = CAD 35.00); `closesAt` is an ISO 8601 time with an offset, or `null` |
 | `eligibleWorkCountries` | **optional** (OD-2026-11-09-02): the countries from which Valida has approved an employee to perform this remote role, as uppercase ISO 3166-1 alpha-2 codes in display order, each once (`["NZ", "DE"]`). **Omitted** keeps the stored list (a new Job gets none); **`[]`** deliberately clears it; a list sets exactly those codes. Allowed on a `FULLY_REMOTE` Job (or a Draft with no arrangement yet) only. Lowercase, unassigned or duplicate codes are refused before the database is contacted. A change is material (Doc 12 §41). It is never derived from `location`, the occupational reference, a publication country or a visitor's region |
 
-The committed definition of the **real initial role** is
-`provisioning/jobs/cybersecurity-specialist.json`. It holds the planning data
-— *Cybersecurity Specialist*, internal occupational reference `NOC 21220`
-(never public, and no Canada-only restriction), `FULLY_REMOTE` with an
-international recruitment audience, 30 hours/week, CAD 35.00 gross per hour —
-and *British Columbia, Canada* as the **historical planning value** of the
-physical work location (Master Prompt §6, Doc 10 §70; not an eligible work
-country). Per OD-2026-11-09-01 and OD-2026-11-09-02 it declares **AWAITING
-INPUT** for the physical work location, the **eligible work countries**
-(`eligibleWorkCountries: []`, OPEN pending company and employment
-arrangements), the employment type, final schedule wording, description,
-responsibilities, requirements, preferred qualifications, screening questions
-and closing date. Its status is `DRAFT`, and its publication remains subject
-to the Release E gates, including E6. Nothing may be
-invented to make it publishable (Doc 12 §45); the illustrative values in the
-Doc 09 API examples are not approval.
+No real role definition is committed in this repository. A definition file
+is supplied by the operator with `--file` at provisioning time; the test
+suites use synthetic definitions only. A real vacancy's definition stays
+`DRAFT` and declares **AWAITING INPUT** for every approval-dependent field
+until approved content exists — nothing may be invented to make it
+publishable (Doc 12 §45); the illustrative values in the Doc 09 API examples
+are not approval.
 
 ### Commands (Windows PowerShell, from `backend/`)
 
 ```powershell
 # 1. See exactly what would change. Writes nothing.
-npm run jobs:provision:plan -- --file provisioning/jobs/cybersecurity-specialist.json
+npm run jobs:provision:plan -- --file provisioning/jobs/<job-definition>.json
 
 # 2. Make that change.
-npm run jobs:provision:apply -- --file provisioning/jobs/cybersecurity-specialist.json
+npm run jobs:provision:apply -- --file provisioning/jobs/<job-definition>.json
 ```
 
 Both act on the database named by `MONGODB_URI` (from `.env`, or the shell for

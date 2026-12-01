@@ -4,7 +4,7 @@
 | --- | --- |
 | Record ID | **OR-2026-11-01-01** — a record of the owner's statements. It creates no new approval. |
 | Date | **2026-11-01**, the owner's instruction, preserved as `docs/qa/b6-stage3/evidence/EV-S3-OC2-outlook-classic-c2p04-mockups/owner-instruction-2026-11-01.txt` (SHA-256 `52eec6506688656bd251699120f8f7f46e19596d180070a7d7b5e78ca6c3ede4`) |
-| From | the owner (owner) |
+| From | the owner |
 | Status kept | **B6 NOT ACCEPTED.** G-SUP **CLOSED**. G-COPY **PROPOSED, NOT APPROVED**. The B7 body-discard issue **OPEN**. The real vacancy **DRAFT**. |
 
 ## 1. Authorisation scope — correction

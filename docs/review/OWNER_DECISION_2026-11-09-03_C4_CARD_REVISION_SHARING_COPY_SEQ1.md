@@ -4,7 +4,7 @@
 | --- | --- |
 | Identifier | **OD-2026-11-09-03**, the next free identifier after [OD-2026-11-09-02](OWNER_DECISION_2026-11-09-02_C4_SOCIAL_CARD_AND_ELIGIBLE_WORK_COUNTRIES.md). No identifier is reused |
 | Date | 2026-11-09 |
-| Decided by | the owner (owner), under Doc 00 §§4–5 (a Level 1 explicit approved product change, recorded as a controlled amendment) and Doc 18 §364 |
+| Decided by | the owner, under Doc 00 §§4–5 (a Level 1 explicit approved product change, recorded as a controlled amendment) and Doc 18 §364 |
 | Source | The owner's instruction "Valida C4 r4 — Revise the social card and correct the E6 decision record" (2026-11-09) |
 | Baseline | The reviewed technical baseline `86e1459fe03b2c686ccbf4e543c5774a02882019` on `c4-work` |
 | Scope rule | **Only what this instruction covers is decided here.** Everything else keeps its earlier status. The r3 handoff and the earlier decision records are kept unchanged |

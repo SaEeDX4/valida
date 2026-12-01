@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Authority | The owner's instruction "Valida — Publish accepted C1–C3 and complete the focused C4 corrections" (2026-11-07). It authorised publishing exactly `f07ea35f6f2995d760bf06e8b5080187270e110e` to `refs/heads/c3-work` in `https://github.com/SaEeDX4/valida.git`, as the only remote write |
+| Authority | The owner's instruction "Valida — Publish accepted C1–C3 and complete the focused C4 corrections" (2026-11-07). It authorised publishing exactly `f07ea35f6f2995d760bf06e8b5080187270e110e` to `refs/heads/c3-work` in `https://github.com/[owner]/valida.git`, as the only remote write |
 | Recorded by | Claude, in the C4 documentation commit on `c4-work`, after remote verification |
 | Supersedes | The "branch-published: no" state of C1, C2 and C3 in [`OWNER_RECORD_2026-11-07_C3_ACCEPTANCE.md`](OWNER_RECORD_2026-11-07_C3_ACCEPTANCE.md), which was accurate when written |
 
@@ -19,7 +19,7 @@
 ## The push (08:18:55–08:19:00 UTC)
 
 ```
-git push --no-follow-tags https://github.com/SaEeDX4/valida.git f07ea35f6f2995d760bf06e8b5080187270e110e:refs/heads/c3-work
+git push --no-follow-tags https://github.com/[owner]/valida.git f07ea35f6f2995d760bf06e8b5080187270e110e:refs/heads/c3-work
  * [new branch]      f07ea35f6f2995d760bf06e8b5080187270e110e -> c3-work
 exit 0
 ```

@@ -4,7 +4,7 @@
 | --- | --- |
 | Decision ID | **OD-2026-10-25-01** |
 | Date | **2026-10-25** (America/Vancouver). Recorded the same day from the owner's instruction in this working session. |
-| Decided by | the owner (owner), under Doc 00 §5 (Level 1 — explicit approved product change) and Doc 18 §364 (change control after baseline) |
+| Decided by | the owner, under Doc 00 §5 (Level 1 — explicit approved product change) and Doc 18 §364 (change control after baseline) |
 | Type | **Superseding business decision.** It replaces an earlier owner request; no baselined canonical requirement is deleted (§4). |
 | Status of this record | The **business direction is APPROVED** by the owner. **Everything technical below is PROPOSED** and remains subject to GPT review and owner approval: tool steps, folder scope, security tooling, devices, manifest format and the automated-message copy design. **B6 remains NOT ACCEPTED.** |
 | Record revision | **rev 3** (2026-10-25). Corrections only; the approved direction (§1) and the acknowledgements (§2) are unchanged. §3: the Titan sign-in row no longer says that 2FA blocks third-party clients (R3-01); the `shervin@` row quotes the governing Doc 14 text exactly (R3-06); rows added for the local-data inventory and the cache encryption boundary (R3-03, R3-04). §5: AMD-OD-01 and AMD-OD-03 extended (no sending or source change; content completeness). §6: the G-COPY reference corrected to copy design **§6**, and G-COPY described as a proposed gate, not a B6 blocker (R3-06). |

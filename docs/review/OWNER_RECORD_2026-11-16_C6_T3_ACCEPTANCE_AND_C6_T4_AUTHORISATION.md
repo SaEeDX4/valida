@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-16 |
-| Decided by | the owner (owner), after Astra's review of C6-T3 and its correction 1 |
+| Decided by | the owner, after Astra's review of C6-T3 and its correction 1 |
 | Source | The owner's instruction authorising "C6-T4, local private résumé storage" (2026-11-16), which names the accepted local `c6-work` baseline |
 | Recorded by | Claude, on the local branch `c6-work`. Nothing is pushed |
 | Governing | Doc 00 §5 (change control); Doc 18 C6 (§§173–176); C6 plan revision 3, §10 step 2a |

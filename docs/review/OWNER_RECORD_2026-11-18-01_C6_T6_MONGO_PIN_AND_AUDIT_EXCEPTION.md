@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 2026-11-17 22:31 America/Vancouver = **2026-11-18T05:31:00Z** |
-| Decided by | the owner (owner) |
+| Decided by | the owner |
 | Source | The owner's instruction "Valida — final consolidated C6-T6 local CI correction and hosting handoff", continuing from `edd286eb7cda7c4ff0e4908b3da4dfd334ef45ab` on `c6-work` |
 | Recorded by | Claude, on the local branch `c6-work`. Nothing is pushed |
 | Governing | Doc 00 §5 (change control); Doc 13 §136 (dependency scanning in CI), §137 (a high-risk dependency issue is release-blocking until mitigated, upgraded or **explicitly risk-accepted**), §310 (risk acceptance: reason, risk, assets, mitigating control, owner, expiry), SEC-100; Doc 15 (CI); Doc 18 C6 §178 |

@@ -22,11 +22,13 @@ export function ProseLead({ children }) {
  * A titled document section.
  *
  * Renders a real <section> with an <h2>, so the document outline matches the
- * visual hierarchy (Doc 05 section 149).
+ * visual hierarchy (Doc 05 section 149). An optional `id` makes the section
+ * a fragment target (the Contact page's General Enquiries section is the
+ * header CTA's destination, Proposal 1).
  */
-export function ProseSection({ title, children }) {
+export function ProseSection({ title, id, children }) {
   return (
-    <section className={styles.section}>
+    <section id={id} className={styles.section}>
       <h2 className={`t-h4 ${styles.heading}`}>{title}</h2>
       {children}
     </section>

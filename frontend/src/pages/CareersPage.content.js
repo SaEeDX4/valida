@@ -32,6 +32,11 @@ export const OPEN_ROLES = {
   empty: {
     heading: 'No open roles right now.',
     body: 'There are currently no published positions at Valida. When a role opens, the details will be posted here.',
+    // Secondary actions so the empty state is not a dead end (P-05). They
+    // promise nothing about future roles — they only route the visitor to
+    // pages that exist today.
+    aboutAction: 'Learn more about Valida',
+    contactAction: 'Contact us',
   }, // s89
   error: {
     heading: 'Open roles are temporarily unavailable.',

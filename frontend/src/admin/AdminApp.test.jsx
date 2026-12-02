@@ -80,6 +80,10 @@ function renderAdmin(path) {
 
 beforeEach(() => {
   setCsrfToken(null);
+  // The admin route tree now mounts the shared RouteChangeHandler, which
+  // calls window.scrollTo on navigation; jsdom does not implement it, so —
+  // like the public route suites — stub it and let tests assert the calls.
+  window.scrollTo = vi.fn();
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -243,6 +247,36 @@ describe('overview and application review (Doc 12 s142, s156-165)', () => {
     );
     renderAdmin('/admin/applications/a1b2c3d4e5f6a1b2c3d4e5f6');
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeTruthy();
+  });
+});
+
+describe('route-change focus landing (A-01; Proposal 2)', () => {
+  const shellApi = () => ({
+    'GET /auth/csrf': ok({ csrfToken: 'c' }),
+    'GET /auth/session': ok(OWNER),
+    'GET /admin/overview': ok(OVERVIEW),
+    'GET /admin/jobs': ok({ items: [], pagination: { page: 1, limit: 20, total: 0, totalPages: 0 } }),
+    'GET /admin/applications': ok({ items: [], pagination: { page: 1, limit: 20, total: 0, totalPages: 0 } }),
+  });
+
+  it('lands focus on the main content when navigating inside the shell', async () => {
+    installApi(shellApi());
+    const user = userEvent.setup();
+    renderAdmin('/admin/jobs');
+    expect(await screen.findByRole('heading', { name: 'Jobs' })).toBeTruthy();
+    await user.click(screen.getByRole('link', { name: 'Applications' }));
+    expect(await screen.findByRole('heading', { name: 'Applications' })).toBeTruthy();
+    const main = document.getElementById('main-content');
+    expect(main).toBeTruthy();
+    expect(document.activeElement).toBe(main);
+    expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0, left: 0 }));
+  });
+
+  it('does not steal focus on the first render of the shell', async () => {
+    installApi(shellApi());
+    renderAdmin('/admin/jobs');
+    expect(await screen.findByRole('heading', { name: 'Jobs' })).toBeTruthy();
+    expect(document.activeElement).not.toBe(document.getElementById('main-content'));
   });
 });
 

@@ -18,7 +18,7 @@ const fixture = (pkg) => ({
   reportText: readFileSync(path.join(here, 'fixtures', `${pkg}-npm-audit-2026-11-18.json`), 'utf8'),
   lock: JSON.parse(readFileSync(path.join(here, 'fixtures', `${pkg}-lock-excerpt-2026-11-18.json`), 'utf8')),
 });
-const IN_FORCE = new Date('2026-11-25T00:00:00Z');
+const IN_FORCE = new Date('2026-12-15T00:00:00Z');
 const PUBLISHED = { picomatch: ['2.3.1', '4.0.6', '4.0.7'] };
 const run = (pkg, change = {}) => {
   const base = fixture(pkg);
@@ -44,8 +44,8 @@ test('the policy itself: one exception, exactly 30 days, fixed UTC times, the re
   const [e] = policy.exceptions;
   assert.equal(policy.exceptions.length, 1);
   assert.equal(policy.severityThreshold, 'high');
-  assert.equal(e.startUtc, '2026-11-18T05:31:00Z');
-  assert.equal(e.expiresUtc, '2026-12-18T05:31:00Z');
+  assert.equal(e.startUtc, '2026-12-02T07:59:00Z');
+  assert.equal(e.expiresUtc, '2027-01-01T07:59:00Z');
   assert.equal(Date.parse(e.expiresUtc) - Date.parse(e.startUtc), 30 * 86_400_000);
   assert.equal(e.advisoryRange, '<=4.0.7');
   assert.deepEqual(e.approvedVersions, ['4.0.7']);
@@ -143,11 +143,11 @@ test('the registry cannot be read → FAIL (no silent pass on a network error)',
 
 test('expiry boundaries: valid from the start, until 1 ms before the expiry; never before, never at or after', () => {
   const at = (iso) => run('backend', { now: new Date(iso) }).status;
-  assert.equal(at('2026-11-18T05:30:59.999Z'), 'FAIL');
-  assert.equal(at('2026-11-18T05:31:00.000Z'), 'PASS WITH APPROVED EXCEPTION');
-  assert.equal(at('2026-12-18T05:30:59.999Z'), 'PASS WITH APPROVED EXCEPTION');
-  assert.equal(at('2026-12-18T05:31:00.000Z'), 'FAIL');
-  assert.match(JSON.stringify(run('backend', { now: new Date('2026-12-18T05:31:00Z') }).failures), /EXPIRED/);
+  assert.equal(at('2026-12-02T07:58:59.999Z'), 'FAIL');
+  assert.equal(at('2026-12-02T07:59:00.000Z'), 'PASS WITH APPROVED EXCEPTION');
+  assert.equal(at('2027-01-01T07:58:59.999Z'), 'PASS WITH APPROVED EXCEPTION');
+  assert.equal(at('2027-01-01T07:59:00.000Z'), 'FAIL');
+  assert.match(JSON.stringify(run('backend', { now: new Date('2027-01-01T07:59:00Z') }).failures), /EXPIRED/);
 });
 
 test('audit failure: an npm error object, or an exit code other than 0/1, fails', () => {
@@ -256,7 +256,7 @@ test('the CLI keeps the raw report and npm exit code, and prints the status (not
   assert.doesNotMatch(r.stdout, /no vulnerabilities/i);
   assert.equal(readFileSync(path.join(out, 'backend-npm-audit.exit.txt'), 'utf8').trim(), '1');
   assert.equal(readFileSync(path.join(out, 'backend-npm-audit.raw.json'), 'utf8'), readFileSync(path.join(here, 'fixtures', 'backend-npm-audit-2026-11-18.json'), 'utf8'));
-  const expired = spawnSync(process.execPath, [path.join(here, 'audit-gate.mjs'), '--package', 'backend', '--out', out, '--report', path.join(here, 'fixtures', 'backend-npm-audit-2026-11-18.json'), '--audit-exit', '1', '--lock', path.join(here, 'fixtures', 'backend-lock-excerpt-2026-11-18.json'), '--now', '2026-12-18T05:31:00Z', '--registry-versions', versions], { encoding: 'utf8' });
+  const expired = spawnSync(process.execPath, [path.join(here, 'audit-gate.mjs'), '--package', 'backend', '--out', out, '--report', path.join(here, 'fixtures', 'backend-npm-audit-2026-11-18.json'), '--audit-exit', '1', '--lock', path.join(here, 'fixtures', 'backend-lock-excerpt-2026-11-18.json'), '--now', '2027-01-01T07:59:00Z', '--registry-versions', versions], { encoding: 'utf8' });
   assert.equal(expired.status, 1);
   assert.match(expired.stdout, /FAIL EXCEPTION_NOT_APPLICABLE.*EXPIRED/);
 });

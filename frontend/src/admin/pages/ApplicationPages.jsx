@@ -42,6 +42,11 @@ export function ApplicationsPage() {
     if (!('page' in patch)) next.delete('page');
     setParams(next);
   };
+  const hasFilters = ['q', 'status', 'jobId', 'from', 'to'].some((key) => params.get(key));
+  const clearFilters = () => {
+    setQ('');
+    setParams(new URLSearchParams());
+  };
   return (
     <>
       <PageHeader eyebrow="Recruitment" title="Applications" lead="Newest first. Open an application to review it, change its status, add notes and record communication." />
@@ -91,12 +96,23 @@ export function ApplicationsPage() {
             Search
           </Button>
         </div>
+        {hasFilters ? (
+          <div>
+            <Button type="button" variant="ghost" onClick={clearFilters}>
+              Clear filters
+            </Button>
+          </div>
+        ) : null}
       </form>
       <ErrorAlert error={error} title="Applications could not be loaded" />
       {loading ? <Loading /> : null}
       {data && data.items.length === 0 ? <p className={styles.muted}>No applications match.</p> : null}
       {data && data.items.length > 0 ? (
         <>
+          <p className={styles.muted} role="status">
+            {data.pagination.total} {data.pagination.total === 1 ? 'application' : 'applications'}
+            {hasFilters ? ' match the current filters' : ''}
+          </p>
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               <thead>

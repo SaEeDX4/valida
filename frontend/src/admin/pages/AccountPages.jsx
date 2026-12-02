@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import Alert from '../../components/ui/Alert/Alert.jsx';
 import Button from '../../components/ui/Button/Button.jsx';
 import Field from '../../components/ui/Field/Field.jsx';
@@ -273,7 +274,7 @@ export function AuditPage() {
                       {event.resource.type === 'APPLICATION' && event.resource.id ? (
                         <>
                           {' '}
-                          <a href={`/admin/applications/${event.resource.id}`}>open</a>
+                          <Link to={`/admin/applications/${event.resource.id}`}>open</Link>
                         </>
                       ) : null}
                     </td>

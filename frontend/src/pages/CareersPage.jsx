@@ -131,7 +131,21 @@ export default function CareersPage() {
 
           {status === RESOURCE_STATUS.SUCCESS && jobs.length === 0 ? (
             <div className={styles.stateBlock} data-testid="careers-empty">
-              <EmptyState title={OPEN_ROLES.empty.heading}>{OPEN_ROLES.empty.body}</EmptyState>
+              <EmptyState
+                title={OPEN_ROLES.empty.heading}
+                action={
+                  <>
+                    <TextLink as={Link} to={ROUTES.ABOUT}>
+                      {OPEN_ROLES.empty.aboutAction}
+                    </TextLink>{' '}
+                    <TextLink as={Link} to={ROUTES.CONTACT}>
+                      {OPEN_ROLES.empty.contactAction}
+                    </TextLink>
+                  </>
+                }
+              >
+                {OPEN_ROLES.empty.body}
+              </EmptyState>
             </div>
           ) : null}
 

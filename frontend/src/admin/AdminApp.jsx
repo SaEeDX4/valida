@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router';
 import Button from '../components/ui/Button/Button.jsx';
+import SkipLink from '../components/layout/SkipLink/SkipLink.jsx';
 import { AdminSessionProvider, useAdminSession } from './AdminSession.jsx';
 import { Loading } from './components.jsx';
 import { ActivatePage, ForgotPasswordPage, LoginPage, MfaSetup, ResetPasswordPage } from './pages/AuthPages.jsx';
@@ -37,9 +38,26 @@ function RequireAdmin() {
   return <AdminLayout />;
 }
 
+/** Per-page document titles (A-10): tabs, history and screen-reader page
+ *  announcements must be able to tell the admin pages apart. */
+function titleForPath(pathname) {
+  if (pathname === '/admin' || pathname === '/admin/') return 'Overview | Valida Admin';
+  if (pathname === '/admin/jobs/new') return 'New Job | Valida Admin';
+  if (/^\/admin\/jobs\/[^/]+\/edit$/.test(pathname)) return 'Edit Job | Valida Admin';
+  if (/^\/admin\/jobs\/[^/]+$/.test(pathname)) return 'Job | Valida Admin';
+  if (pathname.startsWith('/admin/jobs')) return 'Jobs | Valida Admin';
+  if (/^\/admin\/applications\/[^/]+$/.test(pathname)) return 'Application | Valida Admin';
+  if (pathname.startsWith('/admin/applications')) return 'Applications | Valida Admin';
+  if (pathname.startsWith('/admin/team')) return 'Team | Valida Admin';
+  if (pathname.startsWith('/admin/audit')) return 'Audit log | Valida Admin';
+  if (pathname.startsWith('/admin/security')) return 'Your security | Valida Admin';
+  return 'Valida Admin';
+}
+
 function AdminLayout() {
   const session = useAdminSession();
   const navigate = useNavigate();
+  const location = useLocation();
   useEffect(() => {
     // Robots directives are not authentication (Doc 11 s254); the document server sends them too.
     let meta = document.querySelector('meta[name="robots"]');
@@ -49,10 +67,13 @@ function AdminLayout() {
       document.head.appendChild(meta);
     }
     meta.setAttribute('content', 'noindex, nofollow');
-    document.title = 'Valida Admin';
   }, []);
+  useEffect(() => {
+    document.title = titleForPath(location.pathname);
+  }, [location.pathname]);
   return (
     <div className={styles.shell}>
+      <SkipLink />
       <aside className={styles.sidebar}>
         <a href="/admin" className={styles.brand}>
           Valida <span className={styles.brandTag}>Admin</span>

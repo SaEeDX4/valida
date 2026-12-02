@@ -380,6 +380,24 @@ function ListEditor({ label, items, onChange, description }) {
   );
 }
 
+/** The full field-error list, rendered at the top of the editor as well as
+ *  the bottom so a failed save does not require scrolling the whole form
+ *  to discover what to fix (A-07, interim step toward Proposal 3). */
+function FieldErrorSummary({ error }) {
+  if (!error?.fieldErrors?.length) return null;
+  return (
+    <Alert tone="error" title="Fields to check">
+      <ul>
+        {error.fieldErrors.map((f, i) => (
+          <li key={i}>
+            {f.field}: {f.message}
+          </li>
+        ))}
+      </ul>
+    </Alert>
+  );
+}
+
 export function JobEditorPage() {
   const { jobId } = useParams();
   const navigate = useNavigate();
@@ -425,6 +443,7 @@ export function JobEditorPage() {
       <PageHeader eyebrow={<Link to="/admin/jobs">Jobs</Link>} title={editing ? `Edit: ${data?.job.title ?? ''}` : 'New Job'} lead={editing ? 'Changes to a published role apply immediately.' : 'A new Job is saved as a Draft. Publish it from its page when it is complete.'} />
       <form className={styles.form} onSubmit={submit} noValidate>
         <ErrorAlert error={error} title="Not saved" />
+        <FieldErrorSummary error={error} />
         {error?.code === 'MATERIAL_CHANGE_CONFIRMATION_REQUIRED' ? (
           <label className={styles.checkbox}>
             <input type="checkbox" checked={confirmMaterial} onChange={(e) => setConfirmMaterial(e.target.checked)} /> This is a genuine correction of the existing role (applications already exist)
@@ -624,17 +643,7 @@ export function JobEditorPage() {
             {(props) => <TextInput {...props} type="datetime-local" value={value.closesAt} onChange={(e) => set({ closesAt: e.target.value })} />}
           </Field>
         </fieldset>
-        {error?.fieldErrors?.length ? (
-          <Alert tone="error" title="Fields to check">
-            <ul>
-              {error.fieldErrors.map((f, i) => (
-                <li key={i}>
-                  {f.field}: {f.message}
-                </li>
-              ))}
-            </ul>
-          </Alert>
-        ) : null}
+        <FieldErrorSummary error={error} />
         <div className={styles.actions}>
           <Button type="submit" loading={busy}>
             {editing ? 'Save changes' : 'Save as Draft'}

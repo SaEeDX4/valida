@@ -13,6 +13,10 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* The site is dark-only (tokens.css defines no light theme), so native
+     chrome — select popups, date pickers, scrollbars — must render in the
+     dark scheme too instead of the browser's light default. */
+  color-scheme: dark;
   /* Doc 03 section 112 — scroll hijacking is prohibited; this only smooths
      in-page anchor jumps and is disabled under reduced motion below. */
   scroll-behavior: smooth;

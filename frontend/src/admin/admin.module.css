@@ -77,7 +77,7 @@
 .navLink {
   display: block;
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-sm);
   color: var(--color-text-secondary);
   text-decoration: none;
   font-size: var(--text-body-sm);
@@ -170,7 +170,7 @@
 .panel {
   background: var(--color-surface);
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md, 10px);
+  border-radius: var(--radius-md);
   padding: var(--space-6);
   min-inline-size: 0;
 }
@@ -227,7 +227,7 @@
 
 .fieldset {
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md, 10px);
+  border-radius: var(--radius-md);
   padding: var(--space-5);
   margin: 0;
   display: flex;
@@ -253,7 +253,7 @@
   min-block-size: 2.75rem;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-control-border);
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-sm);
   background: var(--color-bg-tertiary);
   color: var(--color-text-primary);
 }
@@ -298,7 +298,7 @@
 .tableWrap {
   overflow-x: auto;
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md, 10px);
+  border-radius: var(--radius-md);
 }
 
 .table {
@@ -430,7 +430,7 @@
   block-size: auto;
   padding: var(--space-3);
   background: var(--color-text-primary);
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-sm);
 }
 
 .secret {
@@ -441,7 +441,7 @@
   padding: var(--space-3);
   background: var(--color-bg-tertiary);
   border: 1px solid var(--color-border-medium);
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-sm);
 }
 
 .codes {
@@ -455,7 +455,7 @@
   font-size: var(--text-body-sm);
   background: var(--color-bg-tertiary);
   border: 1px solid var(--color-border-medium);
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-sm);
 }
 
 /* --------------------------------------------------------- auth screens -- */
@@ -473,7 +473,7 @@
   max-inline-size: 30rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border-medium);
-  border-radius: var(--radius-lg, 14px);
+  border-radius: var(--radius-lg);
   padding: var(--space-8) var(--space-7);
   display: flex;
   flex-direction: column;
@@ -489,7 +489,7 @@
 .dialog {
   inline-size: min(32rem, calc(100% - 2 * var(--gutter)));
   border: 1px solid var(--color-border-medium);
-  border-radius: var(--radius-lg, 14px);
+  border-radius: var(--radius-lg);
   background: var(--color-surface-raised);
   color: var(--color-text-primary);
   padding: var(--space-6);

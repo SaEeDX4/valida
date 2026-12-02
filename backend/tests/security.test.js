@@ -21,10 +21,10 @@ describe('security headers', () => {
     expect(headers['content-security-policy']).toBe("default-src 'none';frame-ancestors 'none';base-uri 'none';form-action 'none'");
   });
 
-  it('C6-T5: sends no Strict-Transport-Security (HSTS is the owner\'s plan step P9)', async () => {
+  it('sends Strict-Transport-Security: one year, no includeSubDomains or preload (plan step P9 closed by the owner 2026-12-01, security review F-01)', async () => {
     for (const path of [HEALTH, '/api/v1/nope']) {
       const { headers } = await request(buildApp()).get(path);
-      expect(headers['strict-transport-security']).toBeUndefined();
+      expect(headers['strict-transport-security']).toBe('max-age=31536000');
     }
   });
 

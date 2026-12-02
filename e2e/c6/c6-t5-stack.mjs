@@ -148,7 +148,7 @@ const docHeaders = (r) => ({
   cacheControl: r.headers['cache-control'] ?? null,
   file: r.file,
 });
-const docOk = (h, release = RELEASE) => h.csp && h.reportOnly === null && h.nosniff && h.referrer === 'strict-origin-when-cross-origin' && h.permissions && h.frame === 'DENY' && h.hsts === null && h.release === release;
+const docOk = (h, release = RELEASE) => h.csp && h.reportOnly === null && h.nosniff && h.referrer === 'strict-origin-when-cross-origin' && h.permissions && h.frame === 'DENY' && h.hsts === 'max-age=31536000' && h.release === release;
 const apiHeaders = (r) => ({
   status: r.status,
   csp: r.headers['content-security-policy'] ?? null,
@@ -158,7 +158,7 @@ const apiHeaders = (r) => ({
   cacheControl: r.headers['cache-control'] ?? null,
   file: r.file,
 });
-const apiOk = (h, release = RELEASE) => h.csp === EXPECTED_API_CSP && h.nosniff === 'nosniff' && h.hsts === null && h.release === release;
+const apiOk = (h, release = RELEASE) => h.csp === EXPECTED_API_CSP && h.nosniff === 'nosniff' && h.hsts === 'max-age=31536000' && h.release === release;
 
 function multipart(fields, file) {
   const boundary = `----qa${randomBytes(12).toString('hex')}`;

@@ -48,8 +48,10 @@
  *   X-Frame-Options: DENY (legacy companion of frame-ancestors)
  *   X-Valida-Release: the commit, when configured (releaseIdentity.js)
  *
- * NOT here: Strict-Transport-Security. HSTS is activated by the owner at plan
- * step P9, on the production apex, with a short max-age first (Doc 13 §31).
+ * Strict-Transport-Security: max-age=31536000 — one year, no
+ * includeSubDomains, no preload. The plan step P9 activation (Doc 13 §31)
+ * was closed by the owner on 2026-12-01 (security review F-01); the policy
+ * stays subdomain-free until the owner extends it deliberately.
  */
 import { RELEASE_HEADER, stampRelease } from '../../backend/src/config/releaseIdentity.js';
 import { resolveJobApiPreloadBase } from './renderDocument.js';
@@ -90,6 +92,7 @@ export function documentSecurityHeaders({ browserApiBase = '' } = {}) {
     'referrer-policy': REFERRER_POLICY,
     'permissions-policy': PERMISSIONS_POLICY,
     'x-frame-options': 'DENY',
+    'strict-transport-security': 'max-age=31536000',
   });
 }
 

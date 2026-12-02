@@ -184,14 +184,16 @@ export function createApp({
    *     Helmet's defaults had added broad sources (`https:`, `data:`,
    *     'unsafe-inline' for styles) and `upgrade-insecure-requests`, none of
    *     which a JSON API uses (Doc 13 §35);
-   *   - Strict-Transport-Security is NOT sent. Helmet sends a one-year,
-   *     includeSubDomains policy by default; HSTS is activated deliberately, at
-   *     plan step P9 by the owner (Doc 13 §31: not before the domain topology
-   *     is known).
+   *   - Strict-Transport-Security IS sent: one year, without includeSubDomains
+   *     or preload (Helmet's default adds includeSubDomains, so it is turned
+   *     off explicitly below). The plan step P9 deferral (Doc 13 §31: not
+   *     before the domain topology is known) was closed by the owner on
+   *     2026-12-01 (security review F-01): the topology is known, and the
+   *     policy stays subdomain-free until the owner extends it deliberately.
    */
   app.use(
     helmet({
-      strictTransportSecurity: false,
+      strictTransportSecurity: { maxAge: 31536000, includeSubDomains: false },
       contentSecurityPolicy: {
         useDefaults: false,
         directives: {

@@ -90,7 +90,7 @@ function expectSecurityHeaders(headers, { release = SHA } = {}) {
   expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
   expect(headers['permissions-policy']).toBe(PERMISSIONS_POLICY);
   expect(headers['x-frame-options']).toBe('DENY');
-  expect(headers['strict-transport-security']).toBeUndefined();
+  expect(headers['strict-transport-security']).toBe('max-age=31536000');
   if (release === null) expect(headers[releaseHeader]).toBeUndefined();
   else expect(headers[releaseHeader]).toBe(release);
 }
@@ -161,10 +161,10 @@ describe('the policy', () => {
     },
   );
 
-  it('the header set is frozen and contains no HSTS', () => {
+  it('the header set is frozen and contains HSTS (plan step P9 closed by the owner 2026-12-01, security review F-01)', () => {
     const headers = documentSecurityHeaders({ browserApiBase: '' });
     expect(Object.isFrozen(headers)).toBe(true);
-    expect(Object.keys(headers)).toEqual(['content-security-policy', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'x-frame-options']);
+    expect(Object.keys(headers)).toEqual(['content-security-policy', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'x-frame-options', 'strict-transport-security']);
   });
 });
 

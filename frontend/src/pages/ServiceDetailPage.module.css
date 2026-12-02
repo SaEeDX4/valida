@@ -1,0 +1,117 @@
+/*
+ * Service Detail — Proposal 1.
+ * The same established patterns as Services and About: the quiet editorial
+ * hero, and statement-left / explanation-right splits (Doc 05 section 44).
+ * Every value comes from the A2 token system.
+ */
+
+/* ---------------------------------------------------------------- HERO -- */
+.hero {
+  padding-block: var(--space-12) var(--space-10);
+  border-block-end: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.heroInner {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  max-inline-size: 62rem;
+}
+
+.heroHeading { color: var(--color-text-primary); }
+
+.heroBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 60ch;
+}
+
+.heroRule {
+  inline-size: var(--space-10);
+  block-size: 2px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  border-radius: var(--radius-pill);
+}
+
+/* --------------------------------------------------------------- SPLITS -- */
+.split {
+  display: grid;
+  gap: var(--space-7);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-11);
+    align-items: start;
+  }
+}
+
+.splitHeading { color: var(--color-text-primary); }
+
+.splitIntro {
+  color: var(--color-text-secondary);
+  margin-block-start: var(--space-4);
+  max-inline-size: 34ch;
+}
+
+.splitBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.paragraph { color: var(--color-text-secondary); }
+
+/* ---------------------------------------------------------- DELIVERABLES -- */
+.deliverables {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.deliverable {
+  color: var(--color-text-secondary);
+  padding-block: var(--space-5);
+  padding-inline-start: var(--space-6);
+  border-block-start: var(--border-hairline) solid var(--color-border-subtle);
+  border-inline-start: 2px solid var(--color-accent-deep);
+}
+
+.deliverable:first-child { border-block-start: none; padding-block-start: 0; }
+.deliverable:last-child { padding-block-end: 0; }
+
+/* ----------------------------------------------------------------- CTA -- */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-inline-size: 48rem;
+}
+
+.ctaHeading { color: var(--color-text-primary); }
+.ctaBody { color: var(--color-text-secondary); }
+
+/* --------------------------------------------------------- OTHER AREAS -- */
+.moreHeading {
+  color: var(--color-text-primary);
+  margin-block-end: var(--space-7);
+}
+
+.moreList {
+  list-style: none;
+  display: grid;
+  gap: var(--space-5) var(--space-8);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) { .moreList { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .moreList { grid-template-columns: repeat(3, 1fr); } }
+
+.moreItem {
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-hairline) solid var(--color-border-medium);
+}
+
+.allServices { margin-block-start: var(--space-8); }

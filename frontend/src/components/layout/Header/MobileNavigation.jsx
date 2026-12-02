@@ -125,7 +125,10 @@ export default function MobileNavigation() {
   };
 
   const closeForDestination = (destination) => {
-    close(location.pathname === destination);
+    // A destination may carry a fragment (the header CTA targets the
+    // Contact page's General Enquiries section); "current route" is a
+    // statement about the pathname, so the fragment is not compared.
+    close(location.pathname === destination.split('#')[0]);
   };
 
   return (

@@ -5,8 +5,9 @@ design system, not a second system. This record states what the admin takes
 from the shared kit and which pieces legitimately remain admin-only
 extensions of it, so a future change extends the right layer. It records
 the state after the Proposal 2 convergence (admin/design-system review,
-2026-12); where this document and the running code disagree, the code wins
-and this record should be corrected.
+2026-12), plus the Job editor guidance added by Proposal 3; where this
+document and the running code disagree, the code wins and this record
+should be corrected.
 
 ## What the admin consumes from the shared kit
 
@@ -40,6 +41,7 @@ the same semantic tokens:
 | Timeline and facts | `.timeline`, `.timelineItem`, `.timelineMeta`, `.facts` | Status history, notes, audit and session lists; definition lists on detail pages. |
 | Auth screens | `.authScreen`, `.authCard` | The admin sign-in/activation/MFA screens' centred card layout. |
 | MFA pieces | `.qr`, `.secret`, `.codes`, `QrCode`, `RecoveryCodes` | Authenticator enrolment and recovery-code presentation; no public equivalent. |
+| Job editor guidance (Proposal 3) | `.sectionNav`/`.sectionNavLink`, `.sectionToggle`, `.sectionBody`, `.saveBar`, `EditorSection`, `EditorErrorSummary`, `useUnsavedChangesGuard` (all in `admin/pages/JobPages.jsx`) | The guided structure of the one very long operator form: collapsible sections with a section nav, a sticky save bar, a linked error summary and an unsaved-changes guard. The summary ports the Apply `ValidationSummary` pattern onto the shared `Alert` rather than importing the component: that component is pinned inside the A5 applications surface (`src/pages/A5Hygiene.test.js`), so it cannot move yet — promoting it into `components/ui/` is the recorded follow-up when a second surface needs it after the A5 surface is next unlocked. The guard's link-click interception exists because the app routes with `BrowserRouter`, which has no blocking API (`useBlocker` requires a data router). |
 
 ## Rules for future admin work
 

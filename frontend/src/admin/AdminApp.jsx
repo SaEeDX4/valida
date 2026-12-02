@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router';
 import Button from '../components/ui/Button/Button.jsx';
 import SkipLink from '../components/layout/SkipLink/SkipLink.jsx';
+import RouteChangeHandler from '../routes/RouteChangeHandler.jsx';
 import { AdminSessionProvider, useAdminSession } from './AdminSession.jsx';
 import { Loading } from './components.jsx';
 import { ActivatePage, ForgotPasswordPage, LoginPage, MfaSetup, ResetPasswordPage } from './pages/AuthPages.jsx';
@@ -114,26 +115,39 @@ function AdminLayout() {
 
 export function AdminRoutes() {
   return (
-    <Routes>
+    <>
+      {/*
+        Route-change focus landing (A-01; Proposal 2): the admin adopts the
+        public site's shared handler, so on navigation focus lands on
+        #main-content and the next Tab starts in the new page instead of
+        resuming inside the sidebar — the shell counterpart of the SkipLink
+        above. One handler above the admin routes, mirroring AppRouter.
+        When the admin is hosted by the full application, AppRouter's own
+        handler performs the identical scroll/focus actions, so behaviour
+        is the same hosted or standalone.
+      */}
+      <RouteChangeHandler />
+      <Routes>
       <Route path="login" element={<LoginPage />} />
       <Route path="activate" element={<ActivatePage />} />
       <Route path="setup-mfa" element={<MfaSetup />} />
       <Route path="forgot-password" element={<ForgotPasswordPage />} />
       <Route path="reset-password" element={<ResetPasswordPage />} />
-      <Route element={<RequireAdmin />}>
-        <Route index element={<OverviewPage />} />
-        <Route path="jobs" element={<JobsPage />} />
-        <Route path="jobs/new" element={<JobEditorPage />} />
-        <Route path="jobs/:jobId" element={<JobViewPage />} />
-        <Route path="jobs/:jobId/edit" element={<JobEditorPage />} />
-        <Route path="applications" element={<ApplicationsPage />} />
-        <Route path="applications/:applicationId" element={<ApplicationPage />} />
-        <Route path="team" element={<TeamPage />} />
-        <Route path="audit" element={<AuditPage />} />
-        <Route path="security" element={<SecurityPage />} />
-        <Route path="*" element={<Navigate to="/admin" replace />} />
-      </Route>
-    </Routes>
+        <Route element={<RequireAdmin />}>
+          <Route index element={<OverviewPage />} />
+          <Route path="jobs" element={<JobsPage />} />
+          <Route path="jobs/new" element={<JobEditorPage />} />
+          <Route path="jobs/:jobId" element={<JobViewPage />} />
+          <Route path="jobs/:jobId/edit" element={<JobEditorPage />} />
+          <Route path="applications" element={<ApplicationsPage />} />
+          <Route path="applications/:applicationId" element={<ApplicationPage />} />
+          <Route path="team" element={<TeamPage />} />
+          <Route path="audit" element={<AuditPage />} />
+          <Route path="security" element={<SecurityPage />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
+        </Route>
+      </Routes>
+    </>
   );
 }
 

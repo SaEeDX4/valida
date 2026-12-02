@@ -3,6 +3,7 @@ import qrcode from 'qrcode-generator';
 import Alert from '../components/ui/Alert/Alert.jsx';
 import Button from '../components/ui/Button/Button.jsx';
 import Field from '../components/ui/Field/Field.jsx';
+import LoadingSkeleton from '../components/ui/LoadingSkeleton/LoadingSkeleton.jsx';
 import TextInput from '../components/ui/TextInput/TextInput.jsx';
 import { adminApi } from './api/adminClient.js';
 import styles from './admin.module.css';
@@ -95,12 +96,14 @@ export function ErrorAlert({ error, title = 'That did not work' }) {
   );
 }
 
+/**
+ * The admin's loading state is the shared LoadingSkeleton (A-02;
+ * Proposal 2): a shape placeholder with one polite status announcement,
+ * replacing the former plain-text paragraph. This adapter keeps the
+ * admin's existing `label` call sites unchanged.
+ */
 export function Loading({ label = 'Loading…' }) {
-  return (
-    <p role="status" className={styles.muted}>
-      {label}
-    </p>
-  );
+  return <LoadingSkeleton label={label} />;
 }
 
 export function Pagination({ pagination, onPage }) {

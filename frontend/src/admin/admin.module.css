@@ -1,6 +1,13 @@
 /*
  * Recruitment Admin — shared styles (E2; Doc 05 Admin UX, Doc 03 tokens).
  * Semantic tokens only; relative type; no fixed layout widths; long values wrap.
+ *
+ * This module holds only the admin-only extensions of the shared design
+ * system (shell, panels, tables, badges, dialogs, pagination, timeline,
+ * auth screens, MFA pieces). Everything the shared kit provides — buttons,
+ * fields, inputs, selects, alerts, skeletons, empty states — is consumed
+ * from components/ui, never re-implemented here. The extension record is
+ * docs/design/ADMIN_DESIGN_SYSTEM_EXTENSIONS.md.
  */
 
 /* ---------------------------------------------------------------- shell -- */
@@ -261,19 +268,8 @@ a.statLink:hover {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
 
-.select {
-  inline-size: 100%;
-  min-block-size: 2.75rem;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-control-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-bg-tertiary);
-  color: var(--color-text-primary);
-}
-
-.select:hover {
-  border-color: var(--color-control-border-hover);
-}
+/* Selects are the shared design-system Select component (Proposal 2);
+   the admin's former private .select styles were retired with it. */
 
 .checkbox {
   display: flex;

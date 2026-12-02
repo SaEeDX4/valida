@@ -11,6 +11,7 @@ import Icon, { ICON_NAMES } from "../components/ui/Icon/Icon.jsx";
 import Field from "../components/ui/Field/Field.jsx";
 import TextInput from "../components/ui/TextInput/TextInput.jsx";
 import TextArea from "../components/ui/TextArea/TextArea.jsx";
+import Select from "../components/ui/Select/Select.jsx";
 import Alert from "../components/ui/Alert/Alert.jsx";
 import StatusMessage from "../components/ui/StatusMessage/StatusMessage.jsx";
 import LoadingSkeleton from "../components/ui/LoadingSkeleton/LoadingSkeleton.jsx";
@@ -80,6 +81,7 @@ const TYPE_LEVELS = [
  */
 export default function DesignSystemPreview() {
   const [email, setEmail] = useState("");
+  const [demoChoice, setDemoChoice] = useState("first");
   const [showFieldError, setShowFieldError] = useState(true);
 
   const [demoActionState, setDemoActionState] = useState({
@@ -380,6 +382,19 @@ export default function DesignSystemPreview() {
             <Field label="Disabled field">
               {(props) => (
                 <TextInput {...props} disabled value="Not editable" readOnly />
+              )}
+            </Field>
+
+            <Field label="Example choice">
+              {(props) => (
+                <Select
+                  {...props}
+                  value={demoChoice}
+                  onChange={(event) => setDemoChoice(event.target.value)}
+                >
+                  <option value="first">First sample option</option>
+                  <option value="second">Second sample option</option>
+                </Select>
               )}
             </Field>
           </div>

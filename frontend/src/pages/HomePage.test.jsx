@@ -8,6 +8,8 @@ import {
   HOME_META, HERO, POSITIONING, CAPABILITIES, PHILOSOPHY, OPERATING,
   CAREERS_FEATURE, FINAL_CTA,
 } from './HomePage.content.js';
+import { SERVICES } from './ServicesPage.content.js';
+import { serviceRoute } from '../routes/paths.js';
 
 function renderHome(path = '/') {
   return render(
@@ -156,13 +158,25 @@ describe('Home — interaction', () => {
     ).toBeTruthy();
   });
 
-  it('treats capability entries as informational, never as links or buttons', () => {
+  it('links every capability entry to its Service Detail page (Proposal 1)', () => {
     const { container } = renderHome();
     const list = container.querySelector('ul[class*="capabilityList"]');
     expect(list).toBeTruthy();
-    // Doc 05 section 48: no dead hover cards, nothing that looks clickable.
-    expect(list.querySelectorAll('a, button, [role="link"], [role="button"]')).toHaveLength(0);
-    expect(list.querySelectorAll('[tabindex]')).toHaveLength(0);
+    // The list was non-interactive while /services did not exist (Doc 05
+    // section 48). Proposal 1 built the destination, so each entry now
+    // carries exactly two links to it — the title and a text link — and
+    // still no buttons, no whole-row target and no fake tab stops.
+    const items = [...list.querySelectorAll('li')];
+    expect(items).toHaveLength(SERVICES.length);
+    items.forEach((item, index) => {
+      const links = [...item.querySelectorAll('a')];
+      expect(links).toHaveLength(2);
+      links.forEach((link) =>
+        expect(link.getAttribute('href')).toBe(serviceRoute(SERVICES[index].slug)),
+      );
+      expect(item.querySelectorAll('button, [role="link"], [role="button"]')).toHaveLength(0);
+      expect(item.querySelectorAll('[tabindex]')).toHaveLength(0);
+    });
   });
 
   it('has no dead links anywhere on the page', () => {

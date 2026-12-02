@@ -6,10 +6,13 @@ import {
   JOB_ERROR_HEAD,
   NOT_FOUND_HEAD,
   ADMIN_HEAD,
+  SERVICE_HEAD_BY_PATH,
   STATIC_HEAD_BY_PATH,
   applyHead,
   jobDetailHead,
 } from '../src/seo/routeHeads.js';
+import { SERVICE_BY_SLUG } from '../src/pages/ServicesPage.content.js';
+import { serviceRoute } from '../src/routes/paths.js';
 import { JOB_OUTCOME, normalizeApiOrigin } from './jobsClient.js';
 
 /**
@@ -27,7 +30,11 @@ import { JOB_OUTCOME, normalizeApiOrigin } from './jobsClient.js';
  *
  *   route                          status  head
  *   / /about /careers /privacy     200     Document 06 title + description,
- *     /legal                               canonical, Open Graph
+ *     /legal /contact /services            canonical, Open Graph
+ *   /services/:slug  known area    200     the area's own title + description,
+ *                                          canonical, Open Graph
+ *   /services/:slug  unknown area  404     "Page Not Found | Valida",
+ *                                          "noindex, follow"
  *   /careers/:slug  OPEN           200     + JobPosting when its inputs exist
  *                                           (withheld today: src/seo/jobPosting.js)
  *   /careers/:slug  CLOSED         200     "noindex, follow", no JobPosting
@@ -110,6 +117,13 @@ export function matchRoute(pathname) {
   if (pathname === '/admin' || pathname.startsWith('/admin/')) return { kind: 'admin' };
   if (Object.hasOwn(STATIC_HEAD_BY_PATH, pathname)) return { kind: 'static', path: pathname };
   const segments = pathname.split('/').slice(1);
+  // Proposal 1: a Service Detail path names one of the seven canonical areas;
+  // any other second segment is not a service and falls through to the 404.
+  if (segments[0] === 'services' && segments.length === 2 && segments[1]) {
+    const slug = safeDecode(segments[1]);
+    if (slug !== null && Object.hasOwn(SERVICE_BY_SLUG, slug)) return { kind: 'service', slug };
+    return { kind: 'notFound' };
+  }
   if (segments[0] === 'careers' && segments.length === 2 && segments[1]) return { kind: 'job', slug: segments[1] };
   if (segments[0] === 'careers' && segments.length === 3 && segments[1] && segments[2] === 'apply') {
     return { kind: 'apply', slug: segments[1] };
@@ -131,6 +145,7 @@ function safeDecode(segment) {
  */
 export async function resolveRouteHead(route, { jobs, visitor = null }) {
   if (route.kind === 'static') return { status: 200, input: STATIC_HEAD_BY_PATH[route.path] };
+  if (route.kind === 'service') return { status: 200, input: SERVICE_HEAD_BY_PATH[serviceRoute(route.slug)] };
   if (route.kind === 'notFound') return { status: 404, input: NOT_FOUND_HEAD };
   if (route.kind === 'admin') return { status: 200, input: ADMIN_HEAD };
 

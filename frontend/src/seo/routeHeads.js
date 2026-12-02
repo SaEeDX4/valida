@@ -4,10 +4,11 @@ import { CAREERS_META } from '../pages/CareersPage.content.js';
 import { HOME_META } from '../pages/HomePage.content.js';
 import { LEGAL_META } from '../pages/LegalPage.content.js';
 import { PRIVACY_META } from '../pages/PrivacyPage.content.js';
+import { SERVICES, SERVICES_META, serviceDescription, serviceTitle } from '../pages/ServicesPage.content.js';
 import { jobDetailDescription, jobDetailTitle } from '../pages/JobDetailPage.content.js';
 import { applyTitle } from '../pages/ApplyPage.content.js';
 import { isJobClosed, isJobOpen } from '../features/jobs/utils/formatJob.js';
-import { ROUTES, jobRoute } from '../routes/paths.js';
+import { ROUTES, jobRoute, serviceRoute } from '../routes/paths.js';
 import { ROBOTS } from './head.js';
 
 /**
@@ -26,10 +27,11 @@ import { ROBOTS } from './head.js';
  * the other Document 16 SEO requirements still apply.
  */
 
-/** The six indexable static routes (Doc 16 section 78; Contact: owner approval A-4, 2026-11-24). */
+/** The seven indexable static routes (Doc 16 section 78; Contact: owner approval A-4, 2026-11-24; Services: Proposal 1, owner approval 2026-12-02). */
 export const STATIC_HEADS = Object.freeze({
   HOME: Object.freeze({ ...HOME_META, path: ROUTES.HOME }),
   ABOUT: Object.freeze({ ...ABOUT_META, path: ROUTES.ABOUT }),
+  SERVICES: Object.freeze({ ...SERVICES_META, path: ROUTES.SERVICES }),
   CAREERS: Object.freeze({ ...CAREERS_META, path: ROUTES.CAREERS }),
   PRIVACY: Object.freeze({ ...PRIVACY_META, path: ROUTES.PRIVACY }),
   LEGAL: Object.freeze({ ...LEGAL_META, path: ROUTES.LEGAL }),
@@ -39,11 +41,30 @@ export const STATIC_HEADS = Object.freeze({
 export const STATIC_HEAD_BY_PATH = Object.freeze({
   [ROUTES.HOME]: STATIC_HEADS.HOME,
   [ROUTES.ABOUT]: STATIC_HEADS.ABOUT,
+  [ROUTES.SERVICES]: STATIC_HEADS.SERVICES,
   [ROUTES.CAREERS]: STATIC_HEADS.CAREERS,
   [ROUTES.PRIVACY]: STATIC_HEADS.PRIVACY,
   [ROUTES.LEGAL]: STATIC_HEADS.LEGAL,
   [ROUTES.CONTACT]: STATIC_HEADS.CONTACT,
 });
+
+/**
+ * Service Detail heads (Proposal 1). The seven areas are fixed content, not
+ * API data, so each is indexable and self-canonical like a static route; an
+ * unknown slug is not a service and gets no head here — the document server
+ * answers it with NOT_FOUND_HEAD, and the page renders the 404 state.
+ */
+export function serviceDetailHead(service) {
+  return Object.freeze({
+    title: serviceTitle(service),
+    description: serviceDescription(service),
+    path: serviceRoute(service.slug),
+  });
+}
+
+export const SERVICE_HEAD_BY_PATH = Object.freeze(
+  Object.fromEntries(SERVICES.map((service) => [serviceRoute(service.slug), serviceDetailHead(service)])),
+);
 
 /** Unknown route, and an unknown / Draft / Archived Job (Doc 16 sections 115-120). */
 export const NOT_FOUND_HEAD = Object.freeze({ title: 'Page Not Found | Valida', robots: ROBOTS.NOINDEX_FOLLOW });

@@ -1,0 +1,100 @@
+/*
+ * Services — Proposal 1.
+ * Composed from the established page patterns only: the About hero
+ * (quieter, editorial) and the Home capability architecture (an indexed
+ * technical list). Every value comes from the A2 token system; no new
+ * colour, radius, shadow or type family is introduced.
+ */
+
+/* ---------------------------------------------------------------- HERO -- */
+.hero {
+  padding-block: var(--space-12) var(--space-10);
+  border-block-end: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.heroInner {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  max-inline-size: 62rem;
+}
+
+.heroHeading { color: var(--color-text-primary); }
+
+.heroBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 60ch;
+}
+
+/* A single thin accent rule is the only ornament in the hero. */
+.heroRule {
+  inline-size: var(--space-10);
+  block-size: 2px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  border-radius: var(--radius-pill);
+}
+
+/* ------------------------------------------------------------ THE AREAS -- */
+/* The Home capability list (Doc 05 section 47), made navigable: same
+   indexed rows and hairline rhythm; the title and the row CTA are links. */
+.serviceList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-block-start: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.serviceItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4) var(--space-5);
+  padding-block: var(--space-7);
+  border-block-end: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+@media (min-width: 600px) {
+  .serviceItem { grid-template-columns: 3rem 1fr; gap: var(--space-6); }
+}
+
+.serviceIndex {
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+  padding-block-start: 0.25em;
+}
+
+.serviceTitle {
+  color: var(--color-text-primary);
+  margin-block-end: var(--space-2);
+}
+
+/* The title is a link that keeps the heading's own colour; the accent and
+   underline arrive on hover/focus so the affordance is visible without
+   turning the whole list into card chrome. */
+.serviceLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.serviceLink:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.serviceBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+  margin-block-end: var(--space-3);
+}
+
+/* ----------------------------------------------------------------- CTA -- */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-inline-size: 48rem;
+}
+
+.ctaHeading { color: var(--color-text-primary); }
+.ctaBody { color: var(--color-text-secondary); }

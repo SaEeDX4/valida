@@ -22,12 +22,34 @@ import { ROUTES } from './paths.js';
 const AdminApp = lazy(() => import('../admin/AdminApp.jsx'));
 export const ADMIN_ROUTE = '/admin/*';
 
+/*
+ * Proposal 1 (P-17) — the Services pages are the first public routes added
+ * since the single-bundle decision below, and they follow the route-
+ * splitting rule that decision anticipated: NEW public pages are lazy-
+ * loaded, so a visitor who never opens the client path never downloads it.
+ * The fallback is the same status pattern the Admin route uses. The six
+ * original public routes stay eager — splitting them now would churn every
+ * route transition for a saving no budget requires; the revisit trigger in
+ * the comment below is unchanged.
+ */
+const ServicesPage = lazy(() => import('../pages/ServicesPage.jsx'));
+const ServiceDetailPage = lazy(() => import('../pages/ServiceDetailPage.jsx'));
+
+function lazyPage(Page) {
+  return (
+    <Suspense fallback={<p role="status">Loading page…</p>}>
+      <Page />
+    </Suspense>
+  );
+}
+
 /**
  * Application routes — Doc 08 sections 15-16, Doc 04 section 6.
  *
  * Two shells, matching the Doc 08 route hierarchy:
  *
- *   PublicLayout — Home, About, Careers, Job Detail, Privacy, Legal, Contact, 404
+ *   PublicLayout — Home, About, Services, Service Detail, Careers, Job
+ *                  Detail, Privacy, Legal, Contact, 404
  *   ApplyLayout  — Apply only
  *
  * Apply gets its own simplified shell (Doc 08 section 23) so a candidate
@@ -46,12 +68,15 @@ export const ADMIN_ROUTE = '/admin/*';
  * fallback, and production hosting fallback is finalised in Release C
  * (Doc 18 section 58).
  *
- * Routes are NOT lazy-loaded. A6 measured the real production build against
- * the Doc 16 budgets: the whole application is 105.4 KiB of compressed JS
- * against a PERF-009 budget of 220 KiB. Splitting it would add suspense
- * boundaries and a loading state to every route transition for a saving that
- * no budget requires, so A6 deliberately kept a single bundle. Revisit if
- * `npm run verify:budgets` approaches the limit.
+ * The original routes are NOT lazy-loaded. A6 measured the real production
+ * build against the Doc 16 budgets: the whole application is 105.4 KiB of
+ * compressed JS against a PERF-009 budget of 220 KiB. Splitting it would add
+ * suspense boundaries and a loading state to every route transition for a
+ * saving that no budget requires, so A6 deliberately kept a single bundle.
+ * Revisit if `npm run verify:budgets` approaches the limit. Pages added
+ * after that decision are lazy-loaded instead (Proposal 1 / P-17, above):
+ * the splitting rule for new public pages is set when they are built, not
+ * after the budget alarms.
  *
  * `basename` is intentionally omitted: the site is served from the domain
  * root, which is the canonical URL style.
@@ -76,6 +101,8 @@ export function AppRoutes() {
       <Route element={<PublicLayout />}>
         <Route path={ROUTES.HOME} element={<HomePage />} />
         <Route path={ROUTES.ABOUT} element={<AboutPage />} />
+        <Route path={ROUTES.SERVICES} element={lazyPage(ServicesPage)} />
+        <Route path={ROUTES.SERVICE_DETAIL} element={lazyPage(ServiceDetailPage)} />
         <Route path={ROUTES.CAREERS} element={<CareersPage />} />
         <Route path={ROUTES.JOB_DETAIL} element={<JobDetailPage />} />
         <Route path={ROUTES.PRIVACY} element={<PrivacyPage />} />

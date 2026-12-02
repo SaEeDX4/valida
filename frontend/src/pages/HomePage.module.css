@@ -134,8 +134,10 @@
 /* -------------------------------------------------------- CAPABILITIES -- */
 /*
  * Doc 05 section 47: avoid a generic 3x2 card grid. One dominant statement
- * plus an indexed technical list. Doc 05 section 48: informational only, so
- * there is no hover lift, no pointer cursor and no card affordance.
+ * plus an indexed technical list. The list was informational only under
+ * Doc 05 section 48 while /services did not exist; Proposal 1 built it, so
+ * the entries are now links — still with no hover lift and no card
+ * affordance, so the list reads exactly as it did.
  */
 .capabilityGrid {
   display: grid;
@@ -186,7 +188,22 @@
   margin-block-end: var(--space-2);
 }
 
+/* The title link keeps the heading's own colour; the accent and underline
+   arrive on hover/focus, as on the Services index. */
+.capabilityLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.capabilityLink:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .capabilityBody { color: var(--color-text-secondary); }
+
+.capabilityCta { display: inline-block; margin-block-start: var(--space-3); }
 
 /* ---------------------------------------------------------- PHILOSOPHY -- */
 /* Doc 05 section 51: 5-column narrative, 7-column principle structure. */

@@ -62,7 +62,8 @@ describe('ApplyLayout — simplified header', () => {
     // None of the primary marketing destinations or the global CTA.
     expect(within(header).queryByRole('link', { name: 'About' })).toBeNull();
     expect(within(header).queryByRole('link', { name: 'Home' })).toBeNull();
-    expect(within(header).queryByRole('link', { name: 'Explore Careers' })).toBeNull();
+    expect(within(header).queryByRole('link', { name: 'Services' })).toBeNull();
+    expect(within(header).queryByRole('link', { name: 'Talk to us' })).toBeNull();
     // No mobile menu either.
     expect(within(header).queryByRole('button', { name: /menu/i })).toBeNull();
   });

@@ -68,6 +68,16 @@ const INDEXABLE = [
   ["/privacy", "Privacy Notice | Valida"],
   ["/legal", "Legal Information | Valida"],
   ["/contact", "Contact | Valida"],
+  // Proposal 1 (owner approval 2026-12-02): the Services index and the
+  // seven Service Detail pages are indexable content routes too.
+  ["/services", "Services | Valida"],
+  ["/services/security-engineering", "Security Engineering | Valida"],
+  ["/services/secure-software", "Secure Software | Valida"],
+  ["/services/application-security", "Application Security | Valida"],
+  ["/services/identity-access-security", "Identity & Access Security | Valida"],
+  ["/services/cloud-infrastructure-security", "Cloud & Infrastructure Security | Valida"],
+  ["/services/vulnerability-management", "Vulnerability Management | Valida"],
+  ["/services/security-rd", "Security R&D | Valida"],
 ];
 
 describe("A6 — titles and descriptions", () => {
@@ -158,6 +168,13 @@ describe("A6 — non-content routes stay out of the index", () => {
 
   it("marks a deep unknown route noindex, follow", async () => {
     renderRoute("/careers/x/apply/extra/segments");
+
+    await waitForTitle("Page Not Found | Valida");
+    await waitForRobots("noindex, follow");
+  });
+
+  it("marks an unknown service slug noindex, follow (Proposal 1)", async () => {
+    renderRoute("/services/not-a-service");
 
     await waitForTitle("Page Not Found | Valida");
     await waitForRobots("noindex, follow");

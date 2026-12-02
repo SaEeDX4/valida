@@ -2,10 +2,11 @@ import { Link } from 'react-router';
 import Container from '../components/layout/Container/Container.jsx';
 import Section, { SectionEyebrow, SectionHeader } from '../components/layout/Section/Section.jsx';
 import Button from '../components/ui/Button/Button.jsx';
+import TextLink from '../components/ui/TextLink/TextLink.jsx';
 import SecurityField from '../components/graphics/SecurityField/SecurityField.jsx';
 import PageMeta from '../components/seo/PageMeta.jsx';
 import { STATIC_HEADS } from '../seo/routeHeads.js';
-import { ROUTES } from '../routes/paths.js';
+import { ROUTES, serviceRoute } from '../routes/paths.js';
 import {
   HERO,
   POSITIONING,
@@ -15,6 +16,7 @@ import {
   CAREERS_FEATURE,
   FINAL_CTA,
 } from './HomePage.content.js';
+import { SERVICE_BY_TITLE, SERVICES_INDEX } from './ServicesPage.content.js';
 import styles from './HomePage.module.css';
 
 /**
@@ -105,10 +107,12 @@ export default function HomePage() {
             </div>
 
             {/*
-              An indexed technical list, not a card grid. Nothing here is
-              interactive: no link, no button, no hover lift and no pointer
-              cursor, because there is nowhere to go until /services and
-              /cybersecurity exist in Phase 5 (Doc 05 sections 48-49).
+              An indexed technical list, not a card grid (Doc 05 sections
+              48-49). It was non-interactive while there was nowhere to go;
+              Proposal 1 (P-01, owner approval 2026-12-02) built the
+              /services destination, so each entry now links to its Service
+              Detail page — the title, and a text link under the body. It is
+              still not a card grid: no hover lift, no whole-row target.
             */}
             <ul className={styles.capabilityList}>
               {CAPABILITIES.items.map((item, index) => (
@@ -117,8 +121,22 @@ export default function HomePage() {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <div>
-                    <h3 className={`t-h4 ${styles.capabilityTitle}`}>{item.title}</h3>
+                    <h3 className={`t-h4 ${styles.capabilityTitle}`}>
+                      <Link
+                        className={styles.capabilityLink}
+                        to={serviceRoute(SERVICE_BY_TITLE[item.title].slug)}
+                      >
+                        {item.title}
+                      </Link>
+                    </h3>
                     <p className={`t-body-sm ${styles.capabilityBody}`}>{item.body}</p>
+                    <TextLink
+                      as={Link}
+                      to={serviceRoute(SERVICE_BY_TITLE[item.title].slug)}
+                      className={styles.capabilityCta}
+                    >
+                      {SERVICES_INDEX.itemCta}
+                    </TextLink>
                   </div>
                 </li>
               ))}

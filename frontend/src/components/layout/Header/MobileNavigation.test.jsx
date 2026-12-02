@@ -68,8 +68,8 @@ describe('mobile navigation', () => {
     const nav = screen.getByRole('navigation', { name: 'Primary' });
     expect(
       within(nav).getAllByRole('link').map((link) => link.textContent.trim()),
-    ).toEqual(['Home', 'About', 'Careers']);
-    expect(screen.getByRole('link', { name: 'Explore Careers' })).toBeTruthy();
+    ).toEqual(['Home', 'About', 'Services', 'Careers']);
+    expect(screen.getByRole('link', { name: 'Talk to us' })).toBeTruthy();
   });
 
   it('moves focus to the first navigation link when it opens (Doc 05 sections 15, 18)', async () => {
@@ -179,9 +179,11 @@ describe('mobile navigation', () => {
   });
 
   it('closes when the CTA for the current route is activated', async () => {
-    renderMenu('/careers');
+    // The CTA targets the Contact page's General Enquiries section
+    // (Proposal 1); already on /contact, the pathname never changes.
+    renderMenu('/contact');
     await userEvent.click(trigger());
-    await userEvent.click(screen.getByRole('link', { name: 'Explore Careers' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Talk to us' }));
     expect(trigger().getAttribute('aria-expanded')).toBe('false');
   });
 

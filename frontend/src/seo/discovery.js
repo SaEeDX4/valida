@@ -1,5 +1,6 @@
 import { isValidJobSlug } from '../features/jobs/api/jobContract.js';
-import { ROUTES, jobRoute } from '../routes/paths.js';
+import { SERVICES } from '../pages/ServicesPage.content.js';
+import { ROUTES, jobRoute, serviceRoute } from '../routes/paths.js';
 import { absoluteUrl } from './siteConfig.js';
 
 /**
@@ -10,8 +11,22 @@ import { absoluteUrl } from './siteConfig.js';
  * (section 108, SEO-012) with no rebuild.
  */
 
-/** Doc 16 section 105: the six indexable static routes. */
-export const SITEMAP_STATIC_PATHS = Object.freeze([ROUTES.HOME, ROUTES.ABOUT, ROUTES.CAREERS, ROUTES.PRIVACY, ROUTES.LEGAL, ROUTES.CONTACT]);
+/**
+ * Doc 16 section 105: the indexable static routes — the original six, plus
+ * the Services index and the seven Service Detail pages (Proposal 1, owner
+ * approval 2026-12-02). The service areas are fixed content with stable
+ * URLs, so they are listed exactly like the static routes.
+ */
+export const SITEMAP_STATIC_PATHS = Object.freeze([
+  ROUTES.HOME,
+  ROUTES.ABOUT,
+  ROUTES.CAREERS,
+  ROUTES.PRIVACY,
+  ROUTES.LEGAL,
+  ROUTES.CONTACT,
+  ROUTES.SERVICES,
+  ...SERVICES.map((service) => serviceRoute(service.slug)),
+]);
 
 const xmlEscape = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');

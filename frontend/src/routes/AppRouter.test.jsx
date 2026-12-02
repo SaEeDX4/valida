@@ -132,6 +132,16 @@ describe('header navigation', () => {
     expect(screen.getByRole('heading', { level: 1, name: /Work on technology that is built to be trusted\./ })).toBeTruthy();
   });
 
+  it('navigates to Services from the primary navigation (Proposal 1)', async () => {
+    renderAt('/');
+    const nav = screen.getByRole('navigation', { name: 'Primary' });
+    await userEvent.click(within(nav).getByRole('link', { name: 'Services' }));
+    // The Services route is lazy-loaded (P-17); its H1 arrives with the chunk.
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Engineering with security in the system\./ }),
+    ).toBeTruthy();
+  });
+
   it('marks the current route with aria-current, not colour alone (Doc 05 section 13)', () => {
     renderAt('/about');
     const nav = screen.getByRole('navigation', { name: 'Primary' });
@@ -155,13 +165,13 @@ describe('header navigation', () => {
     expect(within(nav).getByRole('link', { name: 'Home' }).getAttribute('aria-current')).toBeNull();
   });
 
-  it('omits Job Detail, Apply, Privacy and Legal from primary navigation (Doc 04 section 8)', () => {
+  it('omits Job Detail, Apply, Privacy, Legal and Contact from primary navigation (Doc 04 section 8; Services added by Proposal 1)', () => {
     renderAt('/');
     const nav = screen.getByRole('navigation', { name: 'Primary' });
     const labels = within(nav)
       .getAllByRole('link')
       .map((link) => link.textContent.trim());
-    expect(labels).toEqual(['Home', 'About', 'Careers']);
+    expect(labels).toEqual(['Home', 'About', 'Services', 'Careers']);
   });
 
   it('uses truthful CTA wording while no role is published (Doc 05 section 12)', () => {
@@ -171,12 +181,18 @@ describe('header navigation', () => {
     expect(screen.queryByRole('link', { name: /View Open Roles/i })).toBeNull();
   });
 
+  it('gives the header a client CTA, distinct from the Careers entry (P-02)', () => {
+    renderAt('/');
+    const cta = screen.getByRole('link', { name: 'Talk to us' });
+    expect(cta.getAttribute('href')).toBe('/contact#general-enquiries');
+  });
+
   it('navigates with the header CTA without a full page load', async () => {
     renderAt('/');
-    const [cta] = screen.getAllByRole('link', { name: 'Explore Careers' });
+    const cta = screen.getByRole('link', { name: 'Talk to us' });
     // A router Link has no literal href-driven reload; it resolves in-app.
     await userEvent.click(cta);
-    expect(screen.getByRole('heading', { level: 1, name: /Work on technology that is built to be trusted\./ })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: /^Contact$/ })).toBeTruthy();
   });
 
   it('renders the approved brand asset, not a redrawn mark', () => {

@@ -30,6 +30,12 @@ const ROUTES = [
   ['Privacy', '/privacy', () => {}],
   ['Legal', '/legal', () => {}],
   ['Contact', '/contact', () => {}],
+  // Proposal 1: the client path joins the sweep. Both routes are
+  // lazy-loaded (P-17); settle() waits for the settled page's H1, which
+  // arrives with the chunk.
+  ['Services', '/services', () => {}],
+  ['Service Detail', '/services/application-security', () => {}],
+  ['Service Detail — unknown', '/services/not-a-service', () => {}],
   ['404', '/no-such-route', () => {}],
   ['Careers — jobs', '/careers', () => installJobsService({ getPublishedJobs: async () => ({ items: [OPEN_JOB()] }) })],
   ['Careers — empty', '/careers', () => installJobsService({ getPublishedJobs: async () => ({ items: [] }) })],

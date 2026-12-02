@@ -589,11 +589,21 @@ describe('JSON-LD in HTML (Doc 16 section 255)', () => {
 });
 
 describe('sitemap and robots (Doc 16 sections 103-113)', () => {
-  it('lists the six static routes and each open Job once — no Apply, no lastmod', () => {
+  it('lists the static routes, the Services pages and each open Job once — no Apply, no lastmod', () => {
     const { xml, urls, skipped } = buildSitemapXml({ siteOrigin: SITE, openJobSlugs: ['qa-open-one', 'qa-open-two', 'qa-open-one', 'Not A Slug', '../x'] });
-    expect(SITEMAP_STATIC_PATHS).toEqual(['/', '/about', '/careers', '/privacy', '/legal', '/contact']);
+    expect(SITEMAP_STATIC_PATHS).toEqual([
+      '/', '/about', '/careers', '/privacy', '/legal', '/contact',
+      '/services', '/services/security-engineering', '/services/secure-software',
+      '/services/application-security', '/services/identity-access-security',
+      '/services/cloud-infrastructure-security', '/services/vulnerability-management',
+      '/services/security-rd',
+    ]);
     expect(urls).toEqual([
       `${SITE}/`, `${SITE}/about`, `${SITE}/careers`, `${SITE}/privacy`, `${SITE}/legal`, `${SITE}/contact`,
+      `${SITE}/services`, `${SITE}/services/security-engineering`, `${SITE}/services/secure-software`,
+      `${SITE}/services/application-security`, `${SITE}/services/identity-access-security`,
+      `${SITE}/services/cloud-infrastructure-security`, `${SITE}/services/vulnerability-management`,
+      `${SITE}/services/security-rd`,
       `${SITE}/careers/qa-open-one`, `${SITE}/careers/qa-open-two`,
     ]);
     expect(skipped).toBe(2);

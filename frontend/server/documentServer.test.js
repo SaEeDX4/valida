@@ -155,6 +155,7 @@ describe('documents: status and head in the initial HTML (Doc 16 sections 114-12
     ['/privacy', 200, 'Privacy Notice | Valida', `${SITE}/privacy`],
     ['/legal', 200, 'Legal Information | Valida', `${SITE}/legal`],
     ['/contact', 200, 'Contact | Valida', `${SITE}/contact`],
+    ['/services', 200, 'Services | Valida', `${SITE}/services`],
   ])('%s -> %i, its own title and canonical, no robots', async (pathname, status, title, href) => {
     const response = await get(indexed, pathname);
     const html = await response.text();
@@ -185,6 +186,18 @@ describe('documents: status and head in the initial HTML (Doc 16 sections 114-12
     } else {
       expect(ogDescription).toEqual(description);
     }
+  });
+
+  it('a Service Detail (Proposal 1): 200, its own title and canonical, indexable, no JobPosting', async () => {
+    const response = await get(indexed, '/services/application-security');
+    const html = await response.text();
+    expect(response.status).toBe(200);
+    expect(headOf(html)).toContain('<title>Application Security | Valida</title>');
+    expect(headOf(html)).toContain(`<link rel="canonical" href="${SITE}/services/application-security">`);
+    expect(headOf(html)).not.toContain('name="robots"');
+    expect(response.headers.get('x-robots-tag')).toBeNull();
+    expect(response.headers.get('cache-control')).toBe('no-cache');
+    expect(jsonLdOf(html)).toEqual([]);
   });
 
   it('an open Job: 200, its title and canonical, indexable — and NO JobPosting (no explicit eligible remote-work countries)', async () => {
@@ -234,6 +247,7 @@ describe('documents: status and head in the initial HTML (Doc 16 sections 114-12
     ['an unknown slug', '/careers/qa-no-such-role'],
     ['an invalid slug (never sent to the API)', '/careers/qa_not%20a%20slug'],
     ['an unknown public route', '/qa-no-such-page'],
+    ['an unknown service area', '/services/qa-no-such-area'],
     ['a look-alike of the Admin namespace', '/administrator'],
     ['too many segments', '/careers/qa-open/apply/extra'],
   ])('%s: 404, the branded page, "noindex, follow" — never a soft 404', async (_label, pathname) => {
@@ -488,6 +502,9 @@ describe('URL conventions (Doc 04 sections 47-49)', () => {
     expect(canonicalRedirect('/careers/qa-open')).toBeNull();
     expect(matchRoute('/careers')).toEqual({ kind: 'static', path: '/careers' });
     expect(matchRoute('/careers/x/apply')).toEqual({ kind: 'apply', slug: 'x' });
+    expect(matchRoute('/services')).toEqual({ kind: 'static', path: '/services' });
+    expect(matchRoute('/services/security-rd')).toEqual({ kind: 'service', slug: 'security-rd' });
+    expect(matchRoute('/services/not-an-area')).toEqual({ kind: 'notFound' });
     expect(checkTemplate('<title>a</title><!--valida:head-->')).toEqual([]);
     expect(checkTemplate('<title>a</title>')).toHaveLength(1);
     expect(normalizeApiOrigin('http://127.0.0.1:4000/api/v1')).toBe('http://127.0.0.1:4000');
@@ -497,14 +514,20 @@ describe('URL conventions (Doc 04 sections 47-49)', () => {
 });
 
 describe('sitemap.xml and robots.txt (Doc 16 sections 103-113)', () => {
-  it('the sitemap walks every page of open Jobs (53 over 2 pages) after the six static routes', async () => {
+  it('the sitemap walks every page of open Jobs (53 over 2 pages) after the static and Services routes', async () => {
     const response = await get(indexed, '/sitemap.xml');
     const xml = await response.text();
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toBe('application/xml; charset=utf-8');
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(locs.slice(0, 6)).toEqual([`${SITE}/`, `${SITE}/about`, `${SITE}/careers`, `${SITE}/privacy`, `${SITE}/legal`, `${SITE}/contact`]);
-    expect(locs.slice(6)).toEqual(OPEN_LIST.map((slug) => `${SITE}/careers/${slug}`));
+    expect(locs.slice(6, 14)).toEqual([
+      `${SITE}/services`, `${SITE}/services/security-engineering`, `${SITE}/services/secure-software`,
+      `${SITE}/services/application-security`, `${SITE}/services/identity-access-security`,
+      `${SITE}/services/cloud-infrastructure-security`, `${SITE}/services/vulnerability-management`,
+      `${SITE}/services/security-rd`,
+    ]);
+    expect(locs.slice(14)).toEqual(OPEN_LIST.map((slug) => `${SITE}/careers/${slug}`));
     expect(xml).not.toMatch(/qa-closed|lastmod|apply/);
   });
 

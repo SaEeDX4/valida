@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ROUTES, jobRoute, applyRoute } from './paths.js';
+import { ROUTES, jobRoute, applyRoute, serviceRoute, CONTACT_GENERAL_ENQUIRIES_PATH } from './paths.js';
 
 describe('route constants', () => {
   it('defines every canonical Phase 1 route (Doc 04 section 6)', () => {
@@ -10,6 +10,14 @@ describe('route constants', () => {
     expect(ROUTES.APPLY).toBe('/careers/:jobSlug/apply');
     expect(ROUTES.PRIVACY).toBe('/privacy');
     expect(ROUTES.LEGAL).toBe('/legal');
+  });
+
+  it('defines the Services routes (Proposal 1, owner approval 2026-12-02)', () => {
+    expect(ROUTES.SERVICES).toBe('/services');
+    expect(ROUTES.SERVICE_DETAIL).toBe('/services/:serviceSlug');
+    expect(ROUTES.CONTACT).toBe('/contact');
+    // The client enquiry target: the Contact page's General Enquiries section.
+    expect(CONTACT_GENERAL_ENQUIRIES_PATH).toBe('/contact#general-enquiries');
   });
 
   it('uses lowercase, hyphenated, trailing-slash-free paths (Doc 04 sections 47-49)', () => {
@@ -44,5 +52,11 @@ describe('route constants', () => {
   it('does not produce "undefined" in a path when the slug is missing', () => {
     expect(jobRoute(undefined)).toBe('/careers/');
     expect(jobRoute(null)).toBe('/careers/');
+  });
+
+  it('builds service paths from a slug, with the same encoding guarantee', () => {
+    expect(serviceRoute('security-engineering')).toBe('/services/security-engineering');
+    expect(serviceRoute('a/b')).toBe('/services/a%2Fb');
+    expect(serviceRoute(undefined)).toBe('/services/');
   });
 });

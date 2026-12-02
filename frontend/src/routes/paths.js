@@ -11,6 +11,8 @@
 export const ROUTES = {
   HOME: '/',
   ABOUT: '/about',
+  SERVICES: '/services',
+  SERVICE_DETAIL: '/services/:serviceSlug',
   CAREERS: '/careers',
   JOB_DETAIL: '/careers/:jobSlug',
   APPLY: '/careers/:jobSlug/apply',
@@ -35,3 +37,16 @@ export function jobRoute(slug) {
 export function applyRoute(slug) {
   return `${jobRoute(slug)}/apply`;
 }
+
+/** Builds a Service Detail path from a slug, with the same encoding guarantee. */
+export function serviceRoute(slug) {
+  return `/services/${encodeURIComponent(String(slug ?? ''))}`;
+}
+
+/**
+ * The Contact page's General Enquiries section (Proposal 1): the client
+ * enquiry route every "Talk to us" call to action points at. The fragment
+ * names the section id rendered by ContactPage; a test pins the two
+ * together so the target can never drift from the section.
+ */
+export const CONTACT_GENERAL_ENQUIRIES_PATH = '/contact#general-enquiries';

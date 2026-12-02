@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router';
 import Alert from '../../components/ui/Alert/Alert.jsx';
+import EmptyState from '../../components/ui/EmptyState/EmptyState.jsx';
 import { useAdminSession } from '../AdminSession.jsx';
 import { APPLICATION_STATUS_LABELS, ErrorAlert, Loading, PageHeader } from '../components.jsx';
 import { useAdminResource } from '../useAdminResource.js';
@@ -46,7 +47,7 @@ export function OverviewPage() {
               Applications by status
             </h2>
             {Object.keys(data.applications.byStatus).length === 0 ? (
-              <p className={styles.muted}>No applications yet.</p>
+              <EmptyState title="No applications yet." />
             ) : (
               <dl className={styles.facts}>
                 {Object.entries(APPLICATION_STATUS_LABELS)

@@ -2,6 +2,7 @@ import { Fragment, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import Alert from '../../components/ui/Alert/Alert.jsx';
 import Button from '../../components/ui/Button/Button.jsx';
+import EmptyState from '../../components/ui/EmptyState/EmptyState.jsx';
 import Field from '../../components/ui/Field/Field.jsx';
 import TextArea from '../../components/ui/TextArea/TextArea.jsx';
 import TextInput from '../../components/ui/TextInput/TextInput.jsx';
@@ -106,7 +107,7 @@ export function ApplicationsPage() {
       </form>
       <ErrorAlert error={error} title="Applications could not be loaded" />
       {loading ? <Loading /> : null}
-      {data && data.items.length === 0 ? <p className={styles.muted}>No applications match.</p> : null}
+      {data && data.items.length === 0 ? <EmptyState title="No applications match." /> : null}
       {data && data.items.length > 0 ? (
         <>
           <p className={styles.muted} role="status">
@@ -274,7 +275,7 @@ function NotesPanel({ application, canWrite, onChanged }) {
           </Button>
         </form>
       ) : null}
-      {application.notes.length === 0 ? <p className={styles.muted}>No notes yet.</p> : null}
+      {application.notes.length === 0 ? <EmptyState title="No notes yet." /> : null}
       <ol className={styles.timeline}>
         {[...application.notes].reverse().map((note) => (
           <li key={note.id} className={styles.timelineItem}>
@@ -356,7 +357,7 @@ function CommunicationsPanel({ application, canRecord, onChanged }) {
           </Button>
         </form>
       ) : null}
-      {application.communications.length === 0 ? <p className={styles.muted}>Nothing recorded yet.</p> : null}
+      {application.communications.length === 0 ? <EmptyState title="Nothing recorded yet." /> : null}
       <ol className={styles.timeline}>
         {application.communications.map((c, index) => (
           <li key={c.communicationId ?? `auto-${index}`} className={styles.timelineItem}>

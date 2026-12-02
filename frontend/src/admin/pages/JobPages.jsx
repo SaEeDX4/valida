@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import Alert from '../../components/ui/Alert/Alert.jsx';
 import Button from '../../components/ui/Button/Button.jsx';
+import EmptyState from '../../components/ui/EmptyState/EmptyState.jsx';
 import Field from '../../components/ui/Field/Field.jsx';
 import TextArea from '../../components/ui/TextArea/TextArea.jsx';
 import TextInput from '../../components/ui/TextInput/TextInput.jsx';
@@ -58,16 +59,16 @@ export function JobsPage() {
       <ErrorAlert error={error} title="Jobs could not be loaded" />
       {loading ? <Loading /> : null}
       {data && data.items.length === 0 ? (
-        <>
-          <p className={styles.muted}>No Jobs yet.</p>
-          {session.can('jobs:create') ? (
-            <div className={styles.actions}>
+        <EmptyState
+          title="No Jobs yet."
+          action={
+            session.can('jobs:create') ? (
               <Button href="/admin/jobs/new" as={Link}>
                 New Job
               </Button>
-            </div>
-          ) : null}
-        </>
+            ) : undefined
+          }
+        />
       ) : null}
       {data && data.items.length > 0 ? (
         <div className={styles.tableWrap}>

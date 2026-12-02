@@ -280,11 +280,13 @@ test('C4-02 sitemap.xml and robots.txt from the live open Jobs', async () => {
   expect(sitemap.contentType).toBe('application/xml; charset=utf-8');
   // C6-T2: the sitemap is built from the PUBLIC view, whoever requests it.
   // This stack runs in `testers` mode (stackConfig.js), so the public view
-  // holds no Job: only the five static routes — although this requester
+  // holds no Job: only the static routes — although this requester
   // (loopback) is listed and sees the open Jobs on their own pages. The
   // public-mode listing of open Jobs, and its lifecycle (SEO-012), are checked
   // by the C6-T2 stack check (e2e/c6/c6-t2-stack.mjs, E3 and E6).
-  expect(sitemap.locs).toEqual([`${SITE}/`, `${SITE}/about`, `${SITE}/careers`, `${SITE}/privacy`, `${SITE}/legal`, `${SITE}/contact`]);
+  // Proposal 1 (owner-approved 2026-12-02) added the Services routes to the
+  // canonical static set; the exact list below is the whole sitemap contract.
+  expect(sitemap.locs).toEqual([`${SITE}/`, `${SITE}/about`, `${SITE}/careers`, `${SITE}/privacy`, `${SITE}/legal`, `${SITE}/contact`, `${SITE}/services`, `${SITE}/services/security-engineering`, `${SITE}/services/secure-software`, `${SITE}/services/application-security`, `${SITE}/services/identity-access-security`, `${SITE}/services/cloud-infrastructure-security`, `${SITE}/services/vulnerability-management`, `${SITE}/services/security-rd`]);
   const testerPage = await fetch(`${SEO_INDEXED_ORIGIN}/careers/qa-c4-open-remote`, { redirect: 'manual' });
   await testerPage.text();
   expect([testerPage.status, testerPage.headers.get('x-valida-audience')]).toEqual([200, 'tester']);

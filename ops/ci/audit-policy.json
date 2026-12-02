@@ -8,9 +8,9 @@
       "package": "picomatch",
       "advisoryRange": "<=4.0.7",
       "approvedVersions": ["4.0.7"],
-      "startUtc": "2026-11-18T05:31:00Z",
-      "expiresUtc": "2026-12-18T05:31:00Z",
-      "decision": "docs/review/OWNER_RECORD_2026-11-18-01_C6_T6_MONGO_PIN_AND_AUDIT_EXCEPTION.md",
+      "startUtc": "2026-12-02T07:59:00Z",
+      "expiresUtc": "2027-01-01T07:59:00Z",
+      "decision": "docs/review/OWNER_RECORD_2026-12-02-01_AUDIT_EXCEPTION_RENEWAL.md",
       "scope": {
         "backend": {
           "picomatch": { "nodes": ["node_modules/picomatch"], "version": "4.0.7" },

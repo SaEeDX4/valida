@@ -20,6 +20,10 @@ const PATHS = {
   // mixing icon families, so it joins this set rather than arriving from a
   // package: same 24x24 box, same stroke weight, same cap/join treatment.
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  // Added for the Job editor's section disclosure (Proposal 3), under the
+  // same family rules as the A3 menu glyph: callers rotate it to signal the
+  // expanded state rather than a second glyph joining the set.
+  chevronDown: <path d="m5 9.5 7 7 7-7" />,
   info: (
     <>
       <circle cx="12" cy="12" r="9" />

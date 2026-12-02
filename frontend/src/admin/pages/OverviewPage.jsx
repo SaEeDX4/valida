@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router';
+import Alert from '../../components/ui/Alert/Alert.jsx';
 import { useAdminSession } from '../AdminSession.jsx';
 import { APPLICATION_STATUS_LABELS, ErrorAlert, Loading, PageHeader } from '../components.jsx';
 import { useAdminResource } from '../useAdminResource.js';
@@ -13,23 +14,28 @@ export function OverviewPage() {
   return (
     <>
       <PageHeader eyebrow="Recruitment" title={`Welcome, ${session.admin.displayName}`} lead="What needs attention across Valida's open roles." />
+      {!canSee ? (
+        <Alert tone="info" title="Recruitment numbers are not shown">
+          This overview is built from job and application counts. Your account does not have both of the permissions it needs (jobs:read and applications:read), so no numbers are loaded. An owner can change your permissions on the Team page.
+        </Alert>
+      ) : null}
       <ErrorAlert error={error} title="The overview could not be loaded" />
       {loading ? <Loading /> : null}
       {data ? (
         <>
           <section className={styles.stats} aria-label="Key numbers">
-            <Link to="/admin/applications?status=RECEIVED" className={styles.stat}>
+            <Link to="/admin/applications?status=RECEIVED" className={`${styles.stat} ${styles.statLink}`}>
               <span className={styles.statValue}>{data.applications.awaitingReview}</span>
               <span className={styles.statLabel}>Applications awaiting review</span>
             </Link>
-            <Link to="/admin/jobs" className={styles.stat}>
+            <Link to="/admin/jobs" className={`${styles.stat} ${styles.statLink}`}>
               <span className={styles.statValue}>{data.jobs.accepting}</span>
               <span className={styles.statLabel}>Jobs accepting applications</span>
             </Link>
-            <div className={styles.stat}>
+            <Link to="/admin/applications" className={`${styles.stat} ${styles.statLink}`}>
               <span className={styles.statValue}>{data.applications.total}</span>
               <span className={styles.statLabel}>Applications in total</span>
-            </div>
+            </Link>
             <div className={styles.stat}>
               <span className={styles.statValue}>{data.applications.resumesAwaitingScan}</span>
               <span className={styles.statLabel}>Résumés not yet released by the scanner</span>

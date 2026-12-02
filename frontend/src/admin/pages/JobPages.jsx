@@ -57,7 +57,18 @@ export function JobsPage() {
       </div>
       <ErrorAlert error={error} title="Jobs could not be loaded" />
       {loading ? <Loading /> : null}
-      {data && data.items.length === 0 ? <p className={styles.muted}>No Jobs yet.</p> : null}
+      {data && data.items.length === 0 ? (
+        <>
+          <p className={styles.muted}>No Jobs yet.</p>
+          {session.can('jobs:create') ? (
+            <div className={styles.actions}>
+              <Button href="/admin/jobs/new" as={Link}>
+                New Job
+              </Button>
+            </div>
+          ) : null}
+        </>
+      ) : null}
       {data && data.items.length > 0 ? (
         <div className={styles.tableWrap}>
           <table className={styles.table}>

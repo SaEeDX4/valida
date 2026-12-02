@@ -213,6 +213,19 @@
   font-size: var(--text-body-sm);
 }
 
+/* Linked Overview stats must read as links before any hover (A-05):
+   a hover panel change plus a persistent arrow on the label. Stats
+   without a destination keep the plain panel presentation. */
+a.statLink:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-medium);
+}
+
+.statLink .statLabel::after {
+  content: ' →';
+  color: var(--color-accent);
+}
+
 /* ---------------------------------------------------------------- forms -- */
 .form {
   display: flex;

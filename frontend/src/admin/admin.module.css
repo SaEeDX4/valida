@@ -261,19 +261,8 @@ a.statLink:hover {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
 
-.select {
-  inline-size: 100%;
-  min-block-size: 2.75rem;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-control-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-bg-tertiary);
-  color: var(--color-text-primary);
-}
-
-.select:hover {
-  border-color: var(--color-control-border-hover);
-}
+/* Selects are the shared design-system Select component (Proposal 2);
+   the admin's former private .select styles were retired with it. */
 
 .checkbox {
   display: flex;

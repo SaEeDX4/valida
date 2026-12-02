@@ -4,6 +4,7 @@ import Alert from '../../components/ui/Alert/Alert.jsx';
 import Button from '../../components/ui/Button/Button.jsx';
 import EmptyState from '../../components/ui/EmptyState/EmptyState.jsx';
 import Field from '../../components/ui/Field/Field.jsx';
+import Select from '../../components/ui/Select/Select.jsx';
 import TextArea from '../../components/ui/TextArea/TextArea.jsx';
 import TextInput from '../../components/ui/TextInput/TextInput.jsx';
 import { adminApi } from '../api/adminClient.js';
@@ -46,13 +47,13 @@ export function JobsPage() {
       <div className={styles.toolbar}>
         <Field label="Status">
           {(props) => (
-            <select {...props} className={styles.select} value={status} onChange={(e) => setStatus(e.target.value)}>
+            <Select {...props} value={status} onChange={(e) => setStatus(e.target.value)}>
               <option value="">All</option>
               <option value="DRAFT">Draft</option>
               <option value="PUBLISHED">Published</option>
               <option value="CLOSED">Closed</option>
               <option value="ARCHIVED">Archived</option>
-            </select>
+            </Select>
           )}
         </Field>
       </div>
@@ -489,26 +490,26 @@ export function JobEditorPage() {
           <div className={styles.formRow}>
             <Field label="Work arrangement" error={fieldError('workArrangement')}>
               {(props) => (
-                <select {...props} className={styles.select} value={value.workArrangement} onChange={(e) => set({ workArrangement: e.target.value })}>
+                <Select {...props} value={value.workArrangement} onChange={(e) => set({ workArrangement: e.target.value })}>
                   <option value="">Not set</option>
                   {Object.entries(ARRANGEMENTS).map(([k, l]) => (
                     <option key={k} value={k}>
                       {l}
                     </option>
                   ))}
-                </select>
+                </Select>
               )}
             </Field>
             <Field label="Employment type" error={fieldError('employmentType')}>
               {(props) => (
-                <select {...props} className={styles.select} value={value.employmentType} onChange={(e) => set({ employmentType: e.target.value })}>
+                <Select {...props} value={value.employmentType} onChange={(e) => set({ employmentType: e.target.value })}>
                   <option value="">Not set</option>
                   {Object.entries(EMPLOYMENT).map(([k, l]) => (
                     <option key={k} value={k}>
                       {l}
                     </option>
                   ))}
-                </select>
+                </Select>
               )}
             </Field>
           </div>
@@ -529,13 +530,13 @@ export function JobEditorPage() {
           <div className={styles.formRow}>
             <Field label="Currency">
               {(props) => (
-                <select {...props} className={styles.select} value={value.compensation.currency} onChange={(e) => set({ compensation: { ...value.compensation, currency: e.target.value } })}>
+                <Select {...props} value={value.compensation.currency} onChange={(e) => set({ compensation: { ...value.compensation, currency: e.target.value } })}>
                   {CURRENCIES.map((code) => (
                     <option key={code} value={code}>
                       {code}
                     </option>
                   ))}
-                </select>
+                </Select>
               )}
             </Field>
             <Field label={`Amount (${value.compensation.currency})`} error={fieldError('compensation')}>
@@ -543,23 +544,23 @@ export function JobEditorPage() {
             </Field>
             <Field label="Per">
               {(props) => (
-                <select {...props} className={styles.select} value={value.compensation.unit} onChange={(e) => set({ compensation: { ...value.compensation, unit: e.target.value } })}>
+                <Select {...props} value={value.compensation.unit} onChange={(e) => set({ compensation: { ...value.compensation, unit: e.target.value } })}>
                   {Object.entries(UNITS).map(([k, l]) => (
                     <option key={k} value={k}>
                       {l.replace('per ', '')}
                     </option>
                   ))}
-                </select>
+                </Select>
               )}
             </Field>
           </div>
           <Field label="Gross or net" description="Leave “Not stated” unless it has been confirmed.">
             {(props) => (
-              <select {...props} className={styles.select} value={value.compensation.gross === null ? '' : String(value.compensation.gross)} onChange={(e) => set({ compensation: { ...value.compensation, gross: e.target.value === '' ? null : e.target.value === 'true' } })}>
+              <Select {...props} value={value.compensation.gross === null ? '' : String(value.compensation.gross)} onChange={(e) => set({ compensation: { ...value.compensation, gross: e.target.value === '' ? null : e.target.value === 'true' } })}>
                 <option value="">Not stated</option>
                 <option value="true">Gross (before deductions)</option>
                 <option value="false">Net (after deductions)</option>
-              </select>
+              </Select>
             )}
           </Field>
         </fieldset>
@@ -606,13 +607,13 @@ export function JobEditorPage() {
               <div className={styles.formRow}>
                 <Field label="Type">
                   {(props) => (
-                    <select {...props} className={styles.select} value={question.type} disabled={Boolean(question.questionId)} onChange={(e) => setQuestions(questions.map((q, i) => (i === index ? { ...q, type: e.target.value, options: e.target.value === 'SINGLE_SELECT' ? [{ label: '' }, { label: '' }] : [] } : q)))}>
+                    <Select {...props} value={question.type} disabled={Boolean(question.questionId)} onChange={(e) => setQuestions(questions.map((q, i) => (i === index ? { ...q, type: e.target.value, options: e.target.value === 'SINGLE_SELECT' ? [{ label: '' }, { label: '' }] : [] } : q)))}>
                       {Object.entries(QUESTION_TYPES).map(([k, l]) => (
                         <option key={k} value={k}>
                           {l}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   )}
                 </Field>
                 <label className={styles.checkbox}>

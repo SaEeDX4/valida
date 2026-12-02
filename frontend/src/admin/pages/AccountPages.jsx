@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import Alert from '../../components/ui/Alert/Alert.jsx';
 import Button from '../../components/ui/Button/Button.jsx';
 import Field from '../../components/ui/Field/Field.jsx';
+import Select from '../../components/ui/Select/Select.jsx';
 import TextInput from '../../components/ui/TextInput/TextInput.jsx';
 import { adminApi } from '../api/adminClient.js';
 import { useAdminSession } from '../AdminSession.jsx';
@@ -148,10 +149,10 @@ export function TeamPage() {
             </Field>
             <Field label="Role">
               {(props) => (
-                <select {...props} className={styles.select} value={invite.role} onChange={(e) => setInvite({ ...invite, role: e.target.value })}>
+                <Select {...props} value={invite.role} onChange={(e) => setInvite({ ...invite, role: e.target.value })}>
                   <option value="RECRUITMENT_ADMIN">Recruitment admin — jobs and applications</option>
                   <option value="ADMIN_OWNER">Owner — everything, including accounts and audit</option>
-                </select>
+                </Select>
               )}
             </Field>
             <Button type="submit" loading={busy}>
@@ -232,9 +233,8 @@ export function AuditPage() {
       <div className={styles.toolbar}>
         <Field label="Area">
           {(props) => (
-            <select
+            <Select
               {...props}
-              className={styles.select}
               value={resourceType}
               onChange={(e) => {
                 setResourceType(e.target.value);
@@ -245,7 +245,7 @@ export function AuditPage() {
               <option value="APPLICATION">Applications</option>
               <option value="JOB">Jobs</option>
               <option value="ADMIN">Accounts and sign-in</option>
-            </select>
+            </Select>
           )}
         </Field>
       </div>

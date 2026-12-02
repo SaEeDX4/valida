@@ -4,6 +4,7 @@ import Alert from '../../components/ui/Alert/Alert.jsx';
 import Button from '../../components/ui/Button/Button.jsx';
 import EmptyState from '../../components/ui/EmptyState/EmptyState.jsx';
 import Field from '../../components/ui/Field/Field.jsx';
+import Select from '../../components/ui/Select/Select.jsx';
 import TextArea from '../../components/ui/TextArea/TextArea.jsx';
 import TextInput from '../../components/ui/TextInput/TextInput.jsx';
 import { adminApi } from '../api/adminClient.js';
@@ -64,26 +65,26 @@ export function ApplicationsPage() {
         </Field>
         <Field label="Status">
           {(props) => (
-            <select {...props} className={styles.select} value={params.get('status') ?? ''} onChange={(e) => update({ status: e.target.value })}>
+            <Select {...props} value={params.get('status') ?? ''} onChange={(e) => update({ status: e.target.value })}>
               <option value="">All</option>
               {Object.entries(APPLICATION_STATUS_LABELS).map(([k, l]) => (
                 <option key={k} value={k}>
                   {l}
                 </option>
               ))}
-            </select>
+            </Select>
           )}
         </Field>
         <Field label="Job">
           {(props) => (
-            <select {...props} className={styles.select} value={params.get('jobId') ?? ''} onChange={(e) => update({ jobId: e.target.value })}>
+            <Select {...props} value={params.get('jobId') ?? ''} onChange={(e) => update({ jobId: e.target.value })}>
               <option value="">All Jobs</option>
               {(jobs.data?.items ?? []).map((job) => (
                 <option key={job.id} value={job.id}>
                   {job.title}
                 </option>
               ))}
-            </select>
+            </Select>
           )}
         </Field>
         <Field label="Submitted from">
@@ -203,7 +204,7 @@ function StatusPanel({ application, allowed, onChanged }) {
         <form className={styles.form} onSubmit={submit}>
           <Field label="Move to">
             {(props) => (
-              <select {...props} className={styles.select} value={toStatus} onChange={(e) => setToStatus(e.target.value)}>
+              <Select {...props} value={toStatus} onChange={(e) => setToStatus(e.target.value)}>
                 <option value="">Choose a status</option>
                 {allowed.map((s) => (
                   <option key={s.status} value={s.status}>
@@ -211,7 +212,7 @@ function StatusPanel({ application, allowed, onChanged }) {
                     {s.correction ? ' (correction)' : ''}
                   </option>
                 ))}
-              </select>
+              </Select>
             )}
           </Field>
           <Field label={target?.correction ? 'Reason for the correction' : 'Reason'} optionalText={target?.correction ? undefined : 'Optional'} required={Boolean(target?.correction)} description="Internal only, never sent to the candidate.">
@@ -326,7 +327,7 @@ function CommunicationsPanel({ application, canRecord, onChanged }) {
           <div className={styles.formRow}>
             <Field label="Kind">
               {(props) => (
-                <select {...props} className={styles.select} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
+                <Select {...props} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
                   {Object.entries(COMMUNICATION_KIND_LABELS)
                     .filter(([k]) => k !== 'APPLICATION_ACKNOWLEDGEMENT')
                     .map(([k, l]) => (
@@ -334,15 +335,15 @@ function CommunicationsPanel({ application, canRecord, onChanged }) {
                         {l}
                       </option>
                     ))}
-                </select>
+                </Select>
               )}
             </Field>
             <Field label="Direction">
               {(props) => (
-                <select {...props} className={styles.select} value={form.direction} onChange={(e) => setForm({ ...form, direction: e.target.value })}>
+                <Select {...props} value={form.direction} onChange={(e) => setForm({ ...form, direction: e.target.value })}>
                   <option value="OUTBOUND">Sent to the candidate</option>
                   <option value="INBOUND">Received from the candidate</option>
-                </select>
+                </Select>
               )}
             </Field>
           </div>

@@ -5,10 +5,11 @@ import { HOME_META } from '../pages/HomePage.content.js';
 import { LEGAL_META } from '../pages/LegalPage.content.js';
 import { PRIVACY_META } from '../pages/PrivacyPage.content.js';
 import { SERVICES, SERVICES_META, serviceDescription, serviceTitle } from '../pages/ServicesPage.content.js';
+import { PRODUCTS, PRODUCTS_META, productDescription, productTitle } from '../pages/ProductsPage.content.js';
 import { jobDetailDescription, jobDetailTitle } from '../pages/JobDetailPage.content.js';
 import { applyTitle } from '../pages/ApplyPage.content.js';
 import { isJobClosed, isJobOpen } from '../features/jobs/utils/formatJob.js';
-import { ROUTES, jobRoute, serviceRoute } from '../routes/paths.js';
+import { ROUTES, jobRoute, productRoute, serviceRoute } from '../routes/paths.js';
 import { ROBOTS } from './head.js';
 
 /**
@@ -27,11 +28,12 @@ import { ROBOTS } from './head.js';
  * the other Document 16 SEO requirements still apply.
  */
 
-/** The seven indexable static routes (Doc 16 section 78; Contact: owner approval A-4, 2026-11-24; Services: Proposal 1, owner approval 2026-12-02). */
+/** The indexable static routes (Doc 16 section 78; Contact: owner approval A-4, 2026-11-24; Services: Proposal 1, owner approval 2026-12-02; Products: Proposal 4, owner approval 2026-12-06). */
 export const STATIC_HEADS = Object.freeze({
   HOME: Object.freeze({ ...HOME_META, path: ROUTES.HOME }),
   ABOUT: Object.freeze({ ...ABOUT_META, path: ROUTES.ABOUT }),
   SERVICES: Object.freeze({ ...SERVICES_META, path: ROUTES.SERVICES }),
+  PRODUCTS: Object.freeze({ ...PRODUCTS_META, path: ROUTES.PRODUCTS }),
   CAREERS: Object.freeze({ ...CAREERS_META, path: ROUTES.CAREERS }),
   PRIVACY: Object.freeze({ ...PRIVACY_META, path: ROUTES.PRIVACY }),
   LEGAL: Object.freeze({ ...LEGAL_META, path: ROUTES.LEGAL }),
@@ -42,6 +44,7 @@ export const STATIC_HEAD_BY_PATH = Object.freeze({
   [ROUTES.HOME]: STATIC_HEADS.HOME,
   [ROUTES.ABOUT]: STATIC_HEADS.ABOUT,
   [ROUTES.SERVICES]: STATIC_HEADS.SERVICES,
+  [ROUTES.PRODUCTS]: STATIC_HEADS.PRODUCTS,
   [ROUTES.CAREERS]: STATIC_HEADS.CAREERS,
   [ROUTES.PRIVACY]: STATIC_HEADS.PRIVACY,
   [ROUTES.LEGAL]: STATIC_HEADS.LEGAL,
@@ -64,6 +67,24 @@ export function serviceDetailHead(service) {
 
 export const SERVICE_HEAD_BY_PATH = Object.freeze(
   Object.fromEntries(SERVICES.map((service) => [serviceRoute(service.slug), serviceDetailHead(service)])),
+);
+
+/**
+ * Product Detail heads (Proposal 4). The products are fixed content, like
+ * the services, so each listed product is indexable and self-canonical; an
+ * unknown slug gets no head here — the document server answers it with
+ * NOT_FOUND_HEAD, and the page renders the 404 state.
+ */
+export function productDetailHead(product) {
+  return Object.freeze({
+    title: productTitle(product),
+    description: productDescription(product),
+    path: productRoute(product.slug),
+  });
+}
+
+export const PRODUCT_HEAD_BY_PATH = Object.freeze(
+  Object.fromEntries(PRODUCTS.map((product) => [productRoute(product.slug), productDetailHead(product)])),
 );
 
 /** Unknown route, and an unknown / Draft / Archived Job (Doc 16 sections 115-120). */

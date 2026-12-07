@@ -285,8 +285,10 @@ test('C4-02 sitemap.xml and robots.txt from the live open Jobs', async () => {
   // public-mode listing of open Jobs, and its lifecycle (SEO-012), are checked
   // by the C6-T2 stack check (e2e/c6/c6-t2-stack.mjs, E3 and E6).
   // Proposal 1 (owner-approved 2026-12-02) added the Services routes to the
-  // canonical static set; the exact list below is the whole sitemap contract.
-  expect(sitemap.locs).toEqual([`${SITE}/`, `${SITE}/about`, `${SITE}/careers`, `${SITE}/privacy`, `${SITE}/legal`, `${SITE}/contact`, `${SITE}/services`, `${SITE}/services/security-engineering`, `${SITE}/services/secure-software`, `${SITE}/services/application-security`, `${SITE}/services/identity-access-security`, `${SITE}/services/cloud-infrastructure-security`, `${SITE}/services/vulnerability-management`, `${SITE}/services/security-rd`]);
+  // canonical static set; Proposal 4 (owner-approved 2026-12-06) added the
+  // Products routes in the same change as the sitemap itself; the exact
+  // list below is the whole sitemap contract.
+  expect(sitemap.locs).toEqual([`${SITE}/`, `${SITE}/about`, `${SITE}/careers`, `${SITE}/privacy`, `${SITE}/legal`, `${SITE}/contact`, `${SITE}/services`, `${SITE}/services/security-engineering`, `${SITE}/services/secure-software`, `${SITE}/services/application-security`, `${SITE}/services/identity-access-security`, `${SITE}/services/cloud-infrastructure-security`, `${SITE}/services/vulnerability-management`, `${SITE}/services/security-rd`, `${SITE}/products`, `${SITE}/products/eagergo`]);
   const testerPage = await fetch(`${SEO_INDEXED_ORIGIN}/careers/qa-c4-open-remote`, { redirect: 'manual' });
   await testerPage.text();
   expect([testerPage.status, testerPage.headers.get('x-valida-audience')]).toEqual([200, 'tester']);

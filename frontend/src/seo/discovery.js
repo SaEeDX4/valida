@@ -1,6 +1,7 @@
 import { isValidJobSlug } from '../features/jobs/api/jobContract.js';
 import { SERVICES } from '../pages/ServicesPage.content.js';
-import { ROUTES, jobRoute, serviceRoute } from '../routes/paths.js';
+import { PRODUCTS } from '../pages/ProductsPage.content.js';
+import { ROUTES, jobRoute, productRoute, serviceRoute } from '../routes/paths.js';
 import { absoluteUrl } from './siteConfig.js';
 
 /**
@@ -14,8 +15,10 @@ import { absoluteUrl } from './siteConfig.js';
 /**
  * Doc 16 section 105: the indexable static routes — the original six, plus
  * the Services index and the seven Service Detail pages (Proposal 1, owner
- * approval 2026-12-02). The service areas are fixed content with stable
- * URLs, so they are listed exactly like the static routes.
+ * approval 2026-12-02), plus the Products index and the Product Detail
+ * pages (Proposal 4, owner approval 2026-12-06). Services and products are
+ * fixed content with stable URLs, so they are listed exactly like the
+ * static routes.
  */
 export const SITEMAP_STATIC_PATHS = Object.freeze([
   ROUTES.HOME,
@@ -26,6 +29,8 @@ export const SITEMAP_STATIC_PATHS = Object.freeze([
   ROUTES.CONTACT,
   ROUTES.SERVICES,
   ...SERVICES.map((service) => serviceRoute(service.slug)),
+  ROUTES.PRODUCTS,
+  ...PRODUCTS.map((product) => productRoute(product.slug)),
 ]);
 
 const xmlEscape = (value) =>

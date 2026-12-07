@@ -35,6 +35,9 @@ const ROUTES = [
   // arrives with the chunk.
   ['Services', '/services', () => {}],
   ['Service Detail', '/services/application-security', () => {}],
+  // Proposal 5 (roadmap item C2): the standard page joins the sweep. It
+  // is lazy-loaded (P-17), like Services; settle() waits for its H1.
+  ['How We Build', '/how-we-build', () => {}],
   ['Service Detail — unknown', '/services/not-a-service', () => {}],
   ['404', '/no-such-route', () => {}],
   ['Careers — jobs', '/careers', () => installJobsService({ getPublishedJobs: async () => ({ items: [OPEN_JOB()] }) })],

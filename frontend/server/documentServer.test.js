@@ -157,6 +157,7 @@ describe('documents: status and head in the initial HTML (Doc 16 sections 114-12
     ['/contact', 200, 'Contact | Valida', `${SITE}/contact`],
     ['/services', 200, 'Services | Valida', `${SITE}/services`],
     ['/products', 200, 'Products | Valida', `${SITE}/products`],
+    ['/how-we-build', 200, 'How We Build | Valida', `${SITE}/how-we-build`],
   ])('%s -> %i, its own title and canonical, no robots', async (pathname, status, title, href) => {
     const response = await get(indexed, pathname);
     const html = await response.text();
@@ -520,6 +521,7 @@ describe('URL conventions (Doc 04 sections 47-49)', () => {
     expect(matchRoute('/services/security-rd')).toEqual({ kind: 'service', slug: 'security-rd' });
     expect(matchRoute('/services/not-an-area')).toEqual({ kind: 'notFound' });
     expect(matchRoute('/products')).toEqual({ kind: 'static', path: '/products' });
+    expect(matchRoute('/how-we-build')).toEqual({ kind: 'static', path: '/how-we-build' });
     expect(matchRoute('/products/eagergo')).toEqual({ kind: 'product', slug: 'eagergo' });
     expect(matchRoute('/products/not-a-product')).toEqual({ kind: 'notFound' });
     expect(checkTemplate('<title>a</title><!--valida:head-->')).toEqual([]);
@@ -531,7 +533,7 @@ describe('URL conventions (Doc 04 sections 47-49)', () => {
 });
 
 describe('sitemap.xml and robots.txt (Doc 16 sections 103-113)', () => {
-  it('the sitemap walks every page of open Jobs (53 over 2 pages) after the static, Services and Products routes', async () => {
+  it('the sitemap walks every page of open Jobs (53 over 2 pages) after the static, Services, Products and How We Build routes', async () => {
     const response = await get(indexed, '/sitemap.xml');
     const xml = await response.text();
     expect(response.status).toBe(200);
@@ -544,8 +546,8 @@ describe('sitemap.xml and robots.txt (Doc 16 sections 103-113)', () => {
       `${SITE}/services/cloud-infrastructure-security`, `${SITE}/services/vulnerability-management`,
       `${SITE}/services/security-rd`,
     ]);
-    expect(locs.slice(14, 16)).toEqual([`${SITE}/products`, `${SITE}/products/eagergo`]);
-    expect(locs.slice(16)).toEqual(OPEN_LIST.map((slug) => `${SITE}/careers/${slug}`));
+    expect(locs.slice(14, 17)).toEqual([`${SITE}/products`, `${SITE}/products/eagergo`, `${SITE}/how-we-build`]);
+    expect(locs.slice(17)).toEqual(OPEN_LIST.map((slug) => `${SITE}/careers/${slug}`));
     expect(xml).not.toMatch(/qa-closed|lastmod|apply/);
   });
 

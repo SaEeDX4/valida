@@ -63,6 +63,13 @@ export default function Footer() {
                   Contact
                 </TextLink>
               </li>
+              {/* Proposal 5 (HWB-10): the standard's persistent footer route,
+                  in the Company group only. */}
+              <li>
+                <TextLink as={Link} to={ROUTES.HOW_WE_BUILD} variant="quiet" className="t-body-sm">
+                  How we build
+                </TextLink>
+              </li>
             </ul>
           </nav>
 

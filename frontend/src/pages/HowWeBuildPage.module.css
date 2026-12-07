@@ -1,0 +1,437 @@
+/*
+ * "How we build" — Proposal 5, Direction 1, "The Standard".
+ * The sibling pages' grammar throughout: the quiet editorial hero, the
+ * section rhythm, mono detail doing the visual work of a maintained
+ * document. Every value comes from the token system; no new colour,
+ * radius, shadow or type family is introduced.
+ */
+
+/* ---------------------------------------------------------------- HERO -- */
+.hero {
+  padding-block: var(--space-12) var(--space-10);
+  border-block-end: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.heroInner {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  max-inline-size: 62rem;
+}
+
+.heroHeading { color: var(--color-text-primary); }
+
+.heroBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 60ch;
+}
+
+/* A single thin accent rule is the only ornament in the hero. */
+.heroRule {
+  inline-size: var(--space-10);
+  block-size: 2px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  border-radius: var(--radius-pill);
+}
+
+/* ------------------------------------------------------- DOCUMENT RECORD -- */
+/* The standard's identity card and the sign-off record: a bordered panel
+   in the control border — the site's visual language for a bounded,
+   real artefact — with mono label rows inside. */
+.documentBlock {
+  margin-block-start: var(--space-6);
+  padding: var(--space-8);
+  border: var(--border-hairline) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  max-inline-size: 62rem;
+}
+
+.documentLabel {
+  color: var(--color-text-muted);
+  letter-spacing: var(--tracking-micro);
+  margin-block-end: var(--space-6);
+}
+
+.record {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.recordRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-block-start: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.recordRow:first-child {
+  border-block-start: none;
+  padding-block-start: 0;
+}
+
+.recordRow:last-child {
+  padding-block-end: 0;
+}
+
+@media (min-width: 700px) {
+  .recordRow {
+    grid-template-columns: 11rem 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.recordLabel {
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-micro);
+  color: var(--color-text-muted);
+  padding-block-start: 0.35em;
+}
+
+.recordStatement {
+  margin: 0;
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+}
+
+/* -------------------------------------------------------------- SECTIONS -- */
+/* Fragment targets land below the fixed header, never clipped by it. */
+.anchored {
+  scroll-margin-block-start: calc(var(--header-block-size) + var(--space-6));
+}
+
+.clauseHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-inline-size: 48rem;
+  margin-block-end: var(--space-8);
+}
+
+.clauseMeta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.clauseNumber {
+  color: var(--color-accent);
+}
+
+.clauseHeading { color: var(--color-text-primary); }
+
+.summary {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+  margin-block-end: var(--space-10);
+}
+
+.prose {
+  max-inline-size: 62ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.paragraph { color: var(--color-text-secondary); }
+
+/* --------------------------------------------------------------- GLANCE -- */
+.glance {
+  max-inline-size: 62ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.glanceIntro { color: var(--color-text-secondary); }
+
+.certifies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.certifyItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--color-text-secondary);
+}
+
+.certifyIcon {
+  color: var(--color-accent);
+  margin-block-start: 0.3em;
+  flex-shrink: 0;
+}
+
+.glanceBody { color: var(--color-text-secondary); }
+
+.limitsShort {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.limitShortItem { color: var(--color-text-muted); }
+
+/* -------------------------------------------------------------- CONTENTS -- */
+.contents {
+  padding-block: var(--space-10);
+  border-block-end: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.contentsLabel {
+  color: var(--color-text-muted);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  margin-block-end: var(--space-5);
+}
+
+.contentsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.contentsLink { color: var(--color-text-secondary); }
+
+/* ------------------------------------------------------------- PRINCIPLE -- */
+.principle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-block-start: var(--space-6);
+  border-block-start: var(--border-hairline) solid var(--color-border-medium);
+  max-inline-size: 62ch;
+  margin-block-end: var(--space-12);
+}
+
+.principleIcon { color: var(--color-accent); }
+.principleHeading { color: var(--color-text-primary); }
+.principleBody { color: var(--color-text-secondary); }
+
+/* --------------------------------------------------------------- SIGN-OFF -- */
+.recordFollow {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+  margin-block-start: var(--space-8);
+}
+
+.recordLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-block-start: var(--space-5);
+}
+
+/* ---------------------------------------------------------------- STAGES -- */
+.stages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 700px) {
+  .stage {
+    grid-template-columns: 4rem 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.stageIndex {
+  color: var(--color-accent);
+  padding-block-start: var(--space-2);
+}
+
+.stageBody {
+  max-inline-size: 62ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stageHeading { color: var(--color-text-primary); }
+.stageSummary { color: var(--color-text-primary); }
+
+.gates {
+  margin-block-start: var(--space-14);
+  max-inline-size: 62rem;
+}
+
+.gatesHeading {
+  color: var(--color-text-primary);
+  margin-block-end: var(--space-6);
+}
+
+/* ----------------------------------------------------------------- STEPS -- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-inline-size: 62rem;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: var(--space-6);
+  padding-block: var(--space-6);
+  border-block-start: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.stepIndex {
+  color: var(--color-accent);
+  padding-block-start: var(--space-1);
+}
+
+.stepHeading { color: var(--color-text-primary); }
+.stepBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+}
+
+.example {
+  margin-block-start: var(--space-12);
+  max-inline-size: 62ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.exampleHeading { color: var(--color-text-primary); }
+
+/* ---------------------------------------------------------- REPORT SLOT -- */
+/* Distinct by its border, heading and text — never by colour alone. */
+.reportSlot {
+  margin-block-start: var(--space-12);
+  padding: var(--space-8);
+  border: var(--border-hairline) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  max-inline-size: 62rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.reportHeading { color: var(--color-text-primary); }
+.reportBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+}
+
+/* ---------------------------------------------------------------- PRIVACY -- */
+.factLabels {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.factLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--color-text-secondary);
+}
+
+/* ----------------------------------------------------------------- LIMITS -- */
+.yet { margin-block-start: var(--space-12); }
+
+.yetHeading {
+  color: var(--color-text-primary);
+  margin-block-end: var(--space-5);
+}
+
+.yetList {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  max-inline-size: 62ch;
+  display: flex;
+  flex-direction: column;
+}
+
+.yetItem {
+  color: var(--color-text-secondary);
+  padding-block: var(--space-5);
+  border-block-start: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+/* ----------------------------------------------------------------- ONWARD -- */
+.routes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+@media (min-width: 900px) {
+  .routes { grid-template-columns: repeat(3, 1fr); }
+}
+
+.route {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-block-start: var(--space-6);
+  border-block-start: var(--border-hairline) solid var(--color-border-medium);
+}
+
+.routeHeading { color: var(--color-text-primary); }
+.routeBody { color: var(--color-text-secondary); }
+
+/* -------------------------------------------------------------- COLOPHON -- */
+.colophon {
+  padding-block: var(--space-10) var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.colophonLine { color: var(--color-text-secondary); }
+
+.changeLog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.changeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.maintenance {
+  color: var(--color-text-muted);
+  max-inline-size: 62ch;
+}

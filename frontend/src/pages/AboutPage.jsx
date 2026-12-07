@@ -2,9 +2,11 @@ import { Link } from 'react-router';
 import Container from '../components/layout/Container/Container.jsx';
 import Section, { SectionEyebrow, SectionHeader } from '../components/layout/Section/Section.jsx';
 import Button from '../components/ui/Button/Button.jsx';
+import TextLink from '../components/ui/TextLink/TextLink.jsx';
 import PageMeta from '../components/seo/PageMeta.jsx';
 import { STATIC_HEADS } from '../seo/routeHeads.js';
 import { ROUTES } from '../routes/paths.js';
+import { STANDARD_LINK_LABEL } from './HowWeBuildPage.content.js';
 import {
   ABOUT_HERO,
   ABOUT_SECTIONS,
@@ -73,6 +75,19 @@ export default function AboutPage() {
                   {paragraph}
                 </p>
               ))}
+              {/*
+                Proposal 5 (HWB-09): the Engineering section links onward to
+                the published engineering standard it summarises. The
+                canonical paragraphs above are untouched; this is a link,
+                not copy.
+              */}
+              {section.id === 'engineering' ? (
+                <p className={`t-body-lg ${styles.editorialParagraph}`}>
+                  <TextLink as={Link} to={ROUTES.HOW_WE_BUILD}>
+                    {STANDARD_LINK_LABEL}
+                  </TextLink>
+                </p>
+              ) : null}
             </div>
           </section>
         ))}

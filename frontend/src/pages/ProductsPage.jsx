@@ -8,12 +8,14 @@ import { STATIC_HEADS } from '../seo/routeHeads.js';
 import { CONTACT_GENERAL_ENQUIRIES_PATH } from '../routes/paths.js';
 import { SERVICES_CTA } from './ServicesPage.content.js';
 import {
+  BADGE_EXPLAINER_PATH,
   BADGE_SECTION_ID,
   HOW_WE_BUILD,
   MORE_FROM_VALIDA,
   PRODUCTS,
   PRODUCTS_INDEX,
 } from './ProductsPage.content.js';
+import { STANDARD_LINK_LABEL } from './HowWeBuildPage.content.js';
 import ProductFeature from '../features/products/components/ProductFeature.jsx';
 import InDevelopmentPanel from '../features/products/components/InDevelopmentPanel.jsx';
 import styles from './ProductsPage.module.css';
@@ -73,7 +75,9 @@ export default function ProductsPage() {
         </Container>
       </Section>
 
-      {/* 4 — HOW WE BUILD: THE BADGE, EXPLAINED */}
+      {/* 4 — HOW WE BUILD: THE BADGE, SUMMARISED. The full standard lives
+          on its own page (Proposal 5, HWB-07); this section stays as the
+          summary the published anchor promises, and defers to it. */}
       <Section
         spacing="lg"
         id={BADGE_SECTION_ID}
@@ -99,7 +103,6 @@ export default function ProductsPage() {
           </div>
 
           <div className={styles.criteria}>
-            <h3 className={`t-h3 ${styles.criteriaHeading}`}>{HOW_WE_BUILD.criteriaHeading}</h3>
             <p className={`t-body ${styles.criteriaIntro}`}>{HOW_WE_BUILD.certifiesIntro}</p>
             <ul className={styles.certifies}>
               {HOW_WE_BUILD.certifies.map((item) => (
@@ -109,8 +112,11 @@ export default function ProductsPage() {
                 </li>
               ))}
             </ul>
-            <p className={`t-body ${styles.criteriaBody}`}>{HOW_WE_BUILD.signoff}</p>
-            <p className={`t-body ${styles.criteriaBody}`}>{HOW_WE_BUILD.notMeans}</p>
+            <div>
+              <Button as={Link} href={BADGE_EXPLAINER_PATH} variant="secondary" size="standard">
+                {STANDARD_LINK_LABEL}
+              </Button>
+            </div>
           </div>
         </Container>
       </Section>

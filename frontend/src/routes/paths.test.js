@@ -65,6 +65,10 @@ describe('route constants', () => {
     expect(ROUTES.PRODUCT_DETAIL).toBe('/products/:productSlug');
   });
 
+  it('defines the How We Build route (Proposal 5, roadmap item C2)', () => {
+    expect(ROUTES.HOW_WE_BUILD).toBe('/how-we-build');
+  });
+
   it('builds product paths from a slug, with the same encoding guarantee', () => {
     expect(productRoute('eagergo')).toBe('/products/eagergo');
     expect(productRoute('a/b')).toBe('/products/a%2Fb');

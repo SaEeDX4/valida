@@ -13,6 +13,10 @@ procedures the owner performs.
 - **Runbooks** — `C6_RUNBOOK_FIRST_HOSTED_RUN.md`,
   `C6_RUNBOOK_FAILURE_HANDLING.md`, `C6_RUNBOOK_ROLLBACK.md`, and the hosting
   stage assignment `C6_HOSTING_STAGE_ASSIGNMENT.md`.
+- **Deployment definition of record** — `RENDER_DEPLOYMENT.md`, the companion
+  to the `render.yaml` Blueprint at the repository root: what the three
+  production Render services are, the auto-deploy-off policy, and how the
+  record is kept reconciled with the dashboard.
 - **Procedures** — the bounce-handling procedures (`B6_BOUNCE_PROCEDURE_DRAFT.md`,
   `BOUNCE_PROCEDURE_FA.md`) and the monthly offline email-backup procedure
   (`EMAIL_BACKUP_MONTHLY_PROCEDURE_FA.md`, in Persian).

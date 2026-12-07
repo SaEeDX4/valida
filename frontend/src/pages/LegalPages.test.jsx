@@ -164,9 +164,10 @@ describe('Legal Information', () => {
 });
 
 describe('Contact', () => {
-  it('publishes exactly the approved email and address, with no apartment number', () => {
+  it('publishes exactly the approved emails and address, with no apartment number', () => {
     const { container } = renderAt('/contact');
     expect(screen.getByRole('heading', { level: 1, name: 'Contact' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'info@cybervalida.com' }).getAttribute('href')).toBe('mailto:info@cybervalida.com');
     expect(screen.getByRole('link', { name: 'careers@cybervalida.com' }).getAttribute('href')).toBe('mailto:careers@cybervalida.com');
     expect([...container.querySelectorAll('address span')].map((line) => line.textContent)).toEqual([
       'Valida MB',

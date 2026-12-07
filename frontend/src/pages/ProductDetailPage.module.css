@@ -1,0 +1,192 @@
+/*
+ * Product Detail — Proposal 4.
+ * The Service Detail grammar throughout: the quiet editorial hero and
+ * the statement-left / explanation-right splits. Every value comes from
+ * the token system.
+ */
+
+/* ---------------------------------------------------------------- HERO -- */
+.hero {
+  padding-block: var(--space-12) var(--space-10);
+  border-block-end: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.back {
+  margin-block-end: var(--space-8);
+}
+
+.heroInner {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  max-inline-size: 62rem;
+}
+
+.heroHeading { color: var(--color-text-primary); }
+
+.categoryLine {
+  color: var(--color-text-secondary);
+  max-inline-size: 60ch;
+}
+
+.heroBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 60ch;
+}
+
+.heroRule {
+  inline-size: var(--space-10);
+  block-size: 2px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  border-radius: var(--radius-pill);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.heroMedia {
+  margin-block-start: var(--space-12);
+  max-inline-size: 62rem;
+}
+
+/* --------------------------------------------------------------- SPLITS -- */
+.split {
+  display: grid;
+  gap: var(--space-7);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-11);
+    align-items: start;
+  }
+}
+
+.splitHeading { color: var(--color-text-primary); }
+
+.splitBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.paragraph { color: var(--color-text-secondary); }
+
+.slogan {
+  color: var(--color-text-muted);
+}
+
+/* ------------------------------------------------------------- FEATURES -- */
+.features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.feature {
+  padding-block: var(--space-5);
+  border-block-start: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.feature:first-child { padding-block-start: 0; border-block-start: none; }
+.feature:last-child { padding-block-end: 0; }
+
+.featureName {
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-end: var(--space-2);
+}
+
+.featureIcon { color: var(--color-accent); }
+
+.featureBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+}
+
+/* -------------------------------------------------------------- PRIVACY -- */
+.privacyHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  margin-block-end: var(--space-8);
+}
+
+.privacyIntro {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+}
+
+.privacyNotice { margin-block-start: var(--space-8); }
+
+/* --------------------------------------------------------------- GET IT -- */
+.getIt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  max-inline-size: 62rem;
+}
+
+.getItBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+}
+
+/* -------------------------------------------------------------- COMPANY -- */
+.company {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-inline-size: 62rem;
+}
+
+.companyLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+/* ----------------------------------------------------------------- MORE -- */
+.moreHeading {
+  color: var(--color-text-primary);
+  margin-block-end: var(--space-4);
+}
+
+.moreBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+  margin-block-end: var(--space-7);
+}
+
+.moreList {
+  list-style: none;
+  display: grid;
+  gap: var(--space-5) var(--space-8);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) { .moreList { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .moreList { grid-template-columns: repeat(3, 1fr); } }
+
+.moreItem {
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-hairline) solid var(--color-border-medium);
+}

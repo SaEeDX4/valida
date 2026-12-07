@@ -1,0 +1,33 @@
+/*
+ * ProductBadge — Proposal 4.
+ * A mono-caps text label (the research's Proton lineage pattern) on the
+ * semantic tokens: muted text and a hairline control border at rest, the
+ * accent reserved for the glyph, so the mark reads as a statement, not
+ * as decoration. No new token is introduced.
+ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-hairline) solid var(--color-border-medium);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition:
+    color var(--duration-standard) var(--ease-standard),
+    border-color var(--duration-standard) var(--ease-standard);
+}
+
+.badge:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-accent-deep);
+}
+
+.glyph {
+  color: var(--color-accent);
+}

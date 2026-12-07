@@ -1,0 +1,16 @@
+/* InDevelopmentPanel — Proposal 4. A quiet, contained statement. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.heading {
+  color: var(--color-text-primary);
+}
+
+.body {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+}

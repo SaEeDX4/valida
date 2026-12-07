@@ -1,0 +1,60 @@
+/*
+ * ProductFeature — Proposal 4, Direction A.
+ * Copy first, visual after on a phone (the path to the product page is
+ * reachable before the image); the split engages at the same width the
+ * Services splits use.
+ */
+.feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .feature {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+  }
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.name {
+  color: var(--color-text-primary);
+}
+
+.lead {
+  color: var(--color-text-primary);
+  max-inline-size: 46ch;
+}
+
+.intro {
+  color: var(--color-text-secondary);
+  max-inline-size: 56ch;
+}
+
+.trust {
+  color: var(--color-text-muted);
+  max-inline-size: 56ch;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-block-start: var(--space-2);
+}

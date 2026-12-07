@@ -165,13 +165,33 @@ describe('header navigation', () => {
     expect(within(nav).getByRole('link', { name: 'Home' }).getAttribute('aria-current')).toBeNull();
   });
 
-  it('omits Job Detail, Apply, Privacy, Legal and Contact from primary navigation (Doc 04 section 8; Services added by Proposal 1)', () => {
+  it('omits Job Detail, Apply, Privacy, Legal and Contact from primary navigation (Doc 04 section 8; Services added by Proposal 1, Products by Proposal 4)', () => {
     renderAt('/');
     const nav = screen.getByRole('navigation', { name: 'Primary' });
     const labels = within(nav)
       .getAllByRole('link')
       .map((link) => link.textContent.trim());
-    expect(labels).toEqual(['Home', 'About', 'Services', 'Careers']);
+    expect(labels).toEqual(['Home', 'About', 'Services', 'Products', 'Careers']);
+  });
+
+  it('navigates to Products from the primary navigation (Proposal 4)', async () => {
+    renderAt('/');
+    const nav = screen.getByRole('navigation', { name: 'Primary' });
+    await userEvent.click(within(nav).getByRole('link', { name: 'Products' }));
+    // The Products route is lazy-loaded (P-17); its H1 arrives with the chunk.
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Software built by a security company\./ }),
+    ).toBeTruthy();
+  });
+
+  it('keeps Products active on nested product routes (Doc 05 section 13)', async () => {
+    renderAt('/products/eagergo');
+    const nav = screen.getByRole('navigation', { name: 'Primary' });
+    // The detail page is lazy-loaded; wait for it before reading the nav state.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Eagergo' })).toBeTruthy();
+    expect(within(nav).getByRole('link', { name: 'Products' }).getAttribute('aria-current')).toBe(
+      'page',
+    );
   });
 
   it('uses truthful CTA wording while no role is published (Doc 05 section 12)', () => {

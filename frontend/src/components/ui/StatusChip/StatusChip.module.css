@@ -1,0 +1,51 @@
+/*
+ * StatusChip — Proposal 4.
+ * The metrics mirror the admin badge recipe (caption size, medium weight,
+ * label tracking, pill radius) so public and admin status labels read as
+ * one system; the colours are the semantic tone pairs tokens.css reserves
+ * for status. No new token is introduced.
+ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--color-border-medium);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+}
+
+.success {
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  border-color: var(--color-success-border);
+}
+
+.info {
+  color: var(--color-info);
+  background: var(--color-info-soft);
+  border-color: var(--color-info-border);
+}
+
+.warning {
+  color: var(--color-warning);
+  background: var(--color-warning-soft);
+  border-color: var(--color-warning-border);
+}
+
+.error {
+  color: var(--color-error);
+  background: var(--color-error-soft);
+  border-color: var(--color-error-border);
+}
+
+.neutral {
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border-color: var(--color-border-medium);
+}

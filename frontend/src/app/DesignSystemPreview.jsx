@@ -15,6 +15,7 @@ import Select from "../components/ui/Select/Select.jsx";
 import Alert from "../components/ui/Alert/Alert.jsx";
 import StatusMessage from "../components/ui/StatusMessage/StatusMessage.jsx";
 import LoadingSkeleton from "../components/ui/LoadingSkeleton/LoadingSkeleton.jsx";
+import StatusChip from "../components/ui/StatusChip/StatusChip.jsx";
 import EmptyState from "../components/ui/EmptyState/EmptyState.jsx";
 import ErrorState from "../components/ui/ErrorState/ErrorState.jsx";
 import SecurityField from "../components/graphics/SecurityField/SecurityField.jsx";
@@ -448,6 +449,36 @@ export default function DesignSystemPreview() {
             <Alert tone="warning" title="Warning tone">
               Used for a time-sensitive or cautionary notice.
             </Alert>
+
+            <Surface>
+              <p
+                className="t-label"
+                style={{
+                  marginBlockEnd: "var(--space-4)",
+                }}
+              >
+                Status chips
+              </p>
+
+              <div className={styles.row}>
+                <StatusChip tone="success">Live</StatusChip>
+                <StatusChip tone="info">In development</StatusChip>
+                <StatusChip tone="neutral">Retired</StatusChip>
+                <StatusChip tone="warning">Warning</StatusChip>
+                <StatusChip tone="error">Error</StatusChip>
+              </div>
+
+              <p
+                className="t-body-sm"
+                style={{
+                  marginBlockStart: "var(--space-4)",
+                }}
+              >
+                The shared status label (Proposal 4): a product&rsquo;s
+                lifecycle state, stated in text on the semantic tone pairs —
+                never by colour alone.
+              </p>
+            </Surface>
 
             <ErrorState onRetry={() => recordDemoAction("Error-state retry")} />
 

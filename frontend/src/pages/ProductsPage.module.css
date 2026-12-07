@@ -1,0 +1,130 @@
+/*
+ * Products — Proposal 4, Direction A.
+ * The Services pages' grammar throughout: the quiet editorial hero, the
+ * section rhythm, the enquiry band. Every value comes from the token
+ * system; no new colour, radius, shadow or type family is introduced.
+ */
+
+/* ---------------------------------------------------------------- HERO -- */
+.hero {
+  padding-block: var(--space-12) var(--space-10);
+  border-block-end: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.heroInner {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  max-inline-size: 62rem;
+}
+
+.heroHeading { color: var(--color-text-primary); }
+
+.heroBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 60ch;
+}
+
+/* A single thin accent rule is the only ornament in the hero. */
+.heroRule {
+  inline-size: var(--space-10);
+  block-size: 2px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  border-radius: var(--radius-pill);
+}
+
+/* -------------------------------------------------------------- FEATURE -- */
+.rationale {
+  color: var(--color-text-muted);
+  max-inline-size: 68ch;
+  margin-block-end: var(--space-10);
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* ---------------------------------------------------------- HOW WE BUILD -- */
+.buildHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-inline-size: 48rem;
+  margin-block-end: var(--space-10);
+}
+
+.buildHeading { color: var(--color-text-primary); }
+.buildIntro { color: var(--color-text-secondary); }
+
+.principles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  margin-block-end: var(--space-12);
+}
+
+@media (min-width: 900px) {
+  .principles { grid-template-columns: repeat(3, 1fr); }
+}
+
+.principle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-block-start: var(--space-6);
+  border-block-start: var(--border-hairline) solid var(--color-border-medium);
+}
+
+.principleIcon { color: var(--color-accent); }
+
+.principleHeading { color: var(--color-text-primary); }
+
+.principleBody { color: var(--color-text-secondary); }
+
+.criteria {
+  max-inline-size: 62ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.criteriaHeading { color: var(--color-text-primary); }
+
+.criteriaIntro { color: var(--color-text-secondary); }
+
+.certifies {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.certifyItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--color-text-secondary);
+}
+
+.certifyIcon {
+  color: var(--color-accent);
+  margin-block-start: 0.3em;
+}
+
+.criteriaBody { color: var(--color-text-secondary); }
+
+/* ----------------------------------------------------------------- CTA -- */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-inline-size: 48rem;
+}
+
+.ctaHeading { color: var(--color-text-primary); }
+.ctaBody { color: var(--color-text-secondary); }

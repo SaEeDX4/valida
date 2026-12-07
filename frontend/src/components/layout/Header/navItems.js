@@ -13,6 +13,13 @@ import { CONTACT_GENERAL_ENQUIRIES_PATH, ROUTES } from '../../../routes/paths.js
  * Legal and Contact remain excluded; Privacy and Legal live in the footer
  * as secondary navigation (Doc 04 section 9).
  *
+ * Proposal 4 (roadmap item B1), approved by the owner 2026-12-06, adds
+ * Products on the same basis: the products path now exists, and the
+ * products UX requirements (UX-01) fix its place between Services and
+ * Careers. The order is Home, About, Services, Products, Careers; the
+ * exclusions above are unchanged — in particular Contact stays out of the
+ * primary navigation, because the header CTA already names that route.
+ *
  * The logo additionally returns Home per Doc 05 section 10. Labels are the
  * canonical strings from Document 06 section 8, with "Services" naming the
  * route Proposal 1 created.
@@ -23,6 +30,8 @@ export const PRIMARY_NAV = [
   { to: ROUTES.ABOUT, label: 'About', end: false },
   // Services stays active across /services/:serviceSlug.
   { to: ROUTES.SERVICES, label: 'Services', end: false },
+  // Products stays active across /products/:productSlug.
+  { to: ROUTES.PRODUCTS, label: 'Products', end: false },
   // Careers stays active across /careers/:jobSlug and .../apply.
   { to: ROUTES.CAREERS, label: 'Careers', end: false },
 ];

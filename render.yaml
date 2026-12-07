@@ -1,0 +1,180 @@
+# Valida production services on Render — definition of record.
+#
+# This file closes security-review finding F-05 (no deployment configuration
+# as code): it captures the three production services exactly as they are
+# configured in the Render dashboard (Cyber Valida MB workspace), reconciled
+# against a read-only dashboard capture of 2026-12-06 and the repository's
+# own evidence. It describes production AS IT IS, not as it might be wished:
+#
+#   - Auto-deploy is OFF on all three services, deliberately (see
+#     .github/workflows/ci.yml: "the host's auto-deploy stays Off; deployment
+#     is a separate, owner-authorised act"). Enabling it is a separate,
+#     company-visible decision — do not flip it here casually.
+#   - Environment variables are declared by NAME ONLY, every one with
+#     `sync: false`: no value, secret or otherwise, is ever written to this
+#     file. Values live only in the Render dashboard.
+#   - Host-provided variables (PORT, RENDER_GIT_COMMIT and the other
+#     RENDER_* values Render injects) are not declared; Render supplies them.
+#
+# The companion document docs/operations/RENDER_DEPLOYMENT.md records how
+# this file is kept reconciled with the dashboard. If the two ever disagree,
+# stop and record the drift — do not silently edit either side.
+#
+# Blueprint reference: https://render.com/docs/blueprint-spec
+# (field names and plan values validated against
+# https://render.com/schema/render.yaml.json on 2026-12-06).
+
+services:
+  # The public website: the Vite build plus the Node document server
+  # (frontend/server/serve.mjs), which serves the built site with the real
+  # document behaviour (statuses, metadata, sitemap, robots).
+  - type: web
+    name: valida-website
+    runtime: node
+    region: frankfurt
+    plan: free
+    branch: main
+    rootDir: frontend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node server/serve.mjs --host 0.0.0.0 --port $PORT
+    autoDeploy: false
+    envVars:
+      # Runtime (read by frontend/server/serve.mjs and the backend config
+      # modules it reuses). Build-time VITE_* variables follow below.
+      - key: NODE_ENV
+        sync: false
+      - key: APP_ENV
+        sync: false
+      - key: SITE_ACCESS
+        sync: false
+      - key: ACCESS_ALLOWLIST
+        sync: false
+      - key: TRUST_PROXY
+        sync: false
+      - key: INTERNAL_SERVICE_KEY
+        sync: false
+      # Build time only (compiled into the bundle by vite build; the values
+      # are public by construction — see frontend/.env.example).
+      - key: VITE_API_BASE_URL
+        sync: false
+      - key: VITE_PUBLIC_SITE_URL
+        sync: false
+      - key: VITE_ALLOW_INDEXING
+        sync: false
+
+  # The API: Express application (backend/src/server.js). Single instance —
+  # the in-process rate limiters recorded in finding F-02 assume it.
+  - type: web
+    name: valida-api
+    runtime: node
+    region: frankfurt
+    # 0.5 CPU / 512 MB — the instance class formerly named "starter"; the
+    # spec-style ID below is the name the dashboard itself reports.
+    plan: 0.5c-512mb
+    branch: main
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/server.js
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        sync: false
+      - key: APP_ENV
+        sync: false
+      - key: LOG_LEVEL
+        sync: false
+      - key: TRUST_PROXY
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: SITE_ACCESS
+        sync: false
+      - key: ACCESS_ALLOWLIST
+        sync: false
+      - key: RECRUITMENT_MODE
+        sync: false
+      - key: RECRUITMENT_PUBLIC_AUTHORISATION
+        sync: false
+      - key: INTERNAL_SERVICE_KEY
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      # Recruitment Admin (backend/src/config/adminAuth.js). ADMIN_AUTH is
+      # the master switch: unset or wrong, the Admin surface does not exist.
+      - key: ADMIN_AUTH
+        sync: false
+      - key: ADMIN_APP_ORIGIN
+        sync: false
+      - key: ADMIN_SESSION_SECRET
+        sync: false
+      - key: ADMIN_MFA_KEYS
+        sync: false
+      - key: ADMIN_MFA_CURRENT_KEY_ID
+        sync: false
+      - key: ADMIN_DATABASE_REPLICA_SET
+        sync: false
+      # Transactional email (Titan over SMTP) and notifications.
+      - key: TRANSACTIONAL_EMAIL_PROVIDER
+        sync: false
+      - key: TRANSACTIONAL_FROM_ADDRESS
+        sync: false
+      - key: TRANSACTIONAL_FROM_NAME
+        sync: false
+      - key: TRANSACTIONAL_REPLY_TO
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURITY
+        sync: false
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: RECRUITMENT_NOTIFICATION_RECIPIENT
+        sync: false
+      - key: APPLICATION_ACKNOWLEDGEMENT_ENABLED
+        sync: false
+      - key: NOTIFICATION_TIMEOUT_MS
+        sync: false
+      # Private résumé storage — production uses the MongoDB driver with a
+      # dedicated database user (RESUME_STORAGE_DRIVER is set accordingly
+      # in the dashboard; the value itself is not recorded here).
+      - key: RESUME_STORAGE_DRIVER
+        sync: false
+      - key: RESUME_STORAGE_MONGODB_URI
+        sync: false
+      # Recipient suppression register (B7).
+      - key: SUPPRESSION_HMAC_KEY
+        sync: false
+      - key: SUPPRESSION_HMAC_KEY_ID
+        sync: false
+      - key: SUPPRESSION_OPERATOR_IDS
+        sync: false
+
+  # The résumé scanner: a Docker cron job. One run refreshes the ClamAV
+  # signatures, starts clamd on loopback and scans one bounded batch of held
+  # résumés (ops/scanner/Dockerfile; its ENTRYPOINT is the run, so no Docker
+  # command is set). The image needs the 4 GB instance class: clamd holds
+  # the signatures in memory.
+  - type: cron
+    name: valida-scanner
+    runtime: docker
+    region: frankfurt
+    # 2 CPU / 4 GB — the instance class formerly named "pro"; the spec-style
+    # ID below is the name the dashboard itself reports.
+    plan: 2c-4g
+    branch: main
+    schedule: "0 6 * * *"
+    dockerfilePath: ./ops/scanner/Dockerfile
+    dockerContext: .
+    autoDeploy: false
+    envVars:
+      # A database user with the valida_resume_scanner role ONLY
+      # (backend/scripts/resume-scan.mjs). The optional SCANNER_* tuning
+      # variables and CLAMD_HOST/CLAMD_PORT are not set in production: the
+      # code defaults apply, and clamd runs on loopback in the same
+      # container, as ops/scanner/run.sh arranges.
+      - key: RESUME_SCANNER_MONGODB_URI
+        sync: false

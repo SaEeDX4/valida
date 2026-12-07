@@ -8,10 +8,11 @@
  * Proposal 1 (P-03), approved by the owner 2026-12-02, restructured this
  * page into the two routes a visitor can actually have: general enquiries
  * and recruitment, kept visibly separate so public mail no longer arrives
- * addressed as if it were an application. The recruitment mailbox below is
- * the only email address the company publishes. No general-enquiries
- * address exists yet, and none may be invented here; the general section
- * says so plainly and gives the published postal route instead.
+ * addressed as if it were an application. Each route publishes its own
+ * mailbox: the general-enquiries mailbox below (info@cybervalida.com,
+ * published under roadmap item F1 once the address existed) and the
+ * recruitment mailbox. The general section also keeps the published
+ * postal route.
  */
 export const CONTACT_META = {
   title: 'Contact | Valida',
@@ -25,11 +26,13 @@ export const GENERAL_ENQUIRIES_ID = 'general-enquiries';
 
 export const GENERAL_ENQUIRIES = {
   heading: 'General Enquiries',
-  paragraphs: [
+  intro:
     'Questions about Valida’s services — or anything else that is not about a role or an application — belong here. To help an enquiry reach the right place, say what it is about, which system or question it concerns, and how to reply to you.',
-    'Valida does not publish a general-enquiries email address yet, and this page has no contact form. The published route for general enquiries is a letter to the company address below; if a general address is approved in the future, it will be published on this page.',
-  ],
+  mailboxIntro: 'For general enquiries, use the general enquiries mailbox:',
+  note: 'This page has no contact form. Written correspondence can also be sent to the company address below.',
 };
+
+export const GENERAL_ENQUIRIES_EMAIL = 'info@cybervalida.com';
 
 export const CONTACT_EMAIL = 'careers@cybervalida.com';
 

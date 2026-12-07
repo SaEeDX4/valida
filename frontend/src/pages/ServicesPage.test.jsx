@@ -259,16 +259,23 @@ describe('the enquiry route target (P-02/P-03)', () => {
     renderAt('/contact');
     await screen.findByRole('heading', { level: 1, name: /^Contact$/ });
     const general = document.getElementById(GENERAL_ENQUIRIES_ID);
-    // The honest interim position: no general mailbox is published or implied.
-    expect(general.textContent).toMatch(/does not publish a general-enquiries email address/i);
-    expect(general.textContent).not.toContain('@');
-    expect(general.querySelectorAll('a[href^="mailto:"]')).toHaveLength(0);
-    // The only email on the page is the recruitment mailbox, in its own section.
+    // F1: the general section now publishes its own mailbox, labelled as
+    // what it is — the interim "no general mailbox" position is retired.
+    expect(general.textContent).toMatch(/general enquiries mailbox/i);
+    expect(general.textContent).not.toMatch(/does not publish a general-enquiries email address/i);
+    const generalMailtos = [...general.querySelectorAll('a[href^="mailto:"]')].map((a) =>
+      a.getAttribute('href'),
+    );
+    expect(generalMailtos).toEqual(['mailto:info@cybervalida.com']);
+    // The page publishes exactly two mailboxes, one in each section.
     const main = screen.getByRole('main');
     const mailtos = [...main.querySelectorAll('a[href^="mailto:"]')].map((a) =>
       a.getAttribute('href'),
     );
-    expect([...new Set(mailtos)]).toEqual(['mailto:careers@cybervalida.com']);
+    expect([...new Set(mailtos)]).toEqual([
+      'mailto:info@cybervalida.com',
+      'mailto:careers@cybervalida.com',
+    ]);
     expect(main.textContent).toMatch(/recruitment mailbox/i);
   });
 });

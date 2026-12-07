@@ -12,6 +12,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_HEADING,
   GENERAL_ENQUIRIES,
+  GENERAL_ENQUIRIES_EMAIL,
   GENERAL_ENQUIRIES_ID,
   RECRUITMENT,
 } from './ContactPage.content.js';
@@ -23,10 +24,9 @@ import styles from './LegalDocument.module.css';
  * Two clearly separated routes, in the order the site's calls to action
  * send people here:
  *
- *   General Enquiries — the client route. It says what to write and gives
- *     the published channel honestly: there is no general-enquiries email
- *     address and no form, and none is implied; the company address is the
- *     route until an address is approved and published here.
+ *   General Enquiries — the client route. It says what to write and
+ *     publishes the general enquiries mailbox, labelled as what it is;
+ *     there is no form, and the company address remains a route below.
  *   Recruitment — the careers mailbox, labelled as what it is, with the
  *     Careers page one link away.
  *   Company Address — the registered address, exactly as approved (A-4).
@@ -44,11 +44,12 @@ export default function ContactPage() {
             <h1 className={`t-h1 ${styles.heading}`}>{CONTACT_HEADING}</h1>
 
             <ProseSection title={GENERAL_ENQUIRIES.heading} id={GENERAL_ENQUIRIES_ID}>
-              {GENERAL_ENQUIRIES.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="t-body">
-                  {paragraph}
-                </p>
-              ))}
+              <p className="t-body">{GENERAL_ENQUIRIES.intro}</p>
+              <p className="t-body">{GENERAL_ENQUIRIES.mailboxIntro}</p>
+              <p className="t-body">
+                <TextLink href={`mailto:${GENERAL_ENQUIRIES_EMAIL}`}>{GENERAL_ENQUIRIES_EMAIL}</TextLink>
+              </p>
+              <p className="t-body">{GENERAL_ENQUIRIES.note}</p>
             </ProseSection>
 
             <ProseSection title={RECRUITMENT.heading}>

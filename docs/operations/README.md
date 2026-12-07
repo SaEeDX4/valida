@@ -18,8 +18,11 @@ procedures the owner performs.
   production Render services are, the auto-deploy-off policy, and how the
   record is kept reconciled with the dashboard.
 - **Procedures** — the bounce-handling procedures (`B6_BOUNCE_PROCEDURE_DRAFT.md`,
-  `BOUNCE_PROCEDURE_FA.md`) and the monthly offline email-backup procedure
-  (`EMAIL_BACKUP_MONTHLY_PROCEDURE_FA.md`, in Persian).
+  `BOUNCE_PROCEDURE_FA.md`), the monthly offline email-backup procedure
+  (`EMAIL_BACKUP_MONTHLY_PROCEDURE_FA.md`, in Persian), and the Built by
+  Valida badge sign-off procedure (`BADGE_SIGNOFF_PROCEDURE.md`) — how a
+  product earns, keeps and can lose the badge the published standard
+  describes.
 
 ## Conventions
 

@@ -85,7 +85,7 @@ export function createAdminAccountOps({ clock, audit, notifications, logger, ses
   };
 }
 
-export function authRouter({ adminAuth, secretBox, clock = () => new Date(), audit, notifications, logger, model = Admin }) {
+export function authRouter({ adminAuth, secretBox, clock = () => new Date(), audit, notifications, logger, model = Admin, loginRateLimitStore }) {
   const router = express.Router();
   const policy = adminAuth.policy;
   const ops = createAdminAccountOps({ clock, audit, notifications, logger });
@@ -98,9 +98,15 @@ export function authRouter({ adminAuth, secretBox, clock = () => new Date(), aud
     audit.record({ actor: adminId ? { type: 'ADMIN', id: adminId } : { type: 'SYSTEM' }, action, resource: { type: 'ADMIN', id: adminId ?? null }, requestId: req.id ?? null, metadata });
 
   // s139 — 30 attempts per 15 minutes per client address, generic 429 (s246).
+  // F-02: production injects the shared MongoDB store (rateLimitStore.js), so
+  // this budget holds across instances and restarts; the store degrades to
+  // per-process counting if the database is unreachable — never to no
+  // counting, and never to refusing sign-ins the database itself would serve.
+  // The account-level lockout (config/adminAuth.js) was always DB-backed.
   const loginLimiter = rateLimit({
     windowMs: adminAuth.loginRateLimit.windowMs,
     limit: adminAuth.loginRateLimit.max,
+    ...(loginRateLimitStore ? { store: loginRateLimitStore } : {}),
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     keyGenerator: (req) => ipKeyGenerator(req.ip),

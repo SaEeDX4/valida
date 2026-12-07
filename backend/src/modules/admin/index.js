@@ -20,7 +20,7 @@ import { adminCors, adminSessionMiddleware, createSessionStore, noStoreAdmin, re
  */
 export const ADMIN_PATH_PREFIXES = Object.freeze(['/auth', '/admin']);
 
-export function createAdminSurface({ adminAuth, clock = () => new Date(), logger, notificationService, resumeStorage, sessionStore }) {
+export function createAdminSurface({ adminAuth, clock = () => new Date(), logger, notificationService, resumeStorage, sessionStore, rateLimitStoreFactory }) {
   // Argon2id comes from Node itself (24.7+); without it the surface refuses to start rather than weaken hashing.
   if (typeof argon2 !== 'function') throw new Error('Admin authentication requires Node.js 24.7 or later (crypto.argon2)');
   const store = sessionStore ?? createSessionStore({ ttlSeconds: Math.ceil(adminAuth.policy.absoluteLifetimeMs / 1000) });
@@ -34,7 +34,18 @@ export function createAdminSurface({ adminAuth, clock = () => new Date(), logger
   front.use(noStoreAdmin());
   front.use(adminSessionMiddleware({ adminAuth, store }));
 
-  const auth = authRouter({ adminAuth, secretBox, clock, audit, notifications: notificationService, logger });
+  const auth = authRouter({
+    adminAuth,
+    secretBox,
+    clock,
+    audit,
+    notifications: notificationService,
+    logger,
+    // F-02 — the login limiter's shared store, when the app was given a
+    // factory (production); absent in offline tests, which keep the
+    // per-process default.
+    loginRateLimitStore: rateLimitStoreFactory?.('admin-login', adminAuth.loginRateLimit),
+  });
 
   const admin = express.Router();
   admin.use(requireTrustedOrigin({ appOrigin: adminAuth.appOrigin }));

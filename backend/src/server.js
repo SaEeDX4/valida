@@ -19,6 +19,7 @@ import { serveUnlessConnectionClosing } from './lib/http/stagedClose.js';
 import { applyServerTimeouts } from './lib/http/serverTimeouts.js';
 import { createNotificationService, notificationServiceOptions } from './integrations/notifications/notificationService.js';
 import { createNotificationTransport } from './integrations/notifications/transport.js';
+import { createRateLimitStoreFactory } from './middleware/rateLimitStore.js';
 import { adminStartupGate } from './modules/admin/restoreRebaseline.js';
 
 /**
@@ -379,7 +380,19 @@ export async function startServer({
      * The storage and upload area are handed to the application for the Apply
      * route (B5). No B4 route uses them: B4 adds no public upload endpoint.
      */
-    app = createApp({ config, logger, readiness, resumeStorage, uploadArea, notificationService, errorMonitor });
+    app = createApp({
+      config,
+      logger,
+      readiness,
+      resumeStorage,
+      uploadArea,
+      notificationService,
+      errorMonitor,
+      // F-02 — shared (MongoDB) rate-limit counters for every limiter; the
+      // factory's stores resolve the Mongoose collection per operation, and
+      // the connection is already open by the time the app is built.
+      rateLimitStoreFactory: createRateLimitStoreFactory({ logger }),
+    });
     /*
      * B4 r3: a request pipelined behind an upload refused before its body was
      * read (413/503, connection closed in stages) never reaches the app

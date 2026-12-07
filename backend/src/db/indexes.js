@@ -153,6 +153,16 @@ export const REQUIRED_INDEXES = [
     reason: 'Doc 11 sections 92, 101-103 — revoke or list the sessions of one Admin.',
   },
   {
+    collection: 'rate_limit_counters',
+    name: 'rate_limit_window_ttl',
+    key: { expiresAt: 1 },
+    options: { expireAfterSeconds: 0 },
+    reason:
+      'F-02 remediation — shared rate-limit counters (middleware/rateLimitStore.js) expire with their ' +
+      'window and are never business records. The store also treats an expired document as a fresh ' +
+      'window atomically, so correctness never depends on the TTL monitor\'s timing.',
+  },
+  {
     collection: 'applications',
     name: 'status_submittedAt',
     key: { status: 1, submittedAt: -1 },

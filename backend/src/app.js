@@ -141,6 +141,14 @@ export function createApp({
    * through the connected Mongoose client). Used only when config.adminAuth.enabled.
    */
   adminSessionStore,
+  /**
+   * F-02 — a factory building one shared rate-limit store per limiter
+   * (middleware/rateLimitStore.js). server.js passes the MongoDB-backed
+   * factory, so the general, Apply and Admin-login budgets are single
+   * counters across instances and restarts. Absent (offline tests), every
+   * limiter keeps express-rate-limit's per-process in-memory default.
+   */
+  rateLimitStoreFactory = null,
   suppressionGate = createSuppressionGate({
     register: createSuppressionRegister({ timeoutMs: config?.suppression?.lookupTimeoutMs ?? 2_000, writeTimeoutMs: config?.databaseQueryTimeoutMs }),
     keyring: keyringFromConfig(config?.suppression),
@@ -274,7 +282,7 @@ export function createApp({
   const api = express.Router();
 
   // 7. General public rate limiting, scoped to the API router.
-  app.use(API_BASE_PATH, generalRateLimit(config.rateLimit));
+  app.use(API_BASE_PATH, generalRateLimit({ ...config.rateLimit, store: rateLimitStoreFactory?.('general', config.rateLimit) }));
 
   // 8. Routes.
   api.use('/health', healthRouter({ readiness, logger }));
@@ -292,13 +300,19 @@ export function createApp({
     logger,
   });
   app.locals.applicationSubmission = applicationSubmission;
+  const applicationRateLimitConfig = config.applicationRateLimit ?? { windowMs: 900_000, max: 10 };
   api.use(
     '/jobs',
-    applicationsRouter({ service: applicationSubmission, uploadArea, resumeStorage, rateLimit: config.applicationRateLimit ?? { windowMs: 900_000, max: 10 } }),
+    applicationsRouter({
+      service: applicationSubmission,
+      uploadArea,
+      resumeStorage,
+      rateLimit: { ...applicationRateLimitConfig, store: rateLimitStoreFactory?.('apply', applicationRateLimitConfig) },
+    }),
   );
 
   if (adminEnabled) {
-    const surface = createAdminSurface({ adminAuth: config.adminAuth, clock, logger, notificationService, resumeStorage, sessionStore: adminSessionStore });
+    const surface = createAdminSurface({ adminAuth: config.adminAuth, clock, logger, notificationService, resumeStorage, sessionStore: adminSessionStore, rateLimitStoreFactory });
     app.locals.adminSurface = surface;
     api.use('/auth', surface.front, surface.auth);
     api.use('/admin', surface.front, surface.admin);

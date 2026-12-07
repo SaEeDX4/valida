@@ -17,10 +17,14 @@ import { ERROR_CODES, applicationRateLimited } from '../errors/AppError.js';
  * The Apply-specific limiter (Doc 09 section 34) is applicationRateLimit()
  * below — B5.
  */
-export function generalRateLimit({ windowMs, max }) {
+export function generalRateLimit({ windowMs, max, store }) {
   return rateLimit({
     windowMs,
     limit: max,
+    // F-02: when a store is injected (production — see server.js) the counter
+    // is shared across instances in MongoDB; without one, express-rate-limit's
+    // per-process default applies, which is what offline tests exercise.
+    ...(store ? { store } : {}),
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     skip: (req) => req.path === '/health' || req.path === '/health/ready',
@@ -74,14 +78,18 @@ export function generalRateLimit({ windowMs, max }) {
  * Same key derivation as the general limiter: req.ip under the validated
  * `trust proxy` setting, IPv6 normalised to its /56.
  *
- * LIMITATION (Doc 13 section 54): the counter lives in process memory. With
- * several backend instances each instance counts separately; the deployment
- * design (C6) must account for that before scaling out.
+ * COUNTER STORE (F-02 remediation; Doc 13 section 54's limitation, closed):
+ * production injects the shared MongoDB store (middleware/rateLimitStore.js),
+ * so the budget is one counter per client across every instance and survives
+ * restarts and deploys. If that store is unreachable the limiter degrades to
+ * per-process counting — the behaviour this limiter had before F-02 was
+ * closed — rather than refusing or admitting requests uncounted.
  */
-export function applicationRateLimit({ windowMs, max }) {
+export function applicationRateLimit({ windowMs, max, store }) {
   return rateLimit({
     windowMs,
     limit: max,
+    ...(store ? { store } : {}),
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     keyGenerator: (req) => ipKeyGenerator(req.ip),

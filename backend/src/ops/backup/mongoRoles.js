@@ -25,6 +25,8 @@ export function roleDefinitions(db) {
     //   - admins: accounts (no remove: Admins are disabled, never deleted);
     //   - admin_sessions: the connect-mongo store; expiry is the TTL index of db/indexes.js, so no
     //     index privilege;
+    //   - rate_limit_counters: the shared rate-limit store (F-02); expiry is likewise the TTL index
+    //     of db/indexes.js, so no index privilege;
     //   - audit_events: append-only (insert and find, never update or remove).
     // Proven by tests/mongo-roles/mongo-admin-roles-server.test.js.
     valida_api_runtime: [
@@ -34,6 +36,7 @@ export function roleDefinitions(db) {
       on('recipient_suppression_keys', ['find']),
       on('admins', ['find', 'insert', 'update']),
       on('admin_sessions', ['find', 'insert', 'update', 'remove']),
+      on('rate_limit_counters', ['find', 'insert', 'update', 'remove']),
       on('audit_events', ['find', 'insert']),
       // D-3: read-only, for the start-up gate that binds the Admin to its database (the live anchor) and keeps it
       // closed on a restore until that restore's own re-baseline marker exists.

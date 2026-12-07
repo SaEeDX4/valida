@@ -35,6 +35,14 @@ export const ADMIN_ROUTE = '/admin/*';
 const ServicesPage = lazy(() => import('../pages/ServicesPage.jsx'));
 const ServiceDetailPage = lazy(() => import('../pages/ServiceDetailPage.jsx'));
 
+/*
+ * Proposal 4 (roadmap item B1) — the Products pages follow the same P-17
+ * rule: lazy-loaded, so a visitor who never opens the products path never
+ * downloads it.
+ */
+const ProductsPage = lazy(() => import('../pages/ProductsPage.jsx'));
+const ProductDetailPage = lazy(() => import('../pages/ProductDetailPage.jsx'));
+
 function lazyPage(Page) {
   return (
     <Suspense fallback={<p role="status">Loading page…</p>}>
@@ -48,8 +56,9 @@ function lazyPage(Page) {
  *
  * Two shells, matching the Doc 08 route hierarchy:
  *
- *   PublicLayout — Home, About, Services, Service Detail, Careers, Job
- *                  Detail, Privacy, Legal, Contact, 404
+ *   PublicLayout — Home, About, Services, Service Detail, Products,
+ *                  Product Detail, Careers, Job Detail, Privacy, Legal,
+ *                  Contact, 404
  *   ApplyLayout  — Apply only
  *
  * Apply gets its own simplified shell (Doc 08 section 23) so a candidate
@@ -103,6 +112,8 @@ export function AppRoutes() {
         <Route path={ROUTES.ABOUT} element={<AboutPage />} />
         <Route path={ROUTES.SERVICES} element={lazyPage(ServicesPage)} />
         <Route path={ROUTES.SERVICE_DETAIL} element={lazyPage(ServiceDetailPage)} />
+        <Route path={ROUTES.PRODUCTS} element={lazyPage(ProductsPage)} />
+        <Route path={ROUTES.PRODUCT_DETAIL} element={lazyPage(ProductDetailPage)} />
         <Route path={ROUTES.CAREERS} element={<CareersPage />} />
         <Route path={ROUTES.JOB_DETAIL} element={<JobDetailPage />} />
         <Route path={ROUTES.PRIVACY} element={<PrivacyPage />} />

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ROUTES, jobRoute, applyRoute, serviceRoute, CONTACT_GENERAL_ENQUIRIES_PATH } from './paths.js';
+import { ROUTES, jobRoute, applyRoute, serviceRoute, productRoute, CONTACT_GENERAL_ENQUIRIES_PATH } from './paths.js';
 
 describe('route constants', () => {
   it('defines every canonical Phase 1 route (Doc 04 section 6)', () => {
@@ -58,5 +58,16 @@ describe('route constants', () => {
     expect(serviceRoute('security-engineering')).toBe('/services/security-engineering');
     expect(serviceRoute('a/b')).toBe('/services/a%2Fb');
     expect(serviceRoute(undefined)).toBe('/services/');
+  });
+
+  it('defines the Products routes (Proposal 4, owner approval 2026-12-06)', () => {
+    expect(ROUTES.PRODUCTS).toBe('/products');
+    expect(ROUTES.PRODUCT_DETAIL).toBe('/products/:productSlug');
+  });
+
+  it('builds product paths from a slug, with the same encoding guarantee', () => {
+    expect(productRoute('eagergo')).toBe('/products/eagergo');
+    expect(productRoute('a/b')).toBe('/products/a%2Fb');
+    expect(productRoute(undefined)).toBe('/products/');
   });
 });

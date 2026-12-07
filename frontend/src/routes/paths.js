@@ -13,6 +13,8 @@ export const ROUTES = {
   ABOUT: '/about',
   SERVICES: '/services',
   SERVICE_DETAIL: '/services/:serviceSlug',
+  PRODUCTS: '/products',
+  PRODUCT_DETAIL: '/products/:productSlug',
   CAREERS: '/careers',
   JOB_DETAIL: '/careers/:jobSlug',
   APPLY: '/careers/:jobSlug/apply',
@@ -41,6 +43,11 @@ export function applyRoute(slug) {
 /** Builds a Service Detail path from a slug, with the same encoding guarantee. */
 export function serviceRoute(slug) {
   return `/services/${encodeURIComponent(String(slug ?? ''))}`;
+}
+
+/** Builds a Product Detail path from a slug, with the same encoding guarantee. */
+export function productRoute(slug) {
+  return `/products/${encodeURIComponent(String(slug ?? ''))}`;
 }
 
 /**

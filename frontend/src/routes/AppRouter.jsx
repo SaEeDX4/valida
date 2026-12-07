@@ -50,6 +50,13 @@ const ProductDetailPage = lazy(() => import('../pages/ProductDetailPage.jsx'));
  */
 const HowWeBuildPage = lazy(() => import('../pages/HowWeBuildPage.jsx'));
 
+/*
+ * Proposal 6 (roadmap item C1) — the Disclosure page follows the same
+ * P-17 rule: lazy-loaded, so a visitor who never opens the disclosure
+ * route never downloads it.
+ */
+const DisclosurePage = lazy(() => import('../pages/DisclosurePage.jsx'));
+
 function lazyPage(Page) {
   return (
     <Suspense fallback={<p role="status">Loading page…</p>}>
@@ -122,6 +129,7 @@ export function AppRoutes() {
         <Route path={ROUTES.PRODUCTS} element={lazyPage(ProductsPage)} />
         <Route path={ROUTES.PRODUCT_DETAIL} element={lazyPage(ProductDetailPage)} />
         <Route path={ROUTES.HOW_WE_BUILD} element={lazyPage(HowWeBuildPage)} />
+        <Route path={ROUTES.DISCLOSURE} element={lazyPage(DisclosurePage)} />
         <Route path={ROUTES.CAREERS} element={<CareersPage />} />
         <Route path={ROUTES.JOB_DETAIL} element={<JobDetailPage />} />
         <Route path={ROUTES.PRIVACY} element={<PrivacyPage />} />

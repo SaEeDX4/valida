@@ -7,6 +7,7 @@ import { PRIVACY_META } from '../pages/PrivacyPage.content.js';
 import { SERVICES, SERVICES_META, serviceDescription, serviceTitle } from '../pages/ServicesPage.content.js';
 import { PRODUCTS, PRODUCTS_META, productDescription, productTitle } from '../pages/ProductsPage.content.js';
 import { HOW_WE_BUILD_META } from '../pages/HowWeBuildPage.content.js';
+import { DISCLOSURE_META } from '../pages/DisclosurePage.content.js';
 import { jobDetailDescription, jobDetailTitle } from '../pages/JobDetailPage.content.js';
 import { applyTitle } from '../pages/ApplyPage.content.js';
 import { isJobClosed, isJobOpen } from '../features/jobs/utils/formatJob.js';
@@ -29,13 +30,14 @@ import { ROBOTS } from './head.js';
  * the other Document 16 SEO requirements still apply.
  */
 
-/** The indexable static routes (Doc 16 section 78; Contact: owner approval A-4, 2026-11-24; Services: Proposal 1, owner approval 2026-12-02; Products: Proposal 4, owner approval 2026-12-06; How We Build: Proposal 5, roadmap item C2, 2026-12-06). */
+/** The indexable static routes (Doc 16 section 78; Contact: owner approval A-4, 2026-11-24; Services: Proposal 1, owner approval 2026-12-02; Products: Proposal 4, owner approval 2026-12-06; How We Build: Proposal 5, roadmap item C2, 2026-12-06; Disclosure: Proposal 6, roadmap item C1, 2026-12-06). */
 export const STATIC_HEADS = Object.freeze({
   HOME: Object.freeze({ ...HOME_META, path: ROUTES.HOME }),
   ABOUT: Object.freeze({ ...ABOUT_META, path: ROUTES.ABOUT }),
   SERVICES: Object.freeze({ ...SERVICES_META, path: ROUTES.SERVICES }),
   PRODUCTS: Object.freeze({ ...PRODUCTS_META, path: ROUTES.PRODUCTS }),
   HOW_WE_BUILD: Object.freeze({ ...HOW_WE_BUILD_META, path: ROUTES.HOW_WE_BUILD }),
+  DISCLOSURE: Object.freeze({ ...DISCLOSURE_META, path: ROUTES.DISCLOSURE }),
   CAREERS: Object.freeze({ ...CAREERS_META, path: ROUTES.CAREERS }),
   PRIVACY: Object.freeze({ ...PRIVACY_META, path: ROUTES.PRIVACY }),
   LEGAL: Object.freeze({ ...LEGAL_META, path: ROUTES.LEGAL }),
@@ -48,6 +50,7 @@ export const STATIC_HEAD_BY_PATH = Object.freeze({
   [ROUTES.SERVICES]: STATIC_HEADS.SERVICES,
   [ROUTES.PRODUCTS]: STATIC_HEADS.PRODUCTS,
   [ROUTES.HOW_WE_BUILD]: STATIC_HEADS.HOW_WE_BUILD,
+  [ROUTES.DISCLOSURE]: STATIC_HEADS.DISCLOSURE,
   [ROUTES.CAREERS]: STATIC_HEADS.CAREERS,
   [ROUTES.PRIVACY]: STATIC_HEADS.PRIVACY,
   [ROUTES.LEGAL]: STATIC_HEADS.LEGAL,

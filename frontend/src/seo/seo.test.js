@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { buildJobDateFacts, formatCompensation, formatEnumLabel, formatJobDate, formatJobDeadline, formatWeeklyHours, parseJobInstant } from '../features/jobs/utils/formatJob.js';
 import { JOB_DETAIL } from '../pages/JobDetailPage.content.js';
-import { buildRobotsTxt, buildSitemapXml, SITEMAP_STATIC_PATHS } from './discovery.js';
+import { buildRobotsTxt, buildSecurityTxt, buildSitemapXml, SECURITY_TXT_EXPIRES, SITEMAP_STATIC_PATHS } from './discovery.js';
+import { DISCLOSURE_EMAIL, HANDLING_PROCESS_PATH } from '../pages/DisclosurePage.content.js';
 import { ROBOTS, describeHead, renderHeadTags, serializeJsonLd } from './head.js';
 import {
   EMPLOYMENT_TYPE_MAP,
@@ -599,6 +600,7 @@ describe('sitemap and robots (Doc 16 sections 103-113)', () => {
       '/services/security-rd',
       '/products', '/products/eagergo',
       '/how-we-build',
+      '/disclosure',
     ]);
     expect(urls).toEqual([
       `${SITE}/`, `${SITE}/about`, `${SITE}/careers`, `${SITE}/privacy`, `${SITE}/legal`, `${SITE}/contact`,
@@ -608,6 +610,7 @@ describe('sitemap and robots (Doc 16 sections 103-113)', () => {
       `${SITE}/services/security-rd`,
       `${SITE}/products`, `${SITE}/products/eagergo`,
       `${SITE}/how-we-build`,
+      `${SITE}/disclosure`,
       `${SITE}/careers/qa-open-one`, `${SITE}/careers/qa-open-two`,
     ]);
     expect(skipped).toBe(2);
@@ -629,5 +632,35 @@ describe('sitemap and robots (Doc 16 sections 103-113)', () => {
     const text = buildRobotsTxt(REVIEW);
     expect(text).not.toMatch(/Sitemap:|Disallow:/);
     expect(text).toContain('Allow: /');
+  });
+});
+
+describe('security.txt (RFC 9116, Proposal 6 — roadmap item C1)', () => {
+  it('carries the required fields: the one Contact, the dated Expires, the language, the Canonical and the Policy', () => {
+    const text = buildSecurityTxt(INDEXED);
+    // Exactly one Contact field, and it is the disclosure address.
+    expect([...text.matchAll(/^Contact: (.+)$/gm)].map((m) => m[1])).toEqual(['mailto:security@cybervalida.com']);
+    // Expires is the fixed publication fact: one year out from 2026-12-06,
+    // never a value computed at request time (discovery.js).
+    expect(SECURITY_TXT_EXPIRES).toBe('2027-12-06T00:00:00Z');
+    expect(text).toContain(`Expires: ${SECURITY_TXT_EXPIRES}`);
+    expect(text).toContain('Preferred-Languages: en');
+    expect(text).toContain(`Canonical: ${SITE}/.well-known/security.txt`);
+    // Policy is the published handling process: clause 04 of How We Build
+    // at its stable anchor (HWB-34c, HWB-35).
+    expect(text).toContain(`Policy: ${SITE}/how-we-build#vulnerability-handling`);
+  });
+
+  it('agrees with the Disclosure page and the How We Build slot on the one route (HWB-34c)', () => {
+    const text = buildSecurityTxt(INDEXED);
+    expect(text).toContain(`mailto:${DISCLOSURE_EMAIL}`);
+    expect(DISCLOSURE_EMAIL).toBe('security@cybervalida.com');
+    expect(HANDLING_PROCESS_PATH).toBe('/how-we-build#vulnerability-handling');
+    expect(text).toContain(`Policy: ${SITE}${HANDLING_PROCESS_PATH}`);
+  });
+
+  it('needs the canonical origin, like the sitemap — a file without it names no real address', () => {
+    expect(() => buildSecurityTxt({})).toThrow(/canonical origin/);
+    expect(() => buildSecurityTxt({ siteOrigin: '' })).toThrow(/canonical origin/);
   });
 });

@@ -175,6 +175,254 @@ describe('Careers — failures are never empty states', () => {
   });
 });
 
+describe('Careers — search and filters (D1, Proposal 4)', () => {
+  // Three roles whose rendered facts differ on every facet.
+  const threeRoles = () => [
+    testJob(), // Cybersecurity Specialist — British Columbia, Canada · Fully remote · Part time
+    testJob({
+      title: 'Platform Engineer',
+      slug: 'platform-engineer',
+      location: 'Vilnius',
+      workArrangement: 'HYBRID',
+      employmentType: 'FULL_TIME',
+      weeklyHours: 40,
+    }),
+    testJob({
+      title: 'Support Analyst',
+      slug: 'support-analyst',
+      location: 'Vilnius',
+      workArrangement: 'ON_SITE',
+      employmentType: 'FULL_TIME_OR_PART_TIME',
+      weeklyHours: undefined,
+      compensation: undefined,
+    }),
+  ];
+  const serveThree = () =>
+    installJobsService({ getPublishedJobs: async () => ({ items: threeRoles() }) });
+  const visibleTitles = () =>
+    within(screen.getByTestId('careers-job-list')).getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+
+  it('shows the search field, derived facets and the total count for a multi-role catalogue', async () => {
+    serveThree();
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    expect(screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel })).toBeTruthy();
+    // Facet options are exactly the values the catalogue carries — no more.
+    const arrangement = screen.getByLabelText(OPEN_ROLES.filters.arrangementLabel);
+    expect(within(arrangement).getAllByRole('option').map((o) => o.textContent)).toEqual([
+      'All', 'Fully remote', 'Hybrid', 'On site',
+    ]);
+    const type = screen.getByLabelText(OPEN_ROLES.filters.employmentTypeLabel);
+    expect(within(type).getAllByRole('option').map((o) => o.textContent)).toEqual([
+      'All', 'Part time', 'Full time', 'Full time or part time',
+    ]);
+    const location = screen.getByLabelText(OPEN_ROLES.filters.locationLabel);
+    expect(within(location).getAllByRole('option').map((o) => o.textContent)).toEqual([
+      'All', 'British Columbia, Canada', 'Vilnius',
+    ]);
+    expect(screen.getByRole('status').textContent).toBe('3 roles');
+    // No Clear action while nothing is filtered.
+    expect(screen.queryByRole('button', { name: OPEN_ROLES.filters.clearAction })).toBeNull();
+  });
+
+  it('filters by keyword over the title as the visitor types, with no further request', async () => {
+    let calls = 0;
+    installJobsService({
+      getPublishedJobs: async () => {
+        calls += 1;
+        return { items: threeRoles() };
+      },
+    });
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    await userEvent.type(screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel }), 'platform');
+    expect(visibleTitles()).toEqual(['Platform Engineer']);
+    expect(screen.getByRole('status').textContent).toBe('1 role matches the current filters');
+    expect(calls).toBe(1);
+  });
+
+  it('matches the facts the rows render — arrangement and location words included', async () => {
+    serveThree();
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    const search = screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel });
+    await userEvent.type(search, 'hybrid');
+    expect(visibleTitles()).toEqual(['Platform Engineer']);
+    await userEvent.clear(search);
+    await userEvent.type(search, 'vilnius');
+    expect(visibleTitles()).toEqual(['Platform Engineer', 'Support Analyst']);
+  });
+
+  it('treats a whitespace-only search term as no search', async () => {
+    serveThree();
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    await userEvent.type(screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel }), '   ');
+    expect(visibleTitles()).toHaveLength(3);
+    expect(screen.getByRole('status').textContent).toBe('3 roles');
+    expect(screen.queryByRole('button', { name: OPEN_ROLES.filters.clearAction })).toBeNull();
+  });
+
+  it('filters by arrangement; a role with no arrangement matches only "All"', async () => {
+    installJobsService({
+      getPublishedJobs: async () => ({
+        items: [
+          ...threeRoles(),
+          testJob({ title: 'Unspecified Role', slug: 'unspecified-role', workArrangement: undefined }),
+        ],
+      }),
+    });
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    await userEvent.selectOptions(screen.getByLabelText(OPEN_ROLES.filters.arrangementLabel), 'Hybrid');
+    expect(visibleTitles()).toEqual(['Platform Engineer']);
+    expect(screen.getByRole('status').textContent).toBe('1 role matches the current filters');
+  });
+
+  it('matches employment type exactly — "Full time or part time" is its own value', async () => {
+    serveThree();
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    const type = screen.getByLabelText(OPEN_ROLES.filters.employmentTypeLabel);
+    await userEvent.selectOptions(type, 'Full time');
+    expect(visibleTitles()).toEqual(['Platform Engineer']);
+    await userEvent.selectOptions(type, 'Full time or part time');
+    expect(visibleTitles()).toEqual(['Support Analyst']);
+  });
+
+  it('combines search and filters by intersection', async () => {
+    serveThree();
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    await userEvent.selectOptions(screen.getByLabelText(OPEN_ROLES.filters.locationLabel), 'Vilnius');
+    await userEvent.type(screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel }), 'support');
+    expect(visibleTitles()).toEqual(['Support Analyst']);
+    expect(screen.getByRole('status').textContent).toBe('1 role matches the current filters');
+  });
+
+  it('offers no facet that cannot change the outcome (derived-facet rule)', async () => {
+    installJobsService({
+      getPublishedJobs: async () => ({
+        items: [
+          testJob(),
+          testJob({ title: 'Platform Engineer', slug: 'platform-engineer' }), // same facts as the first
+        ],
+      }),
+    });
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    // Search still renders (two roles); every facet has a single value, so none renders.
+    expect(screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel })).toBeTruthy();
+    expect(screen.queryByLabelText(OPEN_ROLES.filters.arrangementLabel)).toBeNull();
+    expect(screen.queryByLabelText(OPEN_ROLES.filters.employmentTypeLabel)).toBeNull();
+    expect(screen.queryByLabelText(OPEN_ROLES.filters.locationLabel)).toBeNull();
+  });
+
+  it('shows no search field for a single role, but still states the count', async () => {
+    installJobsService({ getPublishedJobs: async () => ({ items: [testJob()] }) });
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    expect(screen.queryByRole('searchbox')).toBeNull();
+    expect(screen.getByRole('status').textContent).toBe('1 role');
+  });
+
+  it('shows the distinct no-matches state — never the zero-roles copy — and Clear restores the list', async () => {
+    serveThree();
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    await userEvent.type(screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel }), 'astronaut');
+    const noMatches = await screen.findByTestId('careers-no-matches');
+    expect(within(noMatches).getByText(OPEN_ROLES.noMatches.heading)).toBeTruthy();
+    expect(within(noMatches).getByText(OPEN_ROLES.noMatches.body)).toBeTruthy();
+    expect(screen.queryByText(OPEN_ROLES.empty.heading)).toBeNull();
+    expect(screen.queryByTestId('careers-job-list')).toBeNull();
+    expect(screen.getByRole('status').textContent).toBe('0 roles match the current filters');
+    await userEvent.click(within(noMatches).getByRole('button', { name: OPEN_ROLES.filters.clearAction }));
+    await screen.findByTestId('careers-job-list');
+    expect(visibleTitles()).toHaveLength(3);
+    expect(screen.getByRole('status').textContent).toBe('3 roles');
+  });
+
+  it('Clear filters resets every control and restores the full list', async () => {
+    serveThree();
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    await userEvent.selectOptions(screen.getByLabelText(OPEN_ROLES.filters.arrangementLabel), 'On site');
+    expect(visibleTitles()).toEqual(['Support Analyst']);
+    await userEvent.click(screen.getByRole('button', { name: OPEN_ROLES.filters.clearAction }));
+    expect(visibleTitles()).toHaveLength(3);
+    expect(screen.getByLabelText(OPEN_ROLES.filters.arrangementLabel).value).toBe('');
+    expect(screen.queryByRole('button', { name: OPEN_ROLES.filters.clearAction })).toBeNull();
+  });
+
+  it('reproduces a filtered view from the URL and degrades an invalid value to "All"', async () => {
+    serveThree();
+    renderRoute('/careers?arrangement=Hybrid');
+    await screen.findByTestId('careers-job-list');
+    expect(visibleTitles()).toEqual(['Platform Engineer']);
+    expect(screen.getByLabelText(OPEN_ROLES.filters.arrangementLabel).value).toBe('Hybrid');
+  });
+
+  it('ignores an unknown filter value instead of erroring or emptying the list', async () => {
+    serveThree();
+    const { container } = renderRoute('/careers?arrangement=Banana&type=Wizard');
+    await screen.findByTestId('careers-job-list');
+    expect(visibleTitles()).toHaveLength(3);
+    expect(screen.queryByTestId('careers-error')).toBeNull();
+    expect(container.textContent).not.toContain('Banana');
+  });
+
+  it('keeps search and filters across a regional-view change, and region across filtering', async () => {
+    serveThree();
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    await userEvent.type(screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel }), 'vilnius');
+    expect(visibleTitles()).toEqual(['Platform Engineer', 'Support Analyst']);
+    // Change the regional view: the search survives and still filters.
+    await userEvent.selectOptions(screen.getByLabelText(/Change regional view/), 'CA');
+    expect(screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel }).value).toBe('vilnius');
+    expect(visibleTitles()).toEqual(['Platform Engineer', 'Support Analyst']);
+    // And the rows still carry the chosen region through to Job Detail.
+    const links = within(screen.getByTestId('careers-job-list')).getAllByRole('link');
+    expect(links.every((l) => l.getAttribute('href').includes('region=CA'))).toBe(true);
+  });
+
+  it('renders the whole catalogue the service returns — past the old 20-role ceiling', async () => {
+    const many = Array.from({ length: 25 }, (_, i) =>
+      testJob({ title: `Role ${String(i + 1).padStart(2, '0')}`, slug: `role-${i + 1}` }),
+    );
+    installJobsService({ getPublishedJobs: async () => ({ items: many }) });
+    renderRoute('/careers');
+    const list = await screen.findByTestId('careers-job-list');
+    expect(within(list).getAllByRole('link')).toHaveLength(25);
+    expect(screen.getByRole('status').textContent).toBe('25 roles');
+    // A role that would have sat on the second server page is searchable.
+    await userEvent.type(screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel }), 'Role 25');
+    expect(visibleTitles()).toEqual(['Role 25']);
+  });
+
+  it('writes no filter state to web storage', async () => {
+    serveThree();
+    renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    await userEvent.type(screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel }), 'platform');
+    await userEvent.selectOptions(screen.getByLabelText(OPEN_ROLES.filters.arrangementLabel), 'Hybrid');
+    expect(window.localStorage.length).toBe(0);
+    expect(window.sessionStorage.length).toBe(0);
+  });
+
+  it('has no axe violations in the filtered and no-matches states', async () => {
+    serveThree();
+    const { container } = renderRoute('/careers');
+    await screen.findByTestId('careers-job-list');
+    await userEvent.selectOptions(screen.getByLabelText(OPEN_ROLES.filters.locationLabel), 'Vilnius');
+    expect(await findAccessibilityViolations(container)).toEqual([]);
+    await userEvent.type(screen.getByRole('searchbox', { name: OPEN_ROLES.filters.searchLabel }), 'astronaut');
+    await screen.findByTestId('careers-no-matches');
+    expect(await findAccessibilityViolations(container)).toEqual([]);
+  });
+});
+
 describe('Careers — accessibility', () => {
   it('has no axe violations with roles listed', async () => {
     installJobsService({ getPublishedJobs: async () => ({ items: [testJob()] }) });

@@ -20,19 +20,15 @@ export {
 
 const isPlainObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
 
-/**
- * GET /api/v1/jobs
- *
- * Returns `{ items, pagination }`. A successful response carrying an empty
- * array is a valid result and is returned as such — the caller distinguishes
- * "no roles" from "could not load", and this module never conflates them.
- *
- * The shape is defensively normalised so a malformed payload cannot crash the
- * Careers page; a response without a usable items array is rejected as an
- * error rather than silently rendered as empty.
- */
-export async function getPublishedJobs({ signal } = {}) {
-  const { data, requestId } = await apiRequest('/api/v1/jobs', { signal });
+/** The backend's maximum list page size (job.validation.js: limit max 50). */
+const LIST_PAGE_SIZE = 50;
+
+/** Fetches and contract-checks one page of the published-jobs list. */
+async function fetchPublishedJobsPage(page, { signal } = {}) {
+  const { data, requestId } = await apiRequest(
+    `/api/v1/jobs?page=${page}&limit=${LIST_PAGE_SIZE}`,
+    { signal },
+  );
 
   if (!Array.isArray(data.items)) {
     throw new ApiError({
@@ -60,6 +56,40 @@ export async function getPublishedJobs({ signal } = {}) {
     pagination: isPlainObject(data.pagination) ? data.pagination : null,
     requestId,
   };
+}
+
+/**
+ * GET /api/v1/jobs — the COMPLETE catalogue of published jobs.
+ *
+ * Returns `{ items, pagination }` where `items` is every open role, not one
+ * server page. A successful response carrying an empty array is a valid
+ * result and is returned as such — the caller distinguishes "no roles" from
+ * "could not load", and this module never conflates them.
+ *
+ * RETRIEVAL BEHAVIOUR (D1-13): the list endpoint paginates (default 20,
+ * maximum 50 per page) and accepts no other parameters, so this function
+ * requests pages at the maximum size, in server order, until the catalogue
+ * the first page's `pagination` describes is complete. Before D1 the Careers
+ * page read only the first response and silently dropped every role past
+ * the first page. A response without pagination is a complete catalogue in
+ * itself (the development-fixture shape). If ANY page fails or is malformed
+ * the whole call rejects: a partial catalogue is never returned as if it
+ * were the whole, because search, filters and the role count on Careers all
+ * describe this set.
+ */
+export async function getPublishedJobs({ signal } = {}) {
+  const first = await fetchPublishedJobsPage(1, { signal });
+  const { totalPages, total } = first.pagination ?? {};
+  if (!Number.isInteger(totalPages) || totalPages <= 1) return first;
+
+  const items = [...first.items];
+  for (let page = 2; page <= totalPages; page += 1) {
+    if (Number.isInteger(total) && items.length >= total) break;
+    const next = await fetchPublishedJobsPage(page, { signal });
+    items.push(...next.items);
+  }
+
+  return { items, pagination: first.pagination, requestId: first.requestId };
 }
 
 /**

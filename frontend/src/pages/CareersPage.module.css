@@ -23,6 +23,30 @@
 .rolesIntro { color: var(--color-text-secondary); }
 .roleList { list-style: none; }
 
+/*
+ * D1 filter bar — the admin Applications toolbar's editorial sibling: one
+ * quiet band inside the Open Roles section, composed from the shared Field /
+ * TextInput / Select kit. No new tokens; the band wraps as a group, never
+ * mid-control, and stacks full-width on narrow screens.
+ */
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-5);
+  margin-block-end: var(--space-6);
+}
+.filterSearch { flex: 1 1 15rem; }
+.filterSelect { flex: 0 1 auto; }
+.clearAction { display: flex; align-items: flex-end; }
+.resultCount { color: var(--color-text-secondary); margin-block-end: var(--space-6); }
+
+@media (max-width: 640px) {
+  .filterBar { flex-direction: column; align-items: stretch; }
+  .filterSearch, .filterSelect { flex: none; }
+  .clearAction { align-items: stretch; }
+}
+
 /* Skeletons carry structure only — never a fake title (Doc 05 section 54). */
 .skeletonList { display: flex; flex-direction: column; }
 .skeletonRow {

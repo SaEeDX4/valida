@@ -9,7 +9,7 @@ import { Application } from '../../src/models/Application.js';
 import { createTestCertificates } from '../fixtures/testCertificates.js';
 import { startLocalSmtpServer, headersOf } from '../fixtures/localSmtpServer.js';
 import { parseMime, headerValue, leaves } from '../fixtures/mimeInspect.js';
-import { requireTestDatabase, assertConnectedToTestDatabase } from './testDatabase.js';
+import { requireTestDatabase, assertConnectedToTestDatabase, clearRateLimitCounters } from './testDatabase.js';
 import { syntheticApplication } from './fixtures/syntheticApplication.js';
 
 // The run's naming contract, stated here independently of scripts/smoke-lifecycle.mjs.
@@ -61,6 +61,10 @@ beforeAll(async () => {
 });
 afterEach(async () => {
   while (relays.length) await relays.pop().stop();
+  // F-02: the smoke script's server counted in the shared
+  // rate_limit_counters collection; its runs spend the same Apply budget
+  // the next test (and the next suite) needs, so reset it with the relays.
+  await clearRateLimitCounters(mongoose.connection, TEST_DATABASE);
 });
 afterAll(async () => {
   await mongoose.disconnect();

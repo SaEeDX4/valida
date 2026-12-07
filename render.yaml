@@ -62,8 +62,10 @@ services:
       - key: VITE_ALLOW_INDEXING
         sync: false
 
-  # The API: Express application (backend/src/server.js). Single instance —
-  # the in-process rate limiters recorded in finding F-02 assume it.
+  # The API: Express application (backend/src/server.js). Runs as a single
+  # instance today. Rate limiting no longer assumes that: since the F-02 fix
+  # the limiters count in a shared MongoDB collection (rate_limit_counters)
+  # and degrade to per-process memory only if the store is unreachable.
   - type: web
     name: valida-api
     runtime: node

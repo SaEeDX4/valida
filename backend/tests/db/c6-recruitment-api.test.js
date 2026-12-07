@@ -21,7 +21,7 @@ import { capturingLogger, freePort } from '../helpers.js';
 import { syntheticPdf } from '../fixtures/resumeFiles.js';
 import { createIntakeEnvironment } from '../fixtures/uploadHarness.js';
 import { QA_NOTIFICATION_OPTIONS, applyPath, applyRequest, recordingTransport } from '../fixtures/applyHarness.js';
-import { requireTestDatabase, assertConnectedToTestDatabase } from './testDatabase.js';
+import { requireTestDatabase, assertConnectedToTestDatabase, clearRateLimitCounters } from './testDatabase.js';
 
 /**
  * C6-T1 REAL-DATABASE SUITE — recruitment access over a REAL MongoDB.
@@ -106,6 +106,9 @@ async function clearSuiteCollections() {
   assertConnectedToTestDatabase(mongoose.connection, TEST_DATABASE);
   await Application.deleteMany({});
   await Job.deleteMany({});
+  // F-02: the child servers count in the shared rate_limit_counters
+  // collection; a test must start from a clean limiter budget too.
+  await clearRateLimitCounters(mongoose.connection, TEST_DATABASE);
 }
 
 beforeAll(async () => {

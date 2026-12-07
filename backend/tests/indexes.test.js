@@ -14,8 +14,8 @@ const find = (collection, key) =>
   );
 
 describe('required index set', () => {
-  it('declares exactly the twelve required indexes (B2-B5 six; B7 suppression register six, rev 8.3)', () => {
-    expect(REQUIRED_INDEXES).toHaveLength(19);
+  it('declares exactly the twenty required indexes (B2-B5 six; B7 suppression register six, rev 8.3; F-02 rate-limit window TTL one)', () => {
+    expect(REQUIRED_INDEXES).toHaveLength(20);
   });
 
   it.each([
@@ -49,7 +49,12 @@ describe('required index set', () => {
     // Deleting only the MongoDB record would orphan the private resume object.
     const ttl = REQUIRED_INDEXES.filter((index) => index.options.expireAfterSeconds !== undefined);
     // E1: Admin session documents are infrastructure state with a TTL (Doc 11 section 98).
-    expect(ttl.map((index) => `${index.collection}.${index.name}`)).toEqual(['admin_sessions.admin_session_expires_ttl']);
+    // F-02: rate-limit counters are likewise infrastructure state — a window's
+    // counter is meaningless once the window has ended.
+    expect(ttl.map((index) => `${index.collection}.${index.name}`)).toEqual([
+      'admin_sessions.admin_session_expires_ttl',
+      'rate_limit_counters.rate_limit_window_ttl',
+    ]);
   });
 
   it('declares the Phase 3 status index now that the Admin list needs it (Doc 10 section 130; E5)', () => {
@@ -57,8 +62,14 @@ describe('required index set', () => {
   });
 
   it('gives every index a documented reason', () => {
-    // The register is the approved Doc 10 addition of the suppression design (B7).
-    REQUIRED_INDEXES.forEach((index) => expect(index.reason).toMatch(index.collection === 'recipient_suppressions' ? /Suppression design §3\.1/ : /Doc 1[01] section/));
+    // The register is the approved Doc 10 addition of the suppression design (B7);
+    // the rate-limit window TTL is the F-02 remediation, recorded as such.
+    const reasonPattern = (index) => {
+      if (index.collection === 'recipient_suppressions') return /Suppression design §3\.1/;
+      if (index.collection === 'rate_limit_counters') return /F-02 remediation/;
+      return /Doc 1[01] section/;
+    };
+    REQUIRED_INDEXES.forEach((index) => expect(index.reason).toMatch(reasonPattern(index)));
   });
 });
 
@@ -125,6 +136,7 @@ describe('diff classification', () => {
       { name: 'ttl', key: { expires: 1 }, expireAfterSeconds: 0 },
       { name: 'principal', key: { 'session.principalId': 1 } },
     ],
+    rate_limit_counters: [{ name: 'window_ttl', key: { expiresAt: 1 }, expireAfterSeconds: 0 }],
     recipient_suppressions: [
       { name: 'lookup', key: { 'lookup.keyId': 1, 'lookup.digest': 1, scope: 1 }, unique: true },
       { name: 'listing', key: { state: 1, updatedAt: -1 } },

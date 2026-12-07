@@ -2,7 +2,9 @@ import { createReadStream } from 'node:fs';
 import { lstat, readFile, realpath } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
-import { buildRobotsTxt, buildSitemapXml } from '../src/seo/discovery.js';
+import { buildRobotsTxt, buildSecurityTxt, buildSitemapXml } from '../src/seo/discovery.js';
+import { CANONICAL_ORIGIN } from '../src/seo/siteConfig.js';
+import { SECURITY_TXT_PATH } from '../src/routes/paths.js';
 import { JOB_OUTCOME } from './jobsClient.js';
 import { canonicalRedirect, checkTemplate, renderDocument } from './renderDocument.js';
 import { establishVisitorAddress } from './visitorAddress.js';
@@ -25,7 +27,7 @@ import {
  * production build of the frontend the way Doc 16 needs public routes to be
  * served: each document with its real HTTP status and its metadata already in
  * the initial HTML (renderDocument.js), /sitemap.xml built from the live open
- * Jobs, /robots.txt, and the built static assets.
+ * Jobs, /robots.txt, /.well-known/security.txt, and the built static assets.
  *
  * WHAT IT IS NOT. A hosting decision. Doc 16 section 101 and Doc 15 select the
  * production mechanism at C6 (managed static/CDN hosting is preferred, Doc 15
@@ -212,6 +214,20 @@ export async function createDocumentHandler({ distDir, config, jobs, jobApiPrelo
         const headers = { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' };
         if (!config.indexing) headers['x-robots-tag'] = 'noindex, nofollow';
         send(res, method, 200, headers, buildRobotsTxt(config));
+        return;
+      }
+
+      if (pathname === SECURITY_TXT_PATH) {
+        routeKind = 'security-txt';
+        const headers = { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' };
+        if (!config.indexing) headers['x-robots-tag'] = 'noindex, nofollow';
+        // RFC 9116 (Proposal 6, roadmap item C1): served in every build
+        // mode, like robots.txt — the file states where this domain's
+        // security reports go, a fact about the domain rather than about
+        // the build serving it. A build that carries no configured origin
+        // therefore falls back to the approved canonical origin, so the
+        // file's Canonical and Policy addresses are always the real ones.
+        send(res, method, 200, headers, buildSecurityTxt({ siteOrigin: config.siteOrigin || CANONICAL_ORIGIN }));
         return;
       }
 

@@ -285,15 +285,27 @@ export default function HowWeBuildPage() {
             <p className={`t-body ${styles.paragraph}`}>{VULNERABILITIES.review}</p>
           </div>
           {/* The reporting slot (HWB-31): a distinct block whose content is
-              exactly the current reporting route. C1 changes its content in
-              the content module only — same section, same position. */}
+              exactly the current reporting route. C1 flipped its content in
+              the content module only — same section, same position, same
+              block (HWB-34a). Its links render in the recordLinks pattern:
+              the route link goes through the router; the email and the
+              security.txt file are plain anchors, because neither is a
+              router route. */}
           <div className={styles.reportSlot}>
             <h3 className={`t-h3 ${styles.reportHeading}`}>{VULNERABILITIES.reportSlot.heading}</h3>
             <p className={`t-body ${styles.reportBody}`}>{VULNERABILITIES.reportSlot.body}</p>
-            <p>
-              <TextLink as={Link} to={VULNERABILITIES.reportSlot.href}>
-                {VULNERABILITIES.reportSlot.linkLabel}
-              </TextLink>
+            <p className={styles.recordLinks}>
+              {VULNERABILITIES.reportSlot.links.map((link) =>
+                link.kind === 'route' ? (
+                  <TextLink key={link.href} as={Link} to={link.href}>
+                    {link.label}
+                  </TextLink>
+                ) : (
+                  <TextLink key={link.href} href={link.href}>
+                    {link.label}
+                  </TextLink>
+                ),
+              )}
             </p>
           </div>
         </Container>

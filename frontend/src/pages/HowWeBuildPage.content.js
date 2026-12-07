@@ -26,16 +26,18 @@
  *     third-party certification, production error monitoring not
  *     enabled, deployment manual against a checklist, email
  *     authentication still being tightened in stages.
- *   - No email address is published. The reporting slot carries the
- *     interim route that exists today — Contact, General Enquiries,
- *     labelled plainly as the current route for security reports —
- *     until roadmap item C1 publishes the disclosure page; until then
- *     no page on this site links to a disclosure page or a
- *     security.txt file, and this page does not mention one (HWB-31…
- *     HWB-35). C1 changes the slot's content in this module only.
+ *   - One email address is published: the disclosure address, in the
+ *     reporting slot only. The slot originally carried an interim
+ *     route (Contact, General Enquiries) under HWB-32, with HWB-33
+ *     barring any disclosure link or security.txt mention until the
+ *     route existed. Roadmap item C1 (Proposal 6) published the route
+ *     — security@cybervalida.com, the Disclosure page and
+ *     /.well-known/security.txt — and flipped the slot to it in this
+ *     module only, exactly as HWB-34 specified: same section, same
+ *     block, same anchor, no layout change.
  */
 
-import { CONTACT_GENERAL_ENQUIRIES_PATH, ROUTES, productRoute } from '../routes/paths.js';
+import { CONTACT_GENERAL_ENQUIRIES_PATH, ROUTES, SECURITY_TXT_PATH, productRoute } from '../routes/paths.js';
 import { PRIVACY_SECTION_ID } from './ProductsPage.content.js';
 
 export const HOW_WE_BUILD_META = {
@@ -231,8 +233,10 @@ export const BUILT = {
  * with the second badge principle (HOW_WE_BUILD.principles[1]). The
  * worked example is the December advisory, told as a dated record; the
  * review paragraph is first-party and says so. The reporting slot is
- * the C1 hand-off point (HWB-31…HWB-35): its content is the interim
- * route, in this module only.
+ * the C1 hand-off point (HWB-31…HWB-35): it carried the interim route
+ * until C1 shipped, and now carries the disclosure route — the address,
+ * the Disclosure page and the security.txt reference — in this module
+ * only, in the same position it always occupied.
  */
 export const VULNERABILITIES = {
   clause: '04',
@@ -271,9 +275,12 @@ export const VULNERABILITIES = {
     'This process has been run on ourselves. In November and December 2026, Valida’s security function put this website and its API through a full security review — our own review of our own systems, not an external one. It raised no critical or high findings, and every code-level finding it did raise has since been closed under the process above.',
   reportSlot: {
     heading: 'Report a vulnerability',
-    body: 'If you have found a vulnerability in this site or in a product that carries the badge, report it through the Contact page’s General Enquiries section. That is the current route for security reports, and a report sent there enters the process described on this page.',
-    linkLabel: 'Contact — General Enquiries',
-    href: CONTACT_GENERAL_ENQUIRIES_PATH,
+    body: 'If you have found a vulnerability in this site or in a product that carries the badge, report it to security@cybervalida.com. A report sent there enters the process described on this page: it is recorded, prioritised by severity, and addressed under the steps above. The disclosure page sets out what to include in a report and the scope of what we can act on, and the same route is published in machine-readable form as this site’s security.txt.',
+    links: [
+      { label: 'security@cybervalida.com', href: 'mailto:security@cybervalida.com', kind: 'email' },
+      { label: 'The disclosure page — what to include, and what is in scope', href: ROUTES.DISCLOSURE, kind: 'route' },
+      { label: 'security.txt — the machine-readable form of this route', href: SECURITY_TXT_PATH, kind: 'document' },
+    ],
   },
 };
 
@@ -323,9 +330,10 @@ export const LIMITS = {
 
 /**
  * The closing block (HWB-25): the onward routes in audience order —
- * the client route first, then the reporting route in its current
- * (interim) state, then the candidate route. No outbound link to any
- * product site appears anywhere on this page.
+ * the client route first, then the reporting route (the HWB-31 slot's
+ * target, in its current state: the disclosure route since C1
+ * shipped), then the candidate route. No outbound link to any product
+ * site appears anywhere on this page.
  */
 export const ONWARD = {
   eyebrow: 'ONWARD',
@@ -341,7 +349,7 @@ export const ONWARD = {
       heading: 'Security reports',
       body: 'The current route for reporting a vulnerability in this site or in a badged product.',
       linkLabel: 'Report a vulnerability',
-      href: CONTACT_GENERAL_ENQUIRIES_PATH,
+      href: ROUTES.DISCLOSURE,
     },
     {
       heading: 'Candidates',
@@ -361,7 +369,14 @@ export const ONWARD = {
  */
 export const COLOPHON = {
   versionLine: 'How we build — version 1.0, December 2026.',
-  changes: [{ version: '1.0', date: 'December 2026', note: 'First publication of the standard.' }],
+  changes: [
+    { version: '1.0', date: 'December 2026', note: 'First publication of the standard.' },
+    {
+      version: '1.0',
+      date: 'December 2026',
+      note: 'Clause 04’s reporting route went live: reports now go to security@cybervalida.com, and the disclosure page and security.txt are published.',
+    },
+  ],
   maintenance:
     'The claims on this page are re-verified whenever it is updated. Anything that stops being true comes off the page, and every change is recorded here.',
 };

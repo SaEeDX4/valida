@@ -158,6 +158,7 @@ describe('documents: status and head in the initial HTML (Doc 16 sections 114-12
     ['/services', 200, 'Services | Valida', `${SITE}/services`],
     ['/products', 200, 'Products | Valida', `${SITE}/products`],
     ['/how-we-build', 200, 'How We Build | Valida', `${SITE}/how-we-build`],
+    ['/disclosure', 200, 'Report a Vulnerability | Valida', `${SITE}/disclosure`],
   ])('%s -> %i, its own title and canonical, no robots', async (pathname, status, title, href) => {
     const response = await get(indexed, pathname);
     const html = await response.text();
@@ -533,7 +534,7 @@ describe('URL conventions (Doc 04 sections 47-49)', () => {
 });
 
 describe('sitemap.xml and robots.txt (Doc 16 sections 103-113)', () => {
-  it('the sitemap walks every page of open Jobs (53 over 2 pages) after the static, Services, Products and How We Build routes', async () => {
+  it('the sitemap walks every page of open Jobs (53 over 2 pages) after the static, Services, Products, How We Build and Disclosure routes', async () => {
     const response = await get(indexed, '/sitemap.xml');
     const xml = await response.text();
     expect(response.status).toBe(200);
@@ -546,8 +547,8 @@ describe('sitemap.xml and robots.txt (Doc 16 sections 103-113)', () => {
       `${SITE}/services/cloud-infrastructure-security`, `${SITE}/services/vulnerability-management`,
       `${SITE}/services/security-rd`,
     ]);
-    expect(locs.slice(14, 17)).toEqual([`${SITE}/products`, `${SITE}/products/eagergo`, `${SITE}/how-we-build`]);
-    expect(locs.slice(17)).toEqual(OPEN_LIST.map((slug) => `${SITE}/careers/${slug}`));
+    expect(locs.slice(14, 18)).toEqual([`${SITE}/products`, `${SITE}/products/eagergo`, `${SITE}/how-we-build`, `${SITE}/disclosure`]);
+    expect(locs.slice(18)).toEqual(OPEN_LIST.map((slug) => `${SITE}/careers/${slug}`));
     expect(xml).not.toMatch(/qa-closed|lastmod|apply/);
   });
 
@@ -572,6 +573,34 @@ describe('sitemap.xml and robots.txt (Doc 16 sections 103-113)', () => {
     const robots = await get(indexed, '/robots.txt');
     expect(robots.headers.get('content-type')).toBe('text/plain; charset=utf-8');
     expect(await robots.text()).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+  });
+});
+
+describe('security.txt (RFC 9116, Proposal 6 — roadmap item C1)', () => {
+  it('serves the file at /.well-known/security.txt as plain text, with the RFC 9116 fields', async () => {
+    const response = await get(indexed, '/.well-known/security.txt');
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8');
+    const text = await response.text();
+    expect(text).toContain('Contact: mailto:security@cybervalida.com');
+    expect(text).toContain('Expires: 2027-12-06T00:00:00Z');
+    expect(text).toContain('Preferred-Languages: en');
+    expect(text).toContain(`Canonical: ${SITE}/.well-known/security.txt`);
+    expect(text).toContain(`Policy: ${SITE}/how-we-build#vulnerability-handling`);
+  });
+
+  it('answers HEAD with the same headers and no body', async () => {
+    const response = await get(indexed, '/.well-known/security.txt', { method: 'HEAD' });
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8');
+    expect(await response.text()).toBe('');
+  });
+
+  it('a review build serves the same file — the route is a fact about the domain — under noindex', async () => {
+    const response = await get(review, '/.well-known/security.txt');
+    expect(response.status).toBe(200);
+    expect(response.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+    expect(await response.text()).toContain('Contact: mailto:security@cybervalida.com');
   });
 });
 

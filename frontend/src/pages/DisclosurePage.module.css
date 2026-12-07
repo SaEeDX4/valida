@@ -1,0 +1,122 @@
+/*
+ * Disclosure — Proposal 6, roadmap item C1.
+ * The sibling pages' grammar throughout, shared with How We Build: the
+ * quiet editorial hero, the bordered panel for the bounded artefact
+ * (here, the address), hairline-ruled lists doing the visual work of a
+ * maintained document. Every value comes from the token system; no new
+ * colour, radius, shadow or type family is introduced.
+ */
+
+/* ---------------------------------------------------------------- HERO -- */
+.hero {
+  padding-block: var(--space-12) var(--space-10);
+  border-block-end: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.heroInner {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  max-inline-size: 62rem;
+}
+
+.heroHeading { color: var(--color-text-primary); }
+
+.heroBody {
+  color: var(--color-text-secondary);
+  max-inline-size: 60ch;
+}
+
+/* A single thin accent rule is the only ornament in the hero. */
+.heroRule {
+  inline-size: var(--space-10);
+  block-size: 2px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  border-radius: var(--radius-pill);
+}
+
+/* --------------------------------------------------------- ADDRESS BLOCK -- */
+/* The route itself, in the bordered panel the site uses for a bounded,
+   real artefact — distinct by its border, heading and text, never by
+   colour alone. */
+.addressBlock {
+  margin-block-start: var(--space-6);
+  padding: var(--space-8);
+  border: var(--border-hairline) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  max-inline-size: 62rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.addressHeading { color: var(--color-text-primary); }
+
+.addressLead {
+  color: var(--color-text-secondary);
+}
+
+.addressEmail {
+  margin: 0;
+}
+
+.addressFollow {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+}
+
+/* -------------------------------------------------------------- SECTIONS -- */
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-inline-size: 48rem;
+  margin-block-end: var(--space-8);
+}
+
+.sectionHeading { color: var(--color-text-primary); }
+
+.summary {
+  color: var(--color-text-secondary);
+  max-inline-size: 60ch;
+  margin-block-end: var(--space-6);
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-block-end: var(--space-6);
+}
+
+.paragraph {
+  color: var(--color-text-secondary);
+  max-inline-size: 62ch;
+}
+
+/* ----------------------------------------------------------------- LISTS -- */
+/* Hairline-ruled single-column rows — the document record's grammar,
+   without the label column. */
+.list {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  max-inline-size: 62rem;
+}
+
+.listItem {
+  color: var(--color-text-secondary);
+  padding-block: var(--space-4);
+  border-block-start: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.listItem:first-child {
+  border-block-start: none;
+  padding-block-start: 0;
+}
+
+.listItem:last-child {
+  padding-block-end: 0;
+}

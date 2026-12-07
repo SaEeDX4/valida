@@ -197,6 +197,19 @@ describe('header navigation', () => {
       .forEach((link) => expect(link.getAttribute('aria-current')).toBeNull());
   });
 
+  it('renders Disclosure at its route, with no primary item active (Proposal 6, roadmap item C1)', async () => {
+    renderAt('/disclosure');
+    // The route is lazy-loaded (P-17); its H1 arrives with the chunk.
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Reporting a vulnerability' }),
+    ).toBeTruthy();
+    expect(document.title).toBe('Report a Vulnerability | Valida');
+    const nav = screen.getByRole('navigation', { name: 'Primary' });
+    within(nav)
+      .getAllByRole('link')
+      .forEach((link) => expect(link.getAttribute('aria-current')).toBeNull());
+  });
+
   it('keeps Products active on nested product routes (Doc 05 section 13)', async () => {
     renderAt('/products/eagergo');
     const nav = screen.getByRole('navigation', { name: 'Primary' });

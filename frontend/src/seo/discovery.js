@@ -1,13 +1,16 @@
 import { isValidJobSlug } from '../features/jobs/api/jobContract.js';
 import { SERVICES } from '../pages/ServicesPage.content.js';
 import { PRODUCTS } from '../pages/ProductsPage.content.js';
-import { ROUTES, jobRoute, productRoute, serviceRoute } from '../routes/paths.js';
+import { HWB_IDS } from '../pages/HowWeBuildPage.content.js';
+import { DISCLOSURE_EMAIL } from '../pages/DisclosurePage.content.js';
+import { ROUTES, SECURITY_TXT_PATH, jobRoute, productRoute, serviceRoute } from '../routes/paths.js';
 import { absoluteUrl } from './siteConfig.js';
 
 /**
- * /sitemap.xml and /robots.txt (C4) — Doc 16 sections 103-113, SEO-008…016.
+ * /sitemap.xml and /robots.txt (C4) — Doc 16 sections 103-113, SEO-008…016 —
+ * and /.well-known/security.txt (Proposal 6, roadmap item C1).
  *
- * Both are built per request by the document server from live data, so
+ * All three are built per request by the document server from live data, so
  * publishing, closing or archiving a Job changes the sitemap at once
  * (section 108, SEO-012) with no rebuild.
  */
@@ -17,9 +20,10 @@ import { absoluteUrl } from './siteConfig.js';
  * the Services index and the seven Service Detail pages (Proposal 1, owner
  * approval 2026-12-02), plus the Products index and the Product Detail
  * pages (Proposal 4, owner approval 2026-12-06), plus the How We Build
- * page (Proposal 5, roadmap item C2, 2026-12-06). Services, products and
- * the standard are fixed content with stable URLs, so they are listed
- * exactly like the static routes.
+ * page (Proposal 5, roadmap item C2, 2026-12-06), plus the Disclosure
+ * page (Proposal 6, roadmap item C1, 2026-12-06). Services, products, the
+ * standard and the disclosure route are fixed content with stable URLs,
+ * so they are listed exactly like the static routes.
  */
 export const SITEMAP_STATIC_PATHS = Object.freeze([
   ROUTES.HOME,
@@ -33,6 +37,7 @@ export const SITEMAP_STATIC_PATHS = Object.freeze([
   ROUTES.PRODUCTS,
   ...PRODUCTS.map((product) => productRoute(product.slug)),
   ROUTES.HOW_WE_BUILD,
+  ROUTES.DISCLOSURE,
 ]);
 
 const xmlEscape = (value) =>
@@ -114,6 +119,50 @@ export function buildRobotsTxt({ indexing, siteOrigin }) {
     'Disallow: /employee/',
     '',
     `Sitemap: ${absoluteUrl(siteOrigin, '/sitemap.xml')}`,
+    '',
+  ].join('\n');
+}
+
+/**
+ * The Expires value of the security.txt below: one year after the file's
+ * publication on 2026-12-06, in the RFC 3339 form RFC 9116 requires.
+ * The date is a fixed fact of the publication, not a value computed at
+ * request time — a computed date would never lapse, and the field exists
+ * to force a re-issue. Renewing it before it lapses is a dated
+ * obligation of the security function, recorded in the roadmap.
+ */
+export const SECURITY_TXT_EXPIRES = '2027-12-06T00:00:00Z';
+
+/**
+ * /.well-known/security.txt (RFC 9116) — the machine-readable form of
+ * the reporting route the Disclosure page states in prose.
+ *
+ *   - Contact is the disclosure address above; it is the only contact
+ *     field, so a report has exactly one destination.
+ *   - Policy points at the vulnerability-handling section of How We
+ *     Build: the published handling process the Disclosure page also
+ *     links back to (HWB-34b, HWB-34c), at the section's stable,
+ *     test-pinned anchor (HWB-35).
+ *   - Canonical is this file's own address on the canonical origin, so
+ *     a copy served anywhere else is recognisably not the original.
+ *
+ * Unlike the sitemap, the file is served in every build mode: it states
+ * a fact about the domain — where its security reports go — and that
+ * fact does not change because a review build is serving it. The
+ * document server passes the canonical origin when the build carries
+ * none (see documentServer.js).
+ */
+export function buildSecurityTxt({ siteOrigin }) {
+  if (!siteOrigin) throw new Error('buildSecurityTxt needs the canonical origin');
+  return [
+    '# Valida — where to report a security vulnerability in this website',
+    '# or in a product that carries the Built by Valida badge. Reports',
+    '# are handled under the process published at the Policy address.',
+    `Contact: mailto:${DISCLOSURE_EMAIL}`,
+    `Expires: ${SECURITY_TXT_EXPIRES}`,
+    'Preferred-Languages: en',
+    `Canonical: ${absoluteUrl(siteOrigin, SECURITY_TXT_PATH)}`,
+    `Policy: ${absoluteUrl(siteOrigin, ROUTES.HOW_WE_BUILD)}#${HWB_IDS.vulnerabilities}`,
     '',
   ].join('\n');
 }

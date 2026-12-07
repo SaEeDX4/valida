@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { AppRoutes } from '../routes/AppRouter.jsx';
 import { findAccessibilityViolations } from '../test/axe.js';
-import { CONTACT_GENERAL_ENQUIRIES_PATH, ROUTES, productRoute } from '../routes/paths.js';
+import { CONTACT_GENERAL_ENQUIRIES_PATH, ROUTES, SECURITY_TXT_PATH, productRoute } from '../routes/paths.js';
 import { BADGE_EXPLAINER_PATH, HOW_WE_BUILD, PRIVACY_SECTION_ID } from './ProductsPage.content.js';
 import * as HWB from './HowWeBuildPage.content.js';
 
@@ -157,15 +157,25 @@ describe('How We Build — claim control (Doc 02, HWB-26, HWB-29, HWB-33)', () =
     );
   });
 
-  it('publishes no email address — reports route through Contact', () => {
-    expect(ALL_HWB_COPY).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
+  it('publishes exactly one email address — the disclosure address C1 published', () => {
+    // Before C1 this deck published no address at all; the one address
+    // now published is the disclosure route's, and no other may appear.
+    // (A trailing full stop is the sentence's, not the address's.)
+    const emails = (ALL_HWB_COPY.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []).map((email) =>
+      email.replace(/[.,]+$/, ''),
+    );
+    expect([...new Set(emails)]).toEqual(['security@cybervalida.com']);
   });
 
-  it('contains no premature disclosure link or security.txt reference while C1 is unshipped (HWB-33)', () => {
-    expect(ALL_HWB_COPY).not.toMatch(/security\.txt/i);
-    expect(ALL_HWB_COPY).not.toMatch(/well-known/i);
-    expect(ALL_HWB_COPY).not.toMatch(/responsible disclosure/i);
-    expect(ALL_HWB_COPY).not.toMatch(/\/disclosure/i);
+  it('carries the disclosure route now that C1 has shipped (HWB-33, inverted by C1 as HWB-33 itself prescribed)', () => {
+    expect(ALL_HWB_COPY).toMatch(/security\.txt/i);
+    expect(ALL_HWB_COPY).toMatch(/well-known/i);
+    expect(ALL_HWB_COPY).toMatch(/\/disclosure/);
+    expect(HWB.VULNERABILITIES.reportSlot.links.map((link) => link.href)).toEqual([
+      'mailto:security@cybervalida.com',
+      ROUTES.DISCLOSURE,
+      SECURITY_TXT_PATH,
+    ]);
   });
 
   it('states no number beyond the approved, dated figures (HWB-29)', () => {
@@ -281,14 +291,24 @@ describe('How We Build — rendering', () => {
     expect(within(built).getByText(HOW_WE_BUILD.principles[0].heading)).toBeTruthy();
   });
 
-  it('carries the reporting slot in its interim shape: the Contact route, plainly labelled (HWB-31, HWB-32)', async () => {
+  it('carries the reporting slot in its final shape: the disclosure route, in the same block (HWB-31, HWB-34a)', async () => {
     const { container } = renderAt('/how-we-build');
     await screen.findByRole('heading', { level: 1 });
     const section = container.querySelector(`#${HWB.HWB_IDS.vulnerabilities}`);
     expect(within(section).getByText(HWB.VULNERABILITIES.reportSlot.body)).toBeTruthy();
-    expect(HWB.VULNERABILITIES.reportSlot.body).toMatch(/current route for security reports/i);
-    const link = within(section).getByRole('link', { name: HWB.VULNERABILITIES.reportSlot.linkLabel });
-    expect(link.getAttribute('href')).toBe(CONTACT_GENERAL_ENQUIRIES_PATH);
+    // The interim wording is gone: the slot no longer routes reports
+    // through Contact, and does not describe the route as interim.
+    expect(HWB.VULNERABILITIES.reportSlot.body).not.toMatch(/current route for security reports/i);
+    expect(HWB.VULNERABILITIES.reportSlot.body).toMatch(/security@cybervalida\.com/);
+    const links = HWB.VULNERABILITIES.reportSlot.links.map((link) => {
+      const rendered = within(section).getByRole('link', { name: link.label });
+      return [link.label, rendered.getAttribute('href')];
+    });
+    expect(links).toEqual([
+      ['security@cybervalida.com', 'mailto:security@cybervalida.com'],
+      ['The disclosure page — what to include, and what is in scope', ROUTES.DISCLOSURE],
+      ['security.txt — the machine-readable form of this route', SECURITY_TXT_PATH],
+    ]);
     // The worked example and the first-party review sit in the same section.
     expect(within(section).getByText(/GHSA-xfcm-rmv3-crmq/)).toBeTruthy();
     expect(within(section).getByText(HWB.VULNERABILITIES.review)).toBeTruthy();
@@ -313,7 +333,7 @@ describe('How We Build — rendering', () => {
       .map((link) => [link.textContent, link.getAttribute('href')]);
     expect(links).toEqual([
       ['Contact — General Enquiries', CONTACT_GENERAL_ENQUIRIES_PATH],
-      ['Report a vulnerability', CONTACT_GENERAL_ENQUIRIES_PATH],
+      ['Report a vulnerability', ROUTES.DISCLOSURE],
       ['Careers', ROUTES.CAREERS],
     ]);
     const main = container.querySelector('main');
@@ -321,11 +341,15 @@ describe('How We Build — rendering', () => {
     expect(main.textContent).not.toContain('eagergo.com');
   });
 
-  it('prints the colophon: version, the single change-log entry, the maintenance rule', async () => {
+  it('prints the colophon: version, the change-log entries, the maintenance rule', async () => {
     const { container } = renderAt('/how-we-build');
     await screen.findByRole('heading', { level: 1 });
     expect(screen.getByText(HWB.COLOPHON.versionLine)).toBeTruthy();
     expect(screen.getByText(HWB.COLOPHON.changes[0].note)).toBeTruthy();
+    // The C1 flip is recorded in the log, as the maintenance rule on
+    // this same page requires of every change.
+    expect(screen.getByText(HWB.COLOPHON.changes[1].note)).toBeTruthy();
+    expect(HWB.COLOPHON.changes[1].note).toMatch(/security@cybervalida\.com/);
     expect(screen.getByText(HWB.COLOPHON.maintenance)).toBeTruthy();
     expect(container.querySelector('main').textContent).toContain('1.0');
   });
@@ -337,7 +361,11 @@ describe('How We Build — rendering', () => {
     [...CLAIM_PATTERNS, ...PRODUCT_CLAIM_PATTERNS].forEach((pattern) =>
       expect(text).not.toMatch(pattern),
     );
-    expect(text).not.toMatch(/security\.txt|well-known|responsible disclosure/i);
+    // Since C1 shipped, the rendered page carries the disclosure route
+    // openly — the address and the security.txt reference are present,
+    // where the pre-C1 version of this test required their absence.
+    expect(text).toMatch(/security@cybervalida\.com/);
+    expect(text).toMatch(/security\.txt/);
   });
 
   it('has no axe violations', async () => {

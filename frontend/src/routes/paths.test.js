@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ROUTES, jobRoute, applyRoute, serviceRoute, productRoute, CONTACT_GENERAL_ENQUIRIES_PATH } from './paths.js';
+import { ROUTES, jobRoute, applyRoute, serviceRoute, productRoute, CONTACT_GENERAL_ENQUIRIES_PATH, SECURITY_TXT_PATH } from './paths.js';
 
 describe('route constants', () => {
   it('defines every canonical Phase 1 route (Doc 04 section 6)', () => {
@@ -67,6 +67,11 @@ describe('route constants', () => {
 
   it('defines the How We Build route (Proposal 5, roadmap item C2)', () => {
     expect(ROUTES.HOW_WE_BUILD).toBe('/how-we-build');
+  });
+
+  it('defines the Disclosure route and the security.txt path (Proposal 6, roadmap item C1)', () => {
+    expect(ROUTES.DISCLOSURE).toBe('/disclosure');
+    expect(SECURITY_TXT_PATH).toBe('/.well-known/security.txt');
   });
 
   it('builds product paths from a slug, with the same encoding guarantee', () => {

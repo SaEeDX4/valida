@@ -16,6 +16,7 @@ export const ROUTES = {
   PRODUCTS: '/products',
   PRODUCT_DETAIL: '/products/:productSlug',
   HOW_WE_BUILD: '/how-we-build',
+  DISCLOSURE: '/disclosure',
   CAREERS: '/careers',
   JOB_DETAIL: '/careers/:jobSlug',
   APPLY: '/careers/:jobSlug/apply',
@@ -58,3 +59,14 @@ export function productRoute(slug) {
  * together so the target can never drift from the section.
  */
 export const CONTACT_GENERAL_ENQUIRIES_PATH = '/contact#general-enquiries';
+
+/**
+ * The machine-readable security contact file (RFC 9116), published by
+ * roadmap item C1 (Proposal 6). It is not a router route: the document
+ * server answers it directly, the way it answers /robots.txt, and the
+ * static-file rules refuse dotfile segments, so no build asset can ever
+ * shadow it. The constant lives here so the server, the How We Build
+ * reporting slot and the Disclosure page can never disagree about the
+ * address of the file.
+ */
+export const SECURITY_TXT_PATH = '/.well-known/security.txt';

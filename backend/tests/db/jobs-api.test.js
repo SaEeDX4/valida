@@ -12,7 +12,7 @@ import { LIST_PROJECTION } from '../../src/modules/jobs/job.repository.js';
 import { PUBLIC_LIST_SORT, openJobsFilter } from '../../src/modules/jobs/job.visibility.js';
 import { TEST_RECRUITMENT_ENV, buildConnectedApp, capturingLogger, freePort } from '../helpers.js';
 import { QA_NOW, at, minutes } from '../fixtures/jobFixtures.js';
-import { requireTestDatabase, assertConnectedToTestDatabase } from './testDatabase.js';
+import { requireTestDatabase, assertConnectedToTestDatabase, clearRateLimitCounters } from './testDatabase.js';
 
 /**
  * REAL-DATABASE SUITE — public Jobs API (Milestone B3).
@@ -38,6 +38,9 @@ async function clearJobsAndApplications() {
   assertConnectedToTestDatabase(mongoose.connection, TEST_DATABASE);
   await Job.deleteMany({});
   await Application.deleteMany({});
+  // F-02: the child servers count in the shared rate_limit_counters
+  // collection; a test must start from a clean limiter budget too.
+  await clearRateLimitCounters(mongoose.connection, TEST_DATABASE);
 }
 
 async function applyRequiredIndexes() {

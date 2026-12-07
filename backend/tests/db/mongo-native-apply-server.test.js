@@ -14,7 +14,7 @@ import { TEST_RECRUITMENT_ENV, freePort } from '../helpers.js';
 import { EXECUTABLE_BYTES, PDF_MIME, PNG_BYTES, syntheticDocx, DOCX_MIME, syntheticPdf, syntheticPdfOfSize } from '../fixtures/resumeFiles.js';
 import { makeTestRoot, removeTestRoot } from '../fixtures/uploadHarness.js';
 import { QA_CANDIDATE, applyPath } from '../fixtures/applyHarness.js';
-import { requireTestDatabase, assertConnectedToTestDatabase } from './testDatabase.js';
+import { requireTestDatabase, assertConnectedToTestDatabase, clearRateLimitCounters } from './testDatabase.js';
 
 /**
  * Proposed (MongoDB-native) — the Apply route in the REAL server composition
@@ -72,6 +72,9 @@ afterEach(async () => {
   for (const job of jobs) await Application.deleteMany({ jobId: job._id });
   await Job.deleteMany({ slug: { $eq: SLUG } });
   await files().deleteMany({});
+  // F-02: the server counted in the shared rate_limit_counters collection;
+  // leave the next test (and the next suite) a clean limiter budget.
+  await clearRateLimitCounters(mongoose.connection, TEST_DATABASE);
   await mongoose.disconnect();
   removeTestRoot(root);
 }, 30_000);

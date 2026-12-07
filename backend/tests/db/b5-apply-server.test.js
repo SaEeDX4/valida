@@ -15,7 +15,7 @@ import { TEST_RECRUITMENT_ENV, freePort } from '../helpers.js';
 import { PDF_MIME, syntheticPdf, syntheticPdfOfSize } from '../fixtures/resumeFiles.js';
 import { listFiles, makeTestRoot, multipartBody, removeTestRoot, resumePart } from '../fixtures/uploadHarness.js';
 import { QA_CANDIDATE, applyPath } from '../fixtures/applyHarness.js';
-import { requireTestDatabase, assertConnectedToTestDatabase } from './testDatabase.js';
+import { requireTestDatabase, assertConnectedToTestDatabase, clearRateLimitCounters } from './testDatabase.js';
 
 /**
  * B5 — the Apply route in the REAL SERVER COMPOSITION against a REAL MongoDB:
@@ -94,6 +94,9 @@ afterEach(async () => {
   while (running.length) await running.pop().shutdown('test cleanup');
   if (mongoose.connection.readyState !== 1) await mongoose.connect(TEST_URI, { serverSelectionTimeoutMS: 5000, autoIndex: false, autoCreate: false });
   await removeThisRunsRecords();
+  // F-02: the server counted in the shared rate_limit_counters collection;
+  // leave the next test (and the next suite) a clean limiter budget.
+  await clearRateLimitCounters(mongoose.connection, TEST_DATABASE);
   await mongoose.disconnect();
   removeTestRoot(root);
 }, 30_000);

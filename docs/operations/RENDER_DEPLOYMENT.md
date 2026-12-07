@@ -14,7 +14,7 @@ All three deploy from this repository, branch `main`, in Render region
 
 | Service | Type | Root | Build | Start / run | Plan class |
 | --- | --- | --- | --- | --- | --- |
-| `valida-website` | Web (Node) | `frontend` | `npm ci --include=dev && npm run build` | `node server/serve.mjs --host 0.0.0.0 --port $PORT` | Free |
+| `valida-website` | Web (Node) | `frontend` | `npm ci --include=dev && npm run build` | `node server/serve.mjs --host 0.0.0.0 --port $PORT` | 0.5 CPU / 512 MB (upgraded from Free, 2026-12-07 — Free instances spin down when idle) |
 | `valida-api` | Web (Node) | `backend` | `npm ci --omit=dev` | `node src/server.js` | 0.5 CPU / 512 MB |
 | `valida-scanner` | Cron (Docker) | repository root | `ops/scanner/Dockerfile`, context `.` | the image's entrypoint (no command override) | 2 CPU / 4 GB |
 

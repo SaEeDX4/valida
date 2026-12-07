@@ -32,7 +32,11 @@ services:
     name: valida-website
     runtime: node
     region: frankfurt
-    plan: free
+    # 0.5 CPU / 512 MB — upgraded from Free on 2026-12-07 (owner decision on
+    # the cold-start decision paper): Free web services spin down when idle,
+    # which put Render's wake page in front of the public site. Paid
+    # instances do not spin down.
+    plan: 0.5c-512mb
     branch: main
     rootDir: frontend
     buildCommand: npm ci --include=dev && npm run build

@@ -18,6 +18,13 @@ import { useLocation, useNavigationType } from 'react-router';
  * would fight the browser's own restoration and disorient a user who landed
  * via a direct URL.
  *
+ * A search-parameter-only navigation is NOT a route change and is skipped
+ * too (D1): controls that hold their state in the URL — the Careers search
+ * and filters, the regional view — navigate on every keystroke or selection,
+ * and treating those as page changes stole focus to <main> mid-typing and
+ * scrolled the page out from under the visitor. Only a pathname change is
+ * a new page.
+ *
  * Reduced motion is respected — scrolling is instant rather than smooth when
  * the user has asked for reduced motion (Doc 03 section 77).
  *
@@ -32,12 +39,18 @@ export default function RouteChangeHandler() {
   const { pathname } = useLocation();
   const navigationType = useNavigationType();
   const isInitialRender = useRef(true);
+  const lastPathname = useRef(pathname);
 
   useEffect(() => {
     if (isInitialRender.current) {
       isInitialRender.current = false;
+      lastPathname.current = pathname;
       return;
     }
+
+    // Same page, new search parameters: not a route change (see header).
+    if (lastPathname.current === pathname) return;
+    lastPathname.current = pathname;
 
     if (navigationType !== 'POP') {
       const prefersReducedMotion =

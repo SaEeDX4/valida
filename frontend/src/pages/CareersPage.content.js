@@ -43,6 +43,33 @@ export const OPEN_ROLES = {
     body: 'We couldn’t load the current list of positions. Please try again.',
     retry: 'Try Again',
   }, // s90
+  /*
+   * D1 (UX Proposal 4) — additive copy for the search/filter controls, the
+   * result count and the no-matches state. Not canonical Doc 06 copy: the
+   * deck predates the controls. Wording follows the admin Applications
+   * toolbar, the site's existing filter pattern, and states no claim the
+   * deck does not support — no team counts, no hiring volume, no promise of
+   * alerts or future roles. Select labels reuse the canonical fact labels
+   * (Doc 06 section 97) exactly.
+   */
+  filters: {
+    searchLabel: 'Search roles',
+    arrangementLabel: 'Work Arrangement',
+    employmentTypeLabel: 'Employment Type',
+    locationLabel: 'Location',
+    allOption: 'All',
+    clearAction: 'Clear filters',
+  },
+  results: {
+    role: 'role',
+    roles: 'roles',
+    matchesOne: 'matches the current filters',
+    matchesMany: 'match the current filters',
+  },
+  noMatches: {
+    heading: 'No roles match.',
+    body: 'No published role matches the current search and filters. Clearing them shows every open role.',
+  },
 };
 
 export const RECRUITMENT_PROCESS = {

@@ -29,6 +29,15 @@ describe("DesignSystemPreview", () => {
     expect(screen.getByRole("button", { name: /Interactive/ })).toBeTruthy();
   });
 
+  it("shows the shared status chips with their lifecycle labels (Proposal 4)", () => {
+    render(<DesignSystemPreview />);
+
+    for (const label of ["Live", "In development", "Retired"]) {
+      const chip = screen.getByText(label);
+      expect(chip.tagName).toBe("SPAN");
+    }
+  });
+
   it("keeps the button content model valid — phrasing content only", () => {
     /*
      * The HTML button content model permits phrasing content. <p> and other

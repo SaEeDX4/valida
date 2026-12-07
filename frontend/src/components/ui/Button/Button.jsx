@@ -26,6 +26,14 @@ const SIZES = {
  * `href` escape hatch exists for the button-styled call to action that really
  * does navigate (a hero CTA), and it renders a real <a>.
  *
+ * `external` (Proposal 4) marks a navigating Button whose target leaves the
+ * site — a product's own home, for example. It mirrors TextLink's external
+ * semantics exactly: a plain anchor (never a router Link), target="_blank",
+ * rel="noopener noreferrer", and the visually-hidden "(opens in a new tab)"
+ * suffix, so the new-tab behaviour is announced rather than silently
+ * applied. An unavailable external Button drops its href like any other
+ * navigating Button, and the target and rel go with it.
+ *
  * Loading uses aria-disabled rather than the disabled attribute so the control
  * keeps its accessible name and stays reachable by screen readers while it is
  * busy; clicks are suppressed in the handler.
@@ -37,6 +45,7 @@ export default function Button({
   loading = false,
   disabled = false,
   href,
+  external = false,
   as: LinkComponent,
   iconOnly = false,
   'aria-label': ariaLabel,
@@ -71,9 +80,11 @@ export default function Button({
      * A router Link takes `to`, not `href`, and must never render while
      * unavailable — a disabled Link would still navigate on click. So an
      * unavailable control always falls back to the plain anchor branch below,
-     * which drops the href entirely.
+     * which drops the href entirely. An external target is never a router
+     * Link either: it leaves the application, so it takes the plain anchor
+     * branch and its new-tab handling.
      */
-    if (LinkComponent && !unavailable) {
+    if (LinkComponent && !unavailable && !external) {
       return (
         <LinkComponent
           className={classes}
@@ -93,6 +104,8 @@ export default function Button({
       <a
         className={classes}
         href={unavailable ? undefined : href}
+        target={external && !unavailable ? '_blank' : undefined}
+        rel={external && !unavailable ? 'noopener noreferrer' : undefined}
         role={unavailable ? 'link' : undefined}
         aria-disabled={unavailable || undefined}
         aria-busy={busy}
@@ -108,6 +121,7 @@ export default function Button({
       >
         {spinner}
         {children}
+        {external ? <span className="visually-hidden"> (opens in a new tab)</span> : null}
       </a>
     );
   }

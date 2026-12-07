@@ -59,6 +59,40 @@ describe('Button', () => {
     expect(link.getAttribute('aria-disabled')).toBe('true');
   });
 
+  it('opens an external Button in a new tab with rel protection, announced (Proposal 4)', () => {
+    render(
+      <Button href="https://example.com/product" external>
+        Visit the product
+      </Button>,
+    );
+    // The accessible name carries the same announcement TextLink makes.
+    const link = screen.getByRole('link', { name: /Visit the product\s*\(opens in a new tab\)/ });
+    expect(link.tagName).toBe('A');
+    expect(link.getAttribute('href')).toBe('https://example.com/product');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+  });
+
+  it('leaves an internal navigating Button in the same tab, unannounced', () => {
+    render(<Button href="/careers">Careers</Button>);
+    const link = screen.getByRole('link', { name: 'Careers' });
+    expect(link.getAttribute('target')).toBeNull();
+    expect(link.getAttribute('rel')).toBeNull();
+  });
+
+  it('drops the target and rel with the href when an external Button is unavailable', () => {
+    render(
+      <Button href="https://example.com/product" external disabled>
+        Visit the product
+      </Button>,
+    );
+    const link = screen.getByRole('link', { name: /Visit the product\s*\(opens in a new tab\)/ });
+    expect(link.getAttribute('href')).toBeNull();
+    expect(link.getAttribute('target')).toBeNull();
+    expect(link.getAttribute('rel')).toBeNull();
+    expect(link.getAttribute('aria-disabled')).toBe('true');
+  });
+
   it('gives an icon-only button an accessible name', () => {
     render(
       <Button variant="icon" aria-label="Close menu">

@@ -22,6 +22,18 @@ should be corrected.
 | LoadingSkeleton | `components/ui/LoadingSkeleton` | Rendered by the admin `Loading` adapter in `admin/components.jsx` (A-02). |
 | EmptyState | `components/ui/EmptyState` | Applications and Jobs lists, Notes and Communications panels, Overview by-status panel (A-03). |
 
+## Shared-kit additions from the public site
+
+Recorded here under rule 3, in the change that introduces them. These
+pieces were added for the public Products pages (Proposal 4, roadmap item
+B1, 2026-12); the admin does not consume them yet, and this record is what
+a future admin change reads before reaching for its own copy.
+
+| Addition | Where | Why it is shared, and why nothing existing fit |
+| --- | --- | --- |
+| `StatusChip` | `components/ui/StatusChip` | A product's lifecycle state (Live / In development / Retired) is labelled on two public surfaces from the first day — the Products index and the product detail hero — so under rule 2 it is a shared primitive, not a page-level copy. It is built on the semantic tone pairs `tokens.css` reserves for status, with metrics mirroring the admin badge recipe. The admin badges above stay admin-only: they name recruitment workflow states, and the public site never imports admin components. |
+| `Button` `external` prop | `components/ui/Button` | A product's primary action leaves the site (to the product's own home) at primary-button weight. `TextLink` already carried the correct external semantics (new tab, `rel="noopener noreferrer"`, announced to assistive tech) but only at link weight, and `Button`'s `href` hatch had no external handling. The prop mirrors `TextLink`'s semantics exactly in the one shared place, rather than every product page hand-rolling anchor props. |
+
 ## Admin-only extensions
 
 These pieces have no public-site counterpart — the public site has no data

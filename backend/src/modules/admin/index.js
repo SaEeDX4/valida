@@ -6,6 +6,8 @@ import { authRouter } from './auth.routes.js';
 import { adminsRouter } from './admins.routes.js';
 import { jobsAdminRouter } from './jobs.admin.routes.js';
 import { applicationsAdminRouter, auditRouter, overviewRouter } from './applications.admin.routes.js';
+import { analyticsAdminRouter } from '../analytics/analytics.admin.routes.js';
+import { createAnalyticsCounter } from '../analytics/analyticsCounters.js';
 import { adminCors, adminSessionMiddleware, createSessionStore, noStoreAdmin, requireAdmin, requireCsrf, requireTrustedOrigin } from './session.js';
 
 /**
@@ -56,6 +58,8 @@ export function createAdminSurface({ adminAuth, clock = () => new Date(), logger
   admin.use('/jobs', jobsAdminRouter({ clock, audit }));
   admin.use('/applications', applicationsAdminRouter({ clock, audit, resumeStorage }));
   admin.use('/audit', auditRouter());
+  // D3 — the website counters' read path (aggregate output only, analytics:read).
+  admin.use('/analytics', analyticsAdminRouter({ counter: createAnalyticsCounter({ logger, clock }), clock }));
 
   return { front, auth, admin, store, audit };
 }

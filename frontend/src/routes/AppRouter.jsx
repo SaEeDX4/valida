@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import PublicLayout from '../layouts/PublicLayout.jsx';
 import ApplyLayout from '../layouts/ApplyLayout.jsx';
 import RouteChangeHandler from './RouteChangeHandler.jsx';
+import AnalyticsBeacon from '../features/analytics/AnalyticsBeacon.jsx';
 import HomePage from '../pages/HomePage.jsx';
 import AboutPage from '../pages/AboutPage.jsx';
 import CareersPage from '../pages/CareersPage.jsx';
@@ -120,6 +121,14 @@ export function AppRoutes() {
         across layout switches, so every navigation is handled the same way.
       */}
       <RouteChangeHandler />
+      {/*
+        D3 — the measurement beacon, mounted beside the route-change handler
+        for the same reason: one instance above both layouts, so every
+        navigation is counted the same way. It renders nothing; what it
+        sends, and what it never sends, is stated in the measurement
+        feature's own module comments.
+      */}
+      <AnalyticsBeacon />
       <Routes>
       <Route element={<PublicLayout />}>
         <Route path={ROUTES.HOME} element={<HomePage />} />

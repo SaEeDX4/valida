@@ -169,6 +169,25 @@ export const REQUIRED_INDEXES = [
     options: {},
     reason: 'Doc 10 section 130, Doc 12 sections 153-154 — the Admin list filtered by status, newest first.',
   },
+  // D3 — aggregate website counters (modules/analytics): anonymous daily
+  // aggregates, infrastructure state like the rate-limit counters above.
+  {
+    collection: 'analytics_counters',
+    name: 'analytics_counter_expiry_ttl',
+    key: { expiresAt: 1 },
+    options: { expireAfterSeconds: 0 },
+    reason:
+      'D3 — each daily counter expires 25 months after its day (the retention the D3 decision set); ' +
+      'the counters are anonymous aggregates, never business records. The read path filters by day, ' +
+      'so correctness never depends on the TTL monitor\'s timing.',
+  },
+  {
+    collection: 'analytics_counters',
+    name: 'analytics_day_event',
+    key: { day: -1, event: 1 },
+    options: {},
+    reason: 'D3 — the Admin analytics read (modules/analytics) lists counters by day range, optionally for one event.',
+  },
 ];
 
 /** Option keys that make an existing index incompatible if they differ. */

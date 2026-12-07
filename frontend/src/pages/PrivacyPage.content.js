@@ -35,6 +35,11 @@ export const PRIVACY_SECTIONS = [
       'When you apply for a position, this may include information you provide such as your name, contact details, resume, application responses, message or cover letter, and information associated with the position you selected.',
       'When you apply, your name, email address and resume are required. Your phone number and message are optional.',
       'The website and supporting systems may also process technical information necessary to operate, secure, diagnose, and protect the service.',
+      // D3 (roadmap item D3, Option B) — the one factual sentence the
+      // measurement design calls for, added when the counting it describes
+      // went live. It states no retention duration, per the rule in this
+      // file's header.
+      'To understand how this website is used, Valida keeps aggregate counts of its page views and clicks; this counting uses no cookies and records nothing that identifies a visitor.',
     ],
   },
   {

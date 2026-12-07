@@ -43,6 +43,13 @@ const ServiceDetailPage = lazy(() => import('../pages/ServiceDetailPage.jsx'));
 const ProductsPage = lazy(() => import('../pages/ProductsPage.jsx'));
 const ProductDetailPage = lazy(() => import('../pages/ProductDetailPage.jsx'));
 
+/*
+ * Proposal 5 (roadmap item C2) — the "How we build" page follows the same
+ * P-17 rule: lazy-loaded, so a visitor who never opens the standard never
+ * downloads it.
+ */
+const HowWeBuildPage = lazy(() => import('../pages/HowWeBuildPage.jsx'));
+
 function lazyPage(Page) {
   return (
     <Suspense fallback={<p role="status">Loading page…</p>}>
@@ -114,6 +121,7 @@ export function AppRoutes() {
         <Route path={ROUTES.SERVICE_DETAIL} element={lazyPage(ServiceDetailPage)} />
         <Route path={ROUTES.PRODUCTS} element={lazyPage(ProductsPage)} />
         <Route path={ROUTES.PRODUCT_DETAIL} element={lazyPage(ProductDetailPage)} />
+        <Route path={ROUTES.HOW_WE_BUILD} element={lazyPage(HowWeBuildPage)} />
         <Route path={ROUTES.CAREERS} element={<CareersPage />} />
         <Route path={ROUTES.JOB_DETAIL} element={<JobDetailPage />} />
         <Route path={ROUTES.PRIVACY} element={<PrivacyPage />} />

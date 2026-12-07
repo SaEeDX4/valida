@@ -184,6 +184,19 @@ describe('header navigation', () => {
     ).toBeTruthy();
   });
 
+  it('renders How We Build at its route, with no primary item active (Proposal 5, HWB-01, HWB-02)', async () => {
+    renderAt('/how-we-build');
+    // The route is lazy-loaded (P-17); its H1 arrives with the chunk.
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'How we build' }),
+    ).toBeTruthy();
+    expect(document.title).toBe('How We Build | Valida');
+    const nav = screen.getByRole('navigation', { name: 'Primary' });
+    within(nav)
+      .getAllByRole('link')
+      .forEach((link) => expect(link.getAttribute('aria-current')).toBeNull());
+  });
+
   it('keeps Products active on nested product routes (Doc 05 section 13)', async () => {
     renderAt('/products/eagergo');
     const nav = screen.getByRole('navigation', { name: 'Primary' });

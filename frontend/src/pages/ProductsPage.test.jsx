@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router';
 import { AppRoutes } from '../routes/AppRouter.jsx';
 import { findAccessibilityViolations } from '../test/axe.js';
 import { ICON_NAMES } from '../components/ui/Icon/Icon.jsx';
-import { CONTACT_GENERAL_ENQUIRIES_PATH, productRoute } from '../routes/paths.js';
+import { CONTACT_GENERAL_ENQUIRIES_PATH, ROUTES, productRoute } from '../routes/paths.js';
 import {
   BADGE_EXPLAINER_PATH,
   BADGE_SECTION_ID,
@@ -175,7 +175,10 @@ describe('Products — content integrity', () => {
     });
     expect(HOW_WE_BUILD.signoff).toMatch(/security function/i);
     expect(HOW_WE_BUILD.notMeans).toMatch(/not a third-party certification/i);
-    expect(BADGE_EXPLAINER_PATH).toBe(`/products#${BADGE_SECTION_ID}`);
+    // Proposal 5 (C2): every badge now points at the full standard on its
+    // own page; the section here remains as its summary (HWB-06, HWB-07).
+    expect(BADGE_EXPLAINER_PATH).toBe(ROUTES.HOW_WE_BUILD);
+    expect(BADGE_SECTION_ID).toBe('how-we-build');
   });
 });
 
@@ -255,14 +258,25 @@ describe('Products index — rendering', () => {
     expect(within(section).queryByRole('link', { name: /Built by Valida/ })).toBeNull();
   });
 
-  it('explains the badge where every badge points: what it certifies, who signs off, what it is not (UX-18)', async () => {
+  it('summarises the badge at the retained anchor and defers to the full standard (UX-18, HWB-07)', async () => {
     const { container } = renderAt('/products');
     await screen.findByRole('heading', { level: 1 });
     const section = container.querySelector(`#${BADGE_SECTION_ID}`);
     expect(section).toBeTruthy();
-    expect(within(section).getByText(HOW_WE_BUILD.signoff)).toBeTruthy();
-    expect(within(section).getByText(HOW_WE_BUILD.notMeans)).toBeTruthy();
+    // The summary keeps the principles and the certifies list in brief.
+    HOW_WE_BUILD.principles.forEach((principle) =>
+      expect(within(section).getByText(principle.heading)).toBeTruthy(),
+    );
     HOW_WE_BUILD.certifies.forEach((item) => expect(within(section).getByText(item)).toBeTruthy());
+    // The full criteria — sign-off and does-not-mean — now live on the
+    // standard page; their pins moved to HowWeBuildPage.test.jsx with the
+    // text. This section must not restate them (one canonical statement).
+    expect(within(section).queryByText(HOW_WE_BUILD.signoff)).toBeNull();
+    expect(within(section).queryByText(HOW_WE_BUILD.notMeans)).toBeNull();
+    const onward = within(section).getByRole('link', {
+      name: 'How we build — the standard behind the badge',
+    });
+    expect(onward.getAttribute('href')).toBe(BADGE_EXPLAINER_PATH);
   });
 
   it('points its enquiry CTA at the Contact page’s General Enquiries section', async () => {

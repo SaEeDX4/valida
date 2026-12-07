@@ -598,6 +598,7 @@ describe('sitemap and robots (Doc 16 sections 103-113)', () => {
       '/services/cloud-infrastructure-security', '/services/vulnerability-management',
       '/services/security-rd',
       '/products', '/products/eagergo',
+      '/how-we-build',
     ]);
     expect(urls).toEqual([
       `${SITE}/`, `${SITE}/about`, `${SITE}/careers`, `${SITE}/privacy`, `${SITE}/legal`, `${SITE}/contact`,
@@ -606,6 +607,7 @@ describe('sitemap and robots (Doc 16 sections 103-113)', () => {
       `${SITE}/services/cloud-infrastructure-security`, `${SITE}/services/vulnerability-management`,
       `${SITE}/services/security-rd`,
       `${SITE}/products`, `${SITE}/products/eagergo`,
+      `${SITE}/how-we-build`,
       `${SITE}/careers/qa-open-one`, `${SITE}/careers/qa-open-two`,
     ]);
     expect(skipped).toBe(2);

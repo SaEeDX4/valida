@@ -16,9 +16,10 @@ import { absoluteUrl } from './siteConfig.js';
  * Doc 16 section 105: the indexable static routes — the original six, plus
  * the Services index and the seven Service Detail pages (Proposal 1, owner
  * approval 2026-12-02), plus the Products index and the Product Detail
- * pages (Proposal 4, owner approval 2026-12-06). Services and products are
- * fixed content with stable URLs, so they are listed exactly like the
- * static routes.
+ * pages (Proposal 4, owner approval 2026-12-06), plus the How We Build
+ * page (Proposal 5, roadmap item C2, 2026-12-06). Services, products and
+ * the standard are fixed content with stable URLs, so they are listed
+ * exactly like the static routes.
  */
 export const SITEMAP_STATIC_PATHS = Object.freeze([
   ROUTES.HOME,
@@ -31,6 +32,7 @@ export const SITEMAP_STATIC_PATHS = Object.freeze([
   ...SERVICES.map((service) => serviceRoute(service.slug)),
   ROUTES.PRODUCTS,
   ...PRODUCTS.map((product) => productRoute(product.slug)),
+  ROUTES.HOW_WE_BUILD,
 ]);
 
 const xmlEscape = (value) =>

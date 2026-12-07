@@ -28,6 +28,8 @@
  *     terms the products UX requirements (UX-18) fix.
  */
 
+import { ROUTES } from '../routes/paths.js';
+
 export const PRODUCTS_META = {
   title: 'Products | Valida',
   description:
@@ -78,19 +80,25 @@ export const SECURITY_PRODUCTS_PANEL = {
   linkLabel: 'Explore our services',
 };
 
-/** The anchor of the badge explainer on the Products index (UX-17). */
+/** The anchor of the badge summary on the Products index (UX-17, HWB-07). */
 export const BADGE_SECTION_ID = 'how-we-build';
 
-/** Where every badge instance on the site points: the explainer section. */
-export const BADGE_EXPLAINER_PATH = `/products#${BADGE_SECTION_ID}`;
+/**
+ * Where every badge instance on the site points: the full standard, on
+ * its own page (Proposal 5, roadmap item C2). The Products section above
+ * the anchor remains as the summary that defers to it (HWB-07): existing
+ * links to /products#how-we-build still land on the summary, and the
+ * summary offers the full page one click on.
+ */
+export const BADGE_EXPLAINER_PATH = ROUTES.HOW_WE_BUILD;
 
 /**
- * "How we build" — the badge-criteria explainer (UX-07, UX-18). At
- * launch this section is where the badge is explained: what it
- * certifies, that sign-off sits with Valida's security function, and
- * what it does not mean. The Phase 2 "How we build" page becomes its
- * deep link when it exists; until then the explanation is complete here
- * and no page links to a route that does not exist.
+ * "How we build" — the badge standard (UX-07, UX-18). This object is the
+ * single source for the badge wording wherever it appears: the summary
+ * section on this page and the full standard at /how-we-build both render
+ * from it, so the short and long statements can never drift apart. It
+ * states what the badge certifies, that sign-off sits with Valida's
+ * security function, and what it does not mean.
  */
 export const HOW_WE_BUILD = {
   eyebrow: 'BUILT BY VALIDA',

@@ -22,9 +22,14 @@
  *   - No bounty is offered or implied: no programme exists, and the
  *     page says so plainly, so a report is never made in expectation
  *     of payment.
- *   - No safe-harbour or legal undertaking is stated; the page asks
- *     three things of reporters, as requests, and promises nothing in
- *     legal language Valida has not adopted.
+ *   - Safe harbour is stated, in the single form the company adopted
+ *     on 2026-12-08 (approved by Shervin Fallahdoust): a commitment not
+ *     to pursue legal action against a researcher whose testing and
+ *     reporting stay within this page's scope and its three requests.
+ *     Nothing wider is promised — no immunity, no waiver, and no cover
+ *     for activity outside the page. Before that adoption the page
+ *     stated no legal undertaking at all; the commitment is recorded
+ *     here so the copy and the decision cannot drift apart.
  *   - How reports are handled is not restated here: the published
  *     process is clause 04 of How We Build, and this page links back
  *     to it at its stable anchor (HWB-34b, HWB-35) — one canonical
@@ -111,6 +116,21 @@ export const ASK = {
     'Give us a reasonable opportunity to address a report before publishing its details.',
     'Test only against your own accounts and your own data. Do not access, copy or change anyone else’s.',
     'Keep testing from degrading the service for the people who use it.',
+  ],
+};
+
+/**
+ * The safe-harbour commitment, adopted by the company on 2026-12-08.
+ * It answers the three requests above: a researcher who tests and
+ * reports within them is not met with legal action for doing so. It
+ * promises nothing wider — no immunity, no waiver — and covers no
+ * activity outside this page's scope or requests.
+ */
+export const SAFE_HARBOUR = {
+  heading: 'Safe harbour',
+  paragraphs: [
+    'Valida will not pursue legal action against a researcher who tests or reports in line with this page — testing only against their own accounts and their own data, keeping testing from degrading the service, and giving us a reasonable opportunity to address a report before publishing its details — for the activity that stays within those requests and the scope above.',
+    'It covers good-faith testing and reporting carried out in line with this page. Activity outside the scope or the requests above is not covered by it.',
   ],
 };
 

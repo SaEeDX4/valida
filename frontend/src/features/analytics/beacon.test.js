@@ -7,8 +7,9 @@ import { clickEventForAnchor, measurementOptedOut, pageviewRouteForPathname, sen
  * What is proven here: the route resolution matches the server's allowlist
  * (the same table is asserted on the backend), the counted clicks are
  * exactly the two funnel clicks, the opt-out signals silence everything,
- * and the transport is fire-and-forget — sendBeacon preferred, keepalive
- * fetch as the fallback, failures swallowed. The component's wiring to the
+ * and the transport is fire-and-forget — a keepalive CORS fetch with no
+ * credentials (never sendBeacon: it cannot omit them), failures swallowed.
+ * The component's wiring to the
  * router is proven in AnalyticsBeacon.test.jsx.
  */
 
@@ -94,56 +95,55 @@ describe('sendMeasurementEvent', () => {
     vi.unstubAllGlobals();
   });
 
-  it('sends exactly the two allowlisted fields, as text, via sendBeacon', () => {
-    const sendBeacon = vi.fn(() => true);
-    sendMeasurementEvent({ event: 'pageview', route: '/services' }, { sendBeacon });
-    expect(sendBeacon).toHaveBeenCalledTimes(1);
-    const [url, body] = sendBeacon.mock.calls[0];
-    expect(url).toMatch(/\/api\/v1\/events$/);
-    expect(body).toBeInstanceOf(Blob);
-    expect(body.type).toContain('text/plain');
-  });
-
-  it('falls back to a keepalive fetch with no credentials when sendBeacon is absent', async () => {
+  it('sends exactly the two allowlisted fields, as text, via a keepalive CORS fetch with no credentials', () => {
     const fetchMock = vi.fn(() => Promise.resolve({}));
     vi.stubGlobal('fetch', fetchMock);
-    sendMeasurementEvent({ event: 'pageview', route: '/' }, {});
+    sendMeasurementEvent({ event: 'pageview', route: '/services' }, {});
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toMatch(/\/api\/v1\/events$/);
     expect(init.method).toBe('POST');
     expect(init.keepalive).toBe(true);
     expect(init.credentials).toBe('omit');
-    expect(JSON.parse(init.body)).toEqual({ event: 'pageview', route: '/' });
+    expect(init.mode).toBe('cors');
+    expect(init.headers['Content-Type']).toContain('text/plain');
+    expect(JSON.parse(init.body)).toEqual({ event: 'pageview', route: '/services' });
   });
 
-  it('falls back to fetch when sendBeacon declines to queue', () => {
+  it('never uses sendBeacon, even when the browser offers it — it cannot omit credentials', () => {
+    const sendBeacon = vi.fn(() => true);
     const fetchMock = vi.fn(() => Promise.resolve({}));
     vi.stubGlobal('fetch', fetchMock);
-    sendMeasurementEvent({ event: 'pageview', route: '/' }, { sendBeacon: () => false });
+    sendMeasurementEvent({ event: 'pageview', route: '/' }, { sendBeacon });
+    expect(sendBeacon).not.toHaveBeenCalled();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('sends nothing when the browser opts out', () => {
-    const sendBeacon = vi.fn(() => true);
     const fetchMock = vi.fn(() => Promise.resolve({}));
     vi.stubGlobal('fetch', fetchMock);
-    sendMeasurementEvent({ event: 'pageview', route: '/' }, { sendBeacon, doNotTrack: '1' });
-    sendMeasurementEvent({ event: 'pageview', route: '/' }, { sendBeacon, globalPrivacyControl: true });
-    expect(sendBeacon).not.toHaveBeenCalled();
+    sendMeasurementEvent({ event: 'pageview', route: '/' }, { doNotTrack: '1' });
+    sendMeasurementEvent({ event: 'pageview', route: '/' }, { globalPrivacyControl: true });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('swallows a throwing transport — measurement never breaks the page', () => {
-    const sendBeacon = vi.fn(() => {
+  it('swallows a throwing or rejecting transport — measurement never breaks the page', async () => {
+    const throwing = vi.fn(() => {
       throw new Error('blocked');
     });
-    expect(() => sendMeasurementEvent({ event: 'pageview', route: '/' }, { sendBeacon })).not.toThrow();
+    vi.stubGlobal('fetch', throwing);
+    expect(() => sendMeasurementEvent({ event: 'pageview', route: '/' }, {})).not.toThrow();
+    const rejecting = vi.fn(() => Promise.reject(new Error('offline')));
+    vi.stubGlobal('fetch', rejecting);
+    sendMeasurementEvent({ event: 'pageview', route: '/' }, {});
+    await Promise.resolve();
+    expect(rejecting).toHaveBeenCalledTimes(1);
   });
 
   it('sends nothing for an empty payload', () => {
-    const sendBeacon = vi.fn(() => true);
-    sendMeasurementEvent(null, { sendBeacon });
-    expect(sendBeacon).not.toHaveBeenCalled();
+    const fetchMock = vi.fn(() => Promise.resolve({}));
+    vi.stubGlobal('fetch', fetchMock);
+    sendMeasurementEvent(null, {});
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

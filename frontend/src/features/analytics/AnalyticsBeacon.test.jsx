@@ -10,12 +10,12 @@ import AnalyticsBeacon from './AnalyticsBeacon.jsx';
  *
  * The beacon is mounted over a small route tree of stubs (its production
  * mount is the same shape: one instance above the routes in AppRouter).
- * The transport is a stubbed sendBeacon whose Blob bodies are read back, so
+ * The transport is a stubbed fetch whose bodies are read back, so
  * what is asserted is exactly what would leave the browser — and, in the
  * opt-out and uncounted-route cases, that nothing leaves at all.
  */
 
-let sendBeacon;
+let fetchMock;
 
 function ContactStub() {
   return (
@@ -58,18 +58,16 @@ function renderAt(path, { strict = false } = {}) {
 }
 
 async function sentPayloads() {
-  return Promise.all(
-    sendBeacon.mock.calls.map(async ([, body]) => JSON.parse(await body.text())),
-  );
+  return fetchMock.mock.calls.map(([, init]) => JSON.parse(init.body));
 }
 
 beforeEach(() => {
-  sendBeacon = vi.fn(() => true);
-  Object.defineProperty(window.navigator, 'sendBeacon', { value: sendBeacon, configurable: true });
+  fetchMock = vi.fn(() => Promise.resolve({}));
+  vi.stubGlobal('fetch', fetchMock);
 });
 
 afterEach(() => {
-  delete window.navigator.sendBeacon;
+  vi.unstubAllGlobals();
   Object.defineProperty(window.navigator, 'doNotTrack', { value: undefined, configurable: true });
 });
 
@@ -96,13 +94,13 @@ describe('AnalyticsBeacon', () => {
 
   it('counts nothing on the Admin surface', async () => {
     renderAt('/admin');
-    expect(sendBeacon).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('counts the general-enquiries mailto click, and only that mailto', async () => {
     const user = userEvent.setup();
     renderAt('/contact');
-    sendBeacon.mockClear();
+    fetchMock.mockClear();
     await user.click(screen.getByRole('link', { name: 'Email Valida' }));
     await user.click(screen.getByRole('link', { name: 'Email recruitment' }));
     expect(await sentPayloads()).toEqual([{ event: 'enquiry_mailto_click', route: '/contact' }]);
@@ -111,7 +109,7 @@ describe('AnalyticsBeacon', () => {
   it('counts a click inside the outbound product anchor by its target', async () => {
     const user = userEvent.setup();
     renderAt('/contact');
-    sendBeacon.mockClear();
+    fetchMock.mockClear();
     await user.click(screen.getByText('Visit the product'));
     expect(await sentPayloads()).toEqual([{ event: 'product_outbound_click', route: 'eagergo.com' }]);
   });
@@ -119,9 +117,9 @@ describe('AnalyticsBeacon', () => {
   it('ignores clicks that are not on an anchor', async () => {
     const user = userEvent.setup();
     renderAt('/contact');
-    sendBeacon.mockClear();
+    fetchMock.mockClear();
     await user.click(screen.getByRole('button', { name: 'Not a link' }));
-    expect(sendBeacon).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('sends nothing at all when the browser sets Do Not Track', async () => {
@@ -129,6 +127,6 @@ describe('AnalyticsBeacon', () => {
     const user = userEvent.setup();
     renderAt('/contact');
     await user.click(screen.getByRole('link', { name: 'Email Valida' }));
-    expect(sendBeacon).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

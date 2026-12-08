@@ -249,6 +249,23 @@ describe('D3 — the beacon endpoint, through the real application', () => {
     expect(response.headers['cache-control']).toBe('no-store');
   });
 
+  it('grants the allowed site origin on the response — the CORS-mode beacon fetch reads its 204 from it', async () => {
+    const counter = recordingCounter();
+    const app = buildApp({ analyticsCounter: counter });
+    const response = await request(app)
+      .post('/api/v1/events')
+      .set('Origin', 'http://localhost:5173')
+      .set('Content-Type', 'text/plain')
+      .send('{"event":"pageview","route":"/"}')
+      .expect(204);
+    // The beacon's transport is a CORS-mode fetch (beacon.js): without this
+    // grant the browser would block the response and log a console error on
+    // every page view. No credentialed grant is made or needed.
+    expect(response.headers['access-control-allow-origin']).toBe('http://localhost:5173');
+    expect(response.headers['access-control-allow-credentials']).toBeUndefined();
+    expect(counter.hits).toEqual([{ event: 'pageview', route: '/' }]);
+  });
+
   it('counts an allowlisted JSON payload the same way', async () => {
     const counter = recordingCounter();
     const app = buildApp({ analyticsCounter: counter });

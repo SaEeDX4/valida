@@ -13,6 +13,8 @@ import { MISSING_JOB_SLUG, ROUTES, ensureJobs, record, run } from './c5Support.j
  *   - which documents carry a hint, and that it is that Job's public GET and nothing else;
  *   - REUSE: one network request for the Job per document load (the preload), which the page's own fetch() is
  *     handed - not a second request; the request is a CORS GET without credentials;
+ *   - that the D3 measurement beacon, the one POST a public page makes, is itself a credential-free
+ *     CORS-mode fetch and produces no console error (part 2 observes it beside the Job requests);
  *   - that nothing stale is reused afterwards (client-side navigation makes its own request);
  *   - that the page is correct when the hint is absent or ignored, and when the hinted request fails.
  * Chromium only; other engines are part of the open manual checks. A browser that does not support or does not
@@ -20,6 +22,8 @@ import { MISSING_JOB_SLUG, ROUTES, ensureJobs, record, run } from './c5Support.j
  */
 
 const JOB_API = (slug) => `${C5_BACKEND_ORIGIN}/api/v1/jobs/${slug}`;
+/** D3: the measurement beacon's endpoint — the one non-GET request a public page makes (see part 2). */
+const EVENTS_API = `${C5_BACKEND_ORIGIN}/api/v1/events`;
 const TAG = (slug) => `<link rel="preload" as="fetch" crossorigin="anonymous" href="${JOB_API(slug)}">`;
 const PRELOADS = /<link rel="preload"[^>]*>/g;
 
@@ -108,7 +112,13 @@ test('C5-22 Job API preload hint: where it is written, request reuse, no credent
         expect.soft(requests[0]?.headers?.authorization).toBeUndefined();
         expect.soft(entry.preloadWarnings, 'no "preloaded but not used" warning').toEqual([]);
         expect.soft(entry.consoleErrors).toEqual([]);
-        expect.soft(entry.otherApiRequests.filter((r) => r.method !== 'GET'), 'nothing but GETs').toEqual([]);
+        // D3: the page's own measurement beacon is the ONE non-GET a public page may make — a single
+        // POST to the events endpoint, as a CORS-mode fetch that itself sends no cookie. Anything else
+        // that is not a GET still fails here; the beacon is allowed by exact method and URL, not by kind.
+        const beaconRequests = entry.otherApiRequests.filter((r) => r.method !== 'GET');
+        expect.soft(beaconRequests.map((r) => [r.method, r.url]), 'nothing but GETs, plus the one measurement beacon POST').toEqual([['POST', EVENTS_API]]);
+        expect.soft(beaconRequests[0]?.headers?.cookie, 'the beacon sends no cookie').toBeNull();
+        expect.soft(beaconRequests[0]?.headers?.['sec-fetch-mode'], 'the beacon is a CORS-mode fetch').toBe('cors');
         expect.soft(h1.length).toBeGreaterThan(0);
       } finally {
         await o.context.close();

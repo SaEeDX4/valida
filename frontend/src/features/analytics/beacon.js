@@ -19,10 +19,18 @@ import { API_BASE_URL } from '../../config/env.js';
  *   - It respects the two standard opt-out signals a browser can send
  *     (Do Not Track and Global Privacy Control): when either is set,
  *     nothing is sent at all.
- *   - It is fire-and-forget: `sendBeacon` where the browser has it (it is
- *     the transport built to survive a page closing), a keepalive fetch
- *     otherwise, and every failure — offline, blocked, refused — is
- *     swallowed. A measurement can never delay, break or error a page.
+ *   - It is fire-and-forget: a keepalive fetch, and every failure —
+ *     offline, blocked, refused — is swallowed. A measurement can never
+ *     delay, break or error a page. The transport is fetch, deliberately
+ *     NOT `navigator.sendBeacon`: sendBeacon cannot omit credentials (it
+ *     attaches the API origin's cookies to the request), and its no-cors
+ *     mode makes Chromium enforce the API's Cross-Origin-Resource-Policy
+ *     on the response, logging a console error for every hit (both
+ *     observed in the C5 browser suite, C5-22). A CORS-mode fetch with
+ *     `credentials: 'omit'` and a CORS-safelisted text body meets both
+ *     conditions — no cookie is sent, no preflight is needed, the
+ *     response is readable, nothing is logged — and `keepalive` gives it
+ *     the same survive-page-close behaviour sendBeacon exists for.
  *
  * The one deliberate divergence from house style: this module does NOT use
  * the shared API client. That client parses response envelopes and surfaces
@@ -114,19 +122,18 @@ export function measurementOptedOut(nav = globalThis.navigator) {
 export function sendMeasurementEvent(payload, nav = globalThis.navigator) {
   try {
     if (!payload || measurementOptedOut(nav)) return;
-    const body = JSON.stringify(payload);
-    if (typeof nav?.sendBeacon === 'function') {
-      // A text body keeps the request CORS-safelisted, so no preflight has
-      // to outrun the page closing behind the click.
-      const queued = nav.sendBeacon(EVENTS_URL, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
-      if (queued) return;
-    }
+    // A text body keeps the request CORS-safelisted, so no preflight has
+    // to outrun the page closing behind the click; `mode: 'cors'` and
+    // `credentials: 'omit'` are the two properties sendBeacon cannot
+    // offer (see the header note) — the request carries no cookie and
+    // the 204 response is not blocked or logged as an error.
     void fetch(EVENTS_URL, {
       method: 'POST',
-      body,
+      body: JSON.stringify(payload),
       headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
       keepalive: true,
       credentials: 'omit',
+      mode: 'cors',
     }).catch(() => {});
   } catch {
     // Measurement must never surface an error to the page. Nothing to do.

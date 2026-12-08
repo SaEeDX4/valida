@@ -12,8 +12,8 @@ import { createAnalyticsCounter } from './analyticsCounters.js';
  *
  *   - The body is read as TEXT under a few-hundred-byte cap on this route —
  *     the largest honest payload is under a hundred bytes. The beacon sends
- *     a CORS-safelisted text body so that `navigator.sendBeacon` delivers it
- *     as a simple request, with no preflight for a page unload to outrun;
+ *     a CORS-safelisted text body so that its keepalive fetch is a simple
+ *     request, with no preflight for a page unload to outrun;
  *     the text is then parsed as JSON here, and only here. (A JSON content
  *     type is accepted too — the API's own parser will already have read
  *     it, under the global body limit, and the allowlist still decides

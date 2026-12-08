@@ -14,6 +14,7 @@ import {
   HANDLING_PROCESS_PATH,
   HERO,
   INCLUDE,
+  SAFE_HARBOUR,
   SCOPE,
   SECURITY_TXT_HREF,
 } from './DisclosurePage.content.js';
@@ -24,7 +25,9 @@ import styles from './DisclosurePage.module.css';
  * route, stated in full. The page is deliberately short and factual:
  * the address first, then scope, what a report should contain, how
  * reports are handled (by reference to the published process in How We
- * Build, never restated — HWB-34b), and what is asked of reporters.
+ * Build, never restated — HWB-34b), what is asked of reporters, and the
+ * safe-harbour commitment that answers those asks (adopted by the
+ * company on 2026-12-08).
  * The same route is served in machine-readable form at
  * /.well-known/security.txt, and the How We Build reporting slot
  * carries it in short form; the three surfaces are pinned to each
@@ -137,8 +140,22 @@ export default function DisclosurePage() {
         </Container>
       </Section>
 
+      {/* SAFE HARBOUR — the commitment that answers the asks (adopted 2026-12-08) */}
+      <Section spacing="lg" surface="secondary" aria-labelledby="disclosure-safe-harbour-heading">
+        <Container width="wide">
+          <SectionHead eyebrow="Our commitment" heading={SAFE_HARBOUR.heading} headingId="disclosure-safe-harbour-heading" />
+          <div className={styles.prose}>
+            {SAFE_HARBOUR.paragraphs.map((paragraph) => (
+              <p key={paragraph} className={`t-body ${styles.paragraph}`}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
       {/* CLOSING: everything that is not a security report goes to Contact */}
-      <Section spacing="lg" surface="secondary" aria-labelledby="disclosure-closing-heading">
+      <Section spacing="lg" aria-labelledby="disclosure-closing-heading">
         <Container width="wide">
           <SectionHead eyebrow="Other routes" heading={CLOSING.heading} headingId="disclosure-closing-heading" />
           <p className={`t-body ${styles.paragraph}`}>{CLOSING.body}</p>

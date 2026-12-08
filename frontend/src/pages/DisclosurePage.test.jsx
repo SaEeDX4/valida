@@ -100,8 +100,20 @@ describe('Disclosure — claim control (Doc 02)', () => {
     expect(ALL_DISCLOSURE_COPY).not.toMatch(/reward|compensation|we pay|payment of/i);
   });
 
-  it('states no legal undertaking — no safe harbour, no immunity, no threat', () => {
-    expect(ALL_DISCLOSURE_COPY).not.toMatch(/safe harbou?r|legal action|prosecut|immunity|liable|liability/i);
+  it('states the safe harbour the company adopted — scoped to this page, and nothing wider', () => {
+    // Before the company's 2026-12-08 adoption this test pinned the
+    // opposite (no legal undertaking anywhere in the copy). The page
+    // now states the one adopted commitment, and the pin moves with it:
+    // the commitment must be present, tied to the page's own requests,
+    // and expressly bounded by them.
+    const harbour = DISCLOSURE.SAFE_HARBOUR.paragraphs.join(' ');
+    expect(harbour).toMatch(/will not pursue legal action/i);
+    expect(harbour).toMatch(/their own accounts and their own data/i);
+    expect(harbour).toMatch(/reasonable opportunity to address a report before publishing/i);
+    expect(harbour).toMatch(/not covered by it/i);
+    // Nothing wider is promised anywhere on the page: no immunity, no
+    // waiver, no liability language in either direction.
+    expect(ALL_DISCLOSURE_COPY).not.toMatch(/immunity|waiv|liable|liability/i);
   });
 
   it('keeps the scope exact: this website and badged products, nothing else invited', () => {
@@ -143,6 +155,17 @@ describe('Disclosure — rendering', () => {
     );
     const process = screen.getByRole('link', { name: DISCLOSURE.HANDLING.processLinkLabel });
     expect(process.getAttribute('href')).toBe(DISCLOSURE.HANDLING_PROCESS_PATH);
+  });
+
+  it('states the safe harbour in full, as its own section after the asks', async () => {
+    renderAt('/disclosure');
+    await screen.findByRole('heading', { level: 1 });
+    expect(
+      screen.getByRole('heading', { level: 2, name: DISCLOSURE.SAFE_HARBOUR.heading }),
+    ).toBeTruthy();
+    DISCLOSURE.SAFE_HARBOUR.paragraphs.forEach((paragraph) =>
+      expect(screen.getByText(paragraph)).toBeTruthy(),
+    );
   });
 
   it('routes everything that is not a security report to Contact', async () => {

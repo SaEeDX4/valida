@@ -3,7 +3,8 @@
 # read access to the repository contents only.
 #
 # Not a deployment: no job here deploys or holds a host credential (the
-# host's auto-deploy stays Off; deployment is a separate, owner-authorised act).
+# host's own auto-deploy publishes merges that pass this gate — company
+# decision of 2026-12-08; no job here deploys anything itself).
 # Actions are pinned to full commit SHAs (the tag is a comment).
 name: ci
 

@@ -137,8 +137,11 @@ describe('How We Build — content integrity', () => {
   it('keeps the honest limits in the open (research L1-L4)', () => {
     const items = HWB.LIMITS.items.join('\n');
     expect(items).toMatch(/no third-party security certification/i);
-    expect(items).toMatch(/error monitoring is not enabled/i);
-    expect(items).toMatch(/Deployment is not automatic/i);
+    expect(items).toMatch(/error monitoring covers the two server services/i);
+    expect(items).toMatch(/no request data and no personal information/i);
+    expect(items).not.toMatch(/error monitoring is not enabled/i);
+    expect(items).toMatch(/Deployment is automatic, and only behind the gate/i);
+    expect(items).not.toMatch(/Deployment is not automatic/i);
     expect(items).toMatch(/DMARC on cybervalida\.online is in monitoring mode/i);
   });
 

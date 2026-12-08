@@ -23,8 +23,10 @@
  *     not named; the exception mechanism is described, the package is a
  *     disclosure decision for the security function, not a copy decision.
  *   - The limits section keeps the honest items in the open: no
- *     third-party certification, production error monitoring not
- *     enabled, deployment manual against a checklist, email
+ *     third-party certification, production error monitoring enabled
+ *     on the two server services only (the browser bundle is not
+ *     monitored), deployment automatic behind the full CI gate with
+ *     the manual checklist retained as the fallback, email
  *     authentication still being tightened in stages.
  *   - One email address is published: the disclosure address, in the
  *     reporting slot only. The slot originally carried an interim
@@ -322,8 +324,8 @@ export const LIMITS = {
   yetIntro: 'A standard that hides its gaps is marketing. These are ours, as of December 2026:',
   items: [
     'We hold no third-party security certification, and no external firm has audited these products. The review described on this page was Valida’s own.',
-    'Production error monitoring is not enabled: the integration is built, but its production key is unset, so it is off. Enabling it is a recorded company decision.',
-    'Deployment is not automatic. Releases are deployed by hand against the written deploy-and-verify checklist described on this page — the control added after the December 2026 finding.',
+    'Production error monitoring covers the two server services — the API and this site’s document server — and no more: every event is rebuilt from a strict allowlist, carrying no request data and no personal information, and the code that runs in a visitor’s browser is deliberately not monitored.',
+    'Deployment is automatic, and only behind the gate: a merge deploys itself once the full CI suite is green, and nothing deploys any other way. The written deploy-and-verify checklist described on this page — the control added after the December 2026 finding — remains the fallback if the automatic path is unavailable.',
     'Email authentication is still being tightened, in stages. DMARC on cybervalida.online is in monitoring mode, and the hardening of cybervalida.com is a staged proposal, not a completed state.',
   ],
 };
@@ -375,6 +377,11 @@ export const COLOPHON = {
       version: '1.0',
       date: 'December 2026',
       note: 'Clause 04’s reporting route went live: reports now go to security@cybervalida.com, and the disclosure page and security.txt are published.',
+    },
+    {
+      version: '1.0',
+      date: 'December 2026',
+      note: 'Clause 06 brought up to date under two company decisions: production error monitoring is enabled on the two server services, and deployment is automatic behind the full CI gate.',
     },
   ],
   maintenance:

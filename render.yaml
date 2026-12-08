@@ -6,10 +6,12 @@
 # against a read-only dashboard capture of 2026-12-06 and the repository's
 # own evidence. It describes production AS IT IS, not as it might be wished:
 #
-#   - Auto-deploy is OFF on all three services, deliberately (see
-#     .github/workflows/ci.yml: "the host's auto-deploy stays Off; deployment
-#     is a separate, owner-authorised act"). Enabling it is a separate,
-#     company-visible decision — do not flip it here casually.
+#   - Auto-deploy is ON on all three services, since the company decision
+#     of 2026-12-08. It was OFF before that, deliberately (deployment was a
+#     separate, owner-authorised act); the decision turned it on with the
+#     merge gate unchanged — a merge deploys only once the full CI suite
+#     is green. Turning it back off is likewise a company-visible decision
+#     — do not flip it here casually.
 #   - Environment variables are declared by NAME ONLY, every one with
 #     `sync: false`: no value, secret or otherwise, is ever written to this
 #     file. Values live only in the Render dashboard.
@@ -41,7 +43,7 @@ services:
     rootDir: frontend
     buildCommand: npm ci --include=dev && npm run build
     startCommand: node server/serve.mjs --host 0.0.0.0 --port $PORT
-    autoDeploy: false
+    autoDeploy: true
     envVars:
       # Runtime (read by frontend/server/serve.mjs and the backend config
       # modules it reuses). Build-time VITE_* variables follow below.
@@ -56,6 +58,12 @@ services:
       - key: TRUST_PROXY
         sync: false
       - key: INTERNAL_SERVICE_KEY
+        sync: false
+      # Error monitoring (Sentry): the document server's integration is
+      # built and activates on this variable alone. Declared and set since
+      # the company decision of 2026-12-08; before that it was deliberately
+      # absent, and monitoring was off.
+      - key: SENTRY_DSN
         sync: false
       # Build time only (compiled into the bundle by vite build; the values
       # are public by construction — see frontend/.env.example).
@@ -81,7 +89,7 @@ services:
     rootDir: backend
     buildCommand: npm ci --omit=dev
     startCommand: node src/server.js
-    autoDeploy: false
+    autoDeploy: true
     envVars:
       - key: NODE_ENV
         sync: false
@@ -158,6 +166,12 @@ services:
         sync: false
       - key: SUPPRESSION_OPERATOR_IDS
         sync: false
+      # Error monitoring (Sentry): the API's integration is built and
+      # activates on this variable alone. Declared and set since the
+      # company decision of 2026-12-08; before that it was deliberately
+      # absent, and monitoring was off.
+      - key: SENTRY_DSN
+        sync: false
 
   # The résumé scanner: a Docker cron job. One run refreshes the ClamAV
   # signatures, starts clamd on loopback and scans one bounded batch of held
@@ -175,7 +189,7 @@ services:
     schedule: "0 6 * * *"
     dockerfilePath: ./ops/scanner/Dockerfile
     dockerContext: .
-    autoDeploy: false
+    autoDeploy: true
     envVars:
       # A database user with the valida_resume_scanner role ONLY
       # (backend/scripts/resume-scan.mjs). The optional SCANNER_* tuning

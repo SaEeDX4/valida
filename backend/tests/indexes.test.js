@@ -14,8 +14,8 @@ const find = (collection, key) =>
   );
 
 describe('required index set', () => {
-  it('declares exactly the twenty required indexes (B2-B5 six; B7 suppression register six, rev 8.3; F-02 rate-limit window TTL one)', () => {
-    expect(REQUIRED_INDEXES).toHaveLength(20);
+  it('declares exactly the twenty-two required indexes (B2-B5 six; B7 suppression register six, rev 8.3; F-02 rate-limit window TTL one; D3 analytics counters two)', () => {
+    expect(REQUIRED_INDEXES).toHaveLength(22);
   });
 
   it.each([
@@ -51,9 +51,13 @@ describe('required index set', () => {
     // E1: Admin session documents are infrastructure state with a TTL (Doc 11 section 98).
     // F-02: rate-limit counters are likewise infrastructure state — a window's
     // counter is meaningless once the window has ended.
+    // D3: the analytics counters are anonymous daily aggregates with a stated
+    // 25-month retention — again infrastructure state, not a business record,
+    // so the section-127 prohibition is not engaged.
     expect(ttl.map((index) => `${index.collection}.${index.name}`)).toEqual([
       'admin_sessions.admin_session_expires_ttl',
       'rate_limit_counters.rate_limit_window_ttl',
+      'analytics_counters.analytics_counter_expiry_ttl',
     ]);
   });
 
@@ -67,6 +71,7 @@ describe('required index set', () => {
     const reasonPattern = (index) => {
       if (index.collection === 'recipient_suppressions') return /Suppression design §3\.1/;
       if (index.collection === 'rate_limit_counters') return /F-02 remediation/;
+      if (index.collection === 'analytics_counters') return /D3/;
       return /Doc 1[01] section/;
     };
     REQUIRED_INDEXES.forEach((index) => expect(index.reason).toMatch(reasonPattern(index)));
@@ -137,6 +142,10 @@ describe('diff classification', () => {
       { name: 'principal', key: { 'session.principalId': 1 } },
     ],
     rate_limit_counters: [{ name: 'window_ttl', key: { expiresAt: 1 }, expireAfterSeconds: 0 }],
+    analytics_counters: [
+      { name: 'counter_ttl', key: { expiresAt: 1 }, expireAfterSeconds: 0 },
+      { name: 'day_event', key: { day: -1, event: 1 } },
+    ],
     recipient_suppressions: [
       { name: 'lookup', key: { 'lookup.keyId': 1, 'lookup.digest': 1, scope: 1 }, unique: true },
       { name: 'listing', key: { state: 1, updatedAt: -1 } },

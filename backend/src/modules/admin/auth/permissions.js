@@ -19,6 +19,9 @@ export const PERMISSIONS = Object.freeze([
   'applications:resume:read',
   'applications:communication',
   'audit:read',
+  // D3: the website counters' read path — an owner-level read like audit:read,
+  // so it is in the full set (ADMIN_OWNER) and not in RECRUITMENT below.
+  'analytics:read',
   'admins:read',
   'admins:create',
   'admins:update',

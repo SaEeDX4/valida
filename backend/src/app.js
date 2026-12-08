@@ -16,6 +16,8 @@ import { siteAccessGate } from './middleware/siteAccess.js';
 import { PUBLIC_SITE_ACCESS } from './config/siteAccess.js';
 import { stampRelease } from './config/releaseIdentity.js';
 import { healthRouter } from './modules/health/health.routes.js';
+import { analyticsRouter } from './modules/analytics/analytics.routes.js';
+import { createAnalyticsCounter } from './modules/analytics/analyticsCounters.js';
 import { Readiness } from './modules/health/readiness.js';
 import { jobsRouter } from './modules/jobs/job.routes.js';
 import { createJobRepository } from './modules/jobs/job.repository.js';
@@ -149,6 +151,14 @@ export function createApp({
    * limiter keeps express-rate-limit's per-process in-memory default.
    */
   rateLimitStoreFactory = null,
+  /**
+   * D3 — the website measurement counter (modules/analytics). Production
+   * uses the real counter over the process-wide Mongoose connection;
+   * offline tests may pass a stand-in to observe what the beacon endpoint
+   * counted. Persistence and atomicity are proven only by the real-database
+   * suite.
+   */
+  analyticsCounter = null,
   suppressionGate = createSuppressionGate({
     register: createSuppressionRegister({ timeoutMs: config?.suppression?.lookupTimeoutMs ?? 2_000, writeTimeoutMs: config?.databaseQueryTimeoutMs }),
     keyring: keyringFromConfig(config?.suppression),
@@ -310,6 +320,15 @@ export function createApp({
       rateLimit: { ...applicationRateLimitConfig, store: rateLimitStoreFactory?.('apply', applicationRateLimitConfig) },
     }),
   );
+
+  /*
+   * D3 — the measurement beacon endpoint (modules/analytics). Aggregate-at-
+   * write daily counters only: the endpoint reads nothing about the sender,
+   * stores no raw event, and answers 204 whether or not a payload was
+   * countable. It inherits the general rate limit above, like every public
+   * route; its read path lives on the Admin surface, not here.
+   */
+  api.use('/events', analyticsRouter({ counter: analyticsCounter ?? createAnalyticsCounter({ logger, clock }) }));
 
   if (adminEnabled) {
     const surface = createAdminSurface({ adminAuth: config.adminAuth, clock, logger, notificationService, resumeStorage, sessionStore: adminSessionStore, rateLimitStoreFactory });

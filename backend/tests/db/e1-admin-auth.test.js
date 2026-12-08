@@ -407,13 +407,19 @@ describe('authorization by role (§146-159, §229-230, §272-276)', () => {
     expect((await Admin.findById(recruiter.admin._id).lean()).roles).toEqual(['RECRUITMENT_ADMIN']);
     const session = await recruiter.client.get('/api/v1/auth/session').expect(200);
     expect(session.body.data.permissions).not.toContain('audit:read');
+    // D3: analytics:read is an owner-level read like audit:read — a
+    // recruitment Admin does not hold it.
+    expect(session.body.data.permissions).not.toContain('analytics:read');
     expect(session.body.data.permissions).not.toContain('admins:create');
   });
 
   it('gives ADMIN_OWNER every documented permission and nothing else (§151, §273)', async () => {
     const owner = await readyAdmin({ ...env, email: 'qa-owner@example.invalid' });
     const session = await owner.client.get('/api/v1/auth/session').expect(200);
-    expect(session.body.data.permissions).toHaveLength(17);
+    // 18 since D3 added the documented analytics:read permission (the
+    // website counters' read path) to the owner set.
+    expect(session.body.data.permissions).toHaveLength(18);
+    expect(session.body.data.permissions).toContain('analytics:read');
     await owner.client.get('/api/v1/admin/audit').expect(200);
   });
 

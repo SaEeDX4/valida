@@ -71,9 +71,18 @@ describe('Privacy Notice', () => {
     [
       /\bPIPEDA\b/, /\bcompliant\b/i, /\bcompliance with\b/i,
       /\bAWS\b/, /\bGoogle Analytics\b/, /\bCloudflare\b/, /\bapartment\b/i,
-      /\bdata protection officer\b/i, /\bDPO\b/, /\bcookie/i, /\blawful basis\b/i,
+      /\bdata protection officer\b/i, /\bDPO\b/, /\blawful basis\b/i,
       /\b\d+\s*(days|months|years)\b/i, /\bdata residency\b/i, /\bsubprocessor/i,
     ].forEach((pattern) => expect(text).not.toMatch(pattern));
+    // D3 — the word "cookies" is no longer banned outright: the measurement
+    // sentence the D3 design adds to this notice states factually that the
+    // site's counting uses none, and that sentence is pinned as the page's
+    // ONLY mention of the word — the ban's purpose (no cookie practice to
+    // disclose, no tracker named) is preserved by the pin, not weakened.
+    expect(text).toContain(
+      'To understand how this website is used, Valida keeps aggregate counts of its page views and clicks; this counting uses no cookies and records nothing that identifies a visitor.',
+    );
+    expect(text.match(/cookies?/gi)).toEqual(['cookies']);
     expect([...new Set(text.match(/[\w.+-]+@[\w-]+\.com/g))]).toEqual(['careers@cybervalida.com']);
     for (const wanted of ['Render', 'MongoDB Atlas', 'Titan', 'Article 6(1)(b)', 'VDAI', 'deleted manually', 'the contracting company and the mailbox storage location are not yet confirmed']) expect(text).toContain(wanted);
     expect(text).not.toContain('Newfold');

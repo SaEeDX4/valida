@@ -92,6 +92,8 @@ export function buildApp(options = {}) {
     clock: options.clock,
     // C6-T6: undefined keeps createApp's default (no monitoring).
     errorMonitor: options.errorMonitor,
+    // D3: undefined keeps createApp's production counter.
+    analyticsCounter: options.analyticsCounter,
   });
 }
 

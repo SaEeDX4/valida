@@ -1,0 +1,1135 @@
+{
+  "repository_version": "2.20 STAGE9 PAGINATION CORRECTION",
+  "prepared_date": "2026-12-02",
+  "source_checkpoint": "2.19 STAGE8",
+  "current_manual": "04_APPROVED/BRAND_MANUAL/VALIDA_Brand_Application_Manual_v2.0_FINAL_DIGITAL_INTEGRATED.pdf",
+  "pagination": "One NNN / 144 counter per page, all 144 pages verified",
+  "change_scope": "Page-counter text only",
+  "unchanged": [
+    "fonts",
+    "logos",
+    "palette",
+    "images",
+    "brand rules",
+    "page layouts"
+  ],
+  "historical_manifest": "07_GOVERNANCE/STAGE8_RELEASE_MANIFEST_v2.19.json (preserved unchanged)",
+  "qa_report": "07_GOVERNANCE/QA_STAGE9/VALIDA_v2.20_Stage9_Pagination_Correction_Report.pdf",
+  "files": [
+    {
+      "path": "01_MASTERS/LOGO/ORIGINAL_RASTER/VALIDA_Logo_Black_BlueV_No_CyberSecurity_2x.png",
+      "size_bytes": 224620,
+      "sha256": "69649a140b85bfe9a9cf4ae31cdcc6b0a40083e991648472af938c4e1c900a56"
+    },
+    {
+      "path": "01_MASTERS/LOGO/ORIGINAL_RASTER/VALIDA_Logo_White_BlueV_No_CyberSecurity_2x.png",
+      "size_bytes": 184753,
+      "sha256": "856ac03d4ad6a0ce134b32cc87d2639795222dd179de679b26f0e28abd53434b"
+    },
+    {
+      "path": "01_MASTERS/LOGO/PDF/VALIDA_Logo_Black_BlueV_Vector.pdf",
+      "size_bytes": 35452,
+      "sha256": "908d50029c17500b9cb99594489030d3d04b3162d2bc9da47cd1d78103522b32"
+    },
+    {
+      "path": "01_MASTERS/LOGO/PDF/VALIDA_Logo_White_BlueV_Vector.pdf",
+      "size_bytes": 35437,
+      "sha256": "ae0dd64ac42ef6ae9dd9da7aa3399f66d3cfa35fc2966de624cbc07ff71c75b3"
+    },
+    {
+      "path": "01_MASTERS/LOGO/SVG/VALIDA_Logo_Black_BlueV_Vector.svg",
+      "size_bytes": 23303,
+      "sha256": "2820c19e639a2f648cdf1f8b5c6735f3723c9b548456bc715399ebed7862d59e"
+    },
+    {
+      "path": "01_MASTERS/LOGO/SVG/VALIDA_Logo_White_BlueV_Vector.svg",
+      "size_bytes": 23303,
+      "sha256": "603ad5189bb9b7d812b855d8a2a0facc68f3e25ed38e01f96848b3f2aceae07f"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-Bold.otf",
+      "size_bytes": 104048,
+      "sha256": "4af7f15c382c2a68ce3bf9bac6f85f99bbbe5b3612a1e689ab3121d065bd3437"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-BoldItalic.otf",
+      "size_bytes": 110620,
+      "sha256": "66f24bef31882b193bfb95548fe74efa1137d41fb385567c097b329f8566fb93"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-ExtraLight.ttf",
+      "size_bytes": 179500,
+      "sha256": "8aab6fb018b1b84a7670437c05869cd27d7c6c35f6416a6907c4b8cc536873de"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-ExtraLightItalic.otf",
+      "size_bytes": 111188,
+      "sha256": "da833b58c40d0fe6094560f76702ec0c85b829ae5504721755071ae9aa2b7e4e"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-Italic.otf",
+      "size_bytes": 109708,
+      "sha256": "d39c625776b5cd30a907e8d73f6b7fda7f8c42fc5f4f809fa336a3a82475930d"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-Light.otf",
+      "size_bytes": 104336,
+      "sha256": "25f4108bff113aaba7ccccb15178606e0203f060f89ff40641837e938869b740"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-LightItalic.otf",
+      "size_bytes": 111284,
+      "sha256": "ae2b9398a9dd343d47dec6507a20329a49ce5db0a614df022b77aa2fac8d790e"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-Medium.otf",
+      "size_bytes": 105964,
+      "sha256": "b03999612f1852026fb447f4ae8afac08d39299f66c5214688b1ddac0589aef9"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-MediumItalic.otf",
+      "size_bytes": 112452,
+      "sha256": "c39be1700e4a499b2f6c0ef905ca29246c047a725ab10efc20c404051c925a8c"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-Regular.otf",
+      "size_bytes": 102728,
+      "sha256": "526b26fd8b899480f47807a0702e20926cd322ea5463ad0ac1abb53dbf37ecc9"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-SemiBold.otf",
+      "size_bytes": 106020,
+      "sha256": "c69e8bd348db645ffd3f628402fd6a533cb90a29f33d270a2a100ea2aad8460a"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-SemiBoldItalic.otf",
+      "size_bytes": 113264,
+      "sha256": "a554e687f220a0cff50e09c496982239aaa234a89a84e275c3c7e3250d396d9e"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-Text.otf",
+      "size_bytes": 104476,
+      "sha256": "57f8a2abe58062274b7503874a5ee639649af8624ee0c477fbcb9c8692a4bca7"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-TextItalic.otf",
+      "size_bytes": 112408,
+      "sha256": "6fba78c9ee40786a1dd2fa8d3651b17ce001dd6c55a5e82d5e616d1aa3d61206"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-Thin.otf",
+      "size_bytes": 99856,
+      "sha256": "fc20d7c7bab2f6bfb5c2422210ccc0ab2ef9f6127e112bb8de32acc35d05a2b7"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/IBMPlexSans-ThinItalic.otf",
+      "size_bytes": 105708,
+      "sha256": "01c5774b93a0bd4500296bec42f5c0a551302bf0891b1898d6b69562d6a283e7"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/OFL.txt",
+      "size_bytes": 4456,
+      "sha256": "0fc74640fdcd67c036e1fced58d7e4478897a333cd92b981115a3e324337577f"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-Bold.ttf",
+      "size_bytes": 108984,
+      "sha256": "e6af95b6409dad52ec580828c8e3d37bc306b66a0bc4fba01440fbec8beb2adf"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-BoldItalic.ttf",
+      "size_bytes": 113776,
+      "sha256": "0a646dafbb1af97b57687f38bc10e70ae03bce010da6afd82b2e610b5c650e69"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-ExtraLight.ttf",
+      "size_bytes": 110788,
+      "sha256": "0e63b1cb9c1e9ebb967c13f262518f63a2bae97b5dd9153a0440754777173bf6"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-ExtraLightItalic.ttf",
+      "size_bytes": 115128,
+      "sha256": "724185177d422e3b0ecdda90674ee53741f2953a5b3619cba31baa06018dbeab"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-Italic.ttf",
+      "size_bytes": 113872,
+      "sha256": "bb0b4ce621125ac2cbf7161be0fbd4ca3761ce7c15955a5e4b3e54a5b444794e"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-Light.ttf",
+      "size_bytes": 108832,
+      "sha256": "c6509bbbcd6aca9684058ed88d74a6ba1eacc6440be280ed4956e446c26d5659"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-LightItalic.ttf",
+      "size_bytes": 113760,
+      "sha256": "a4d5eed8816801b89719191e80187eb6085b0ff2f256a9ad60a27016b035f370"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-Medium.ttf",
+      "size_bytes": 107872,
+      "sha256": "a7628e091ebd1119123aadbe7a6dbe225798e6ec1b6b1563c7803b97d3ea5616"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-MediumItalic.ttf",
+      "size_bytes": 112448,
+      "sha256": "3e44dabcb0f103b389c352ffe73766bbc109b66a6e78e352988a1ea61ec23499"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-Regular.ttf",
+      "size_bytes": 108020,
+      "sha256": "12c2caf9d81aee9c1f341a2997cb813a0fbd0322732960a1a75f53fdd28004e2"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-SemiBold.ttf",
+      "size_bytes": 108188,
+      "sha256": "1dcc453119e91de5a16441fb5af415b6349bbd4ccb0f4b9239e739686e077c17"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-SemiBoldItalic.ttf",
+      "size_bytes": 112836,
+      "sha256": "ba5c0c9df1f87272b8fdf0c2f415e75b0a076f672e78b281a16b9912535d77d4"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-Thin.ttf",
+      "size_bytes": 111792,
+      "sha256": "61b1f42ab049556327edf7092f834f29c4639435a01b13458aef48025ea6e86e"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/IBMPlexSansCondensed-ThinItalic.ttf",
+      "size_bytes": 116032,
+      "sha256": "fa9e8cd998a4c15a4b1844de65b5c6f93c12e9387059198ce825755db3b46b98"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/OFL.txt",
+      "size_bytes": 4456,
+      "sha256": "0fc74640fdcd67c036e1fced58d7e4478897a333cd92b981115a3e324337577f"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/README_VALIDA.txt",
+      "size_bytes": 994,
+      "sha256": "bc52028b1e46104cce100ddc7aa8d1358c659057c94afa338b9f7dd34fa54b0b"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Bold.woff",
+      "size_bytes": 58760,
+      "sha256": "c409d8963a13385214583cc2dd9c8a3a5afb6c4f45956cbe9eafc53f6eff46fa"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Bold.woff2",
+      "size_bytes": 40896,
+      "sha256": "880312413e0ad2496df32a9fdbe580522ca56cb276b6d8f609745729f4efc869"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-BoldItalic.woff",
+      "size_bytes": 64500,
+      "sha256": "951e946d8aa28280ef2281b616149e14230a002c636532e67edc5bb704aaf274"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-BoldItalic.woff2",
+      "size_bytes": 44620,
+      "sha256": "e7786483636f9c6a2429f0229ea0765d5a228f80395ff04a5474927a7e107e77"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-ExtraLight.woff",
+      "size_bytes": 83472,
+      "sha256": "06dd44014a980b265043dd0be0eaa09f3ebbf60c9eb0c1377f5d565c5fda0559"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-ExtraLight.woff2",
+      "size_bytes": 60332,
+      "sha256": "e36317ff95181ac9dda54e256ecfcbd3951272483a1ac90dc8a970b902e1e937"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-ExtraLightItalic.woff",
+      "size_bytes": 68284,
+      "sha256": "7b2e7b0e2ff2bd2f502677955eab30e86c6f4c53d651ecfe286e8981c7bb5956"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-ExtraLightItalic.woff2",
+      "size_bytes": 47556,
+      "sha256": "94c1e79e7e5921464a70eb32fff31d174ded1a14fdbff53af00f80844891ea60"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Italic.woff",
+      "size_bytes": 65380,
+      "sha256": "1ffe0ddc2caa38f3ac413d7f04f38304cb9ae0da1ca091f8d9dac39a725e2a5a"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Italic.woff2",
+      "size_bytes": 45248,
+      "sha256": "c4f2a7526e9971ff196390ab9a6fbb829cd6e4096e0eecb1dd3962bc271b87b2"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Light.woff",
+      "size_bytes": 61896,
+      "sha256": "872bccd95491efaec82e2f70297b261eb6ed8b95da434db255b7419d188c4358"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Light.woff2",
+      "size_bytes": 43388,
+      "sha256": "4637398bafdb02bf34f65ed5c85e77b5d6b60e3dce05c6d789955d4d8fa87f69"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-LightItalic.woff",
+      "size_bytes": 68164,
+      "sha256": "0cbbe8edddb7dc3ee34e0f02dc0ede9c8f04fa035ef9c6a22dee08c1488826ad"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-LightItalic.woff2",
+      "size_bytes": 47676,
+      "sha256": "de0486fdcdbc18552f337472fa7aaf40e8fc21b5ef3e1e1d7b4a109d3df5cc37"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Medium.woff",
+      "size_bytes": 62212,
+      "sha256": "50aff7ccd8636ace2a74d4267bc05db5a6a2294f1efea0b384393d69239a37c3"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Medium.woff2",
+      "size_bytes": 43820,
+      "sha256": "dcb8e3d4b7a7e13989ef45d324aff6d8837c0bcab2d4324cc972465a4370fbb8"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-MediumItalic.woff",
+      "size_bytes": 68524,
+      "sha256": "3f85c2a19650f4a13a92a6dcff785de4892bb92d904cc2c952b93f3388dd294d"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-MediumItalic.woff2",
+      "size_bytes": 47988,
+      "sha256": "e75b00943ffdf49ce805aab9d47170abbbcee92f5a9ff0ee2df58a906c1692f4"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-SemiBold.woff",
+      "size_bytes": 62888,
+      "sha256": "476d3a8a750e93ddc1a576eaf672a2d2a27b39782bb10f5d0b21879d0a5b0fb5"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-SemiBold.woff2",
+      "size_bytes": 43812,
+      "sha256": "6b675a8439427ed6c1e71ca3ed616c17467a00b303bbd57f9a7a95eb68fafa94"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-SemiBoldItalic.woff",
+      "size_bytes": 69140,
+      "sha256": "fa4994741349b9b0476be573c79609aa5747318bbd5af4ae0a6fc0b8cbfca996"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-SemiBoldItalic.woff2",
+      "size_bytes": 48240,
+      "sha256": "38c8e0fb8ba223d600d7a2c04d1e1abc6047c8e6ed5eb7bdfa3c597296ef6c11"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Text.woff",
+      "size_bytes": 62348,
+      "sha256": "24d26a897648e2e4675f412c8891497566f5cecf69d77bf9ca31a8d491e96cf8"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Text.woff2",
+      "size_bytes": 43640,
+      "sha256": "9388d6742bdb7270bd4af5fbb9effd20cfda4b020965495d83d537a76271f015"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-TextItalic.woff",
+      "size_bytes": 68396,
+      "sha256": "07d6d6306cd9d72bc27381e611c230add806283345cf8328054caaa1438dd48e"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-TextItalic.woff2",
+      "size_bytes": 47680,
+      "sha256": "103ee514c38a02cf6d22975b229d36182e894be707ff35af5097a112525cb448"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Thin.woff",
+      "size_bytes": 56420,
+      "sha256": "35b7e03c108a58d82b1bc1a04d893f1c0bd856ad9d7320efbcfdd1b7c5621b6f"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-Thin.woff2",
+      "size_bytes": 39348,
+      "sha256": "18d89be7351efe8d66db50f19e2ac6debdb7d9ef9ead54eadcc6d8b513ec8049"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-ThinItalic.woff",
+      "size_bytes": 63192,
+      "sha256": "d5c1b1e58bef1161450f5391f266874e561839c567f3eb5f3dae9a65354a02d9"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans-ThinItalic.woff2",
+      "size_bytes": 43380,
+      "sha256": "e27d07a5bf089806b7bd0ef6b71b8441826ec7887537c8fd93822a9ff76713ec"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans.woff",
+      "size_bytes": 59772,
+      "sha256": "4ec6200696d2340903f722833b5827ebe27ab4787cf2a9b5eb31f998339639d6"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/IBMPlexSans.woff2",
+      "size_bytes": 41676,
+      "sha256": "8de9c59bcaccf712f61ee446fa5473eba517ed7f9c566bd87066bfac1fdc1cb5"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/demo.html",
+      "size_bytes": 34761,
+      "sha256": "1bf2e9f45bbaa84e38b9334882373f5264bd0b9ee58132fe02b4ade322e0e7ab"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/stylesheet.css",
+      "size_bytes": 3808,
+      "sha256": "680c64439c6eec57d6f838048f8f0d5d677ccadf6576f66194668bebf6ed67a3"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Bold.woff",
+      "size_bytes": 50840,
+      "sha256": "e33cae097a9bf9e0e273265e79b9b5b50307b5c0a433f9ce8fe13d4647401ff8"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Bold.woff2",
+      "size_bytes": 37160,
+      "sha256": "f9cde5658b0990a33efdfda87a25a298529dd199c1177ff2b01fa7fdf5af64ed"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-BoldItalic.woff",
+      "size_bytes": 53784,
+      "sha256": "96476ffa9afe0a41b4c1024bb94d7135863bf22d3fa0d13d2d1e4deffdce7913"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-BoldItalic.woff2",
+      "size_bytes": 39268,
+      "sha256": "ec33af00529ee34d19e4a3abc2c7ffcf641b2fc4e045837707d597c9ca7c08a8"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-ExtraLight.woff",
+      "size_bytes": 52712,
+      "sha256": "6122e3706b3aab230289750c2562efc5c2d047fdcb548cbc049fa3a2a95c4020"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-ExtraLight.woff2",
+      "size_bytes": 38384,
+      "sha256": "3eb6dfdd9425dacb77874337f7091992293cb393c50ae3e7d8f7d45c745dc8f7"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-ExtraLightItalic.woff",
+      "size_bytes": 56168,
+      "sha256": "0354a5d6ff8d4ea67c71bcd7b48838a59685ebf187b34b61c3995f57c495040e"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-ExtraLightItalic.woff2",
+      "size_bytes": 40412,
+      "sha256": "74f9e2e1664f7ff76295b761672db394a034ce8ac6d2e8942c06016305b84df8"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Italic.woff",
+      "size_bytes": 54432,
+      "sha256": "1dc4ff00fe2357b6ec533b27b7852513e54151cad4adaa4d55cd54222da7af84"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Italic.woff2",
+      "size_bytes": 39504,
+      "sha256": "531cd0dba4fdbe7d8988a33240ed1d464cbef5fa69368444b609eba62c036a1c"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Light.woff",
+      "size_bytes": 51884,
+      "sha256": "787e9ab32650303a7de6e0a997d5d9476d909282166d56b3369648affdbe8184"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Light.woff2",
+      "size_bytes": 37672,
+      "sha256": "d41ee1fa22b18230b13dcf7ef5f5a5103ecedcd4f1e2dc262f1b5f78bc35fc6d"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-LightItalic.woff",
+      "size_bytes": 55212,
+      "sha256": "c4cc0834459b07ee9a7a4a2cdbe23f22ce8d9ccabdb870b0403a8deaf44ba9cd"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-LightItalic.woff2",
+      "size_bytes": 39968,
+      "sha256": "dbaac9682318a6bf3bd343bfb62c5c83b58ffbfae9e320f263e003ecb3735049"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Medium.woff",
+      "size_bytes": 51692,
+      "sha256": "4137d4b75c77a4ea3a895449197aa29a9a7a89f7bf4118e6f5620ae0b4691419"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Medium.woff2",
+      "size_bytes": 37668,
+      "sha256": "8cc350efe5ebb81a8e81a063b2ba03b63905db59ed59b5bb0b291ba05ebb1b06"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-MediumItalic.woff",
+      "size_bytes": 55736,
+      "sha256": "727c4c1805d1c71f0f2bb9b80defe1a8b5a92dd5c201a9c4b90f382987916bfe"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-MediumItalic.woff2",
+      "size_bytes": 40504,
+      "sha256": "04a4f53b25ecf5636b9feab7896af1bf441eb176a0b7e029a5cb4f072b0f8de7"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Regular.woff",
+      "size_bytes": 50908,
+      "sha256": "3908a7ea80fcb617a041aed312985127ad4f322aa040df3e30c67b9e6254f905"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Regular.woff2",
+      "size_bytes": 37008,
+      "sha256": "10e6aae601751003fa3074bcdfe542cdef219de485b9a7b171358ad901a7996e"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-SemiBold.woff",
+      "size_bytes": 51820,
+      "sha256": "625f4c80943fb419737b6525c3c3889def03db31bea124989c7b746b1fe55b60"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-SemiBold.woff2",
+      "size_bytes": 37792,
+      "sha256": "1729ecb30449319ff41e20c6034422a58b6a391cad9dcec6fc87f8963e164821"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-SemiBoldItalic.woff",
+      "size_bytes": 55496,
+      "sha256": "6cf2063e2e37b37235e3e8f2ac163e60e656af36854fa15cf5bc195cb9a46cca"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-SemiBoldItalic.woff2",
+      "size_bytes": 40564,
+      "sha256": "b3fd5eb5f2faa9716f25277ebdd17a6ccd696a0bbb6bf311b0e3ed50e614d5d9"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Thin.woff",
+      "size_bytes": 51452,
+      "sha256": "f796c96eb9b6cf94b7e5cdc778b2f30ae8ace04d94854dcb9605c54a72ba57cb"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-Thin.woff2",
+      "size_bytes": 37276,
+      "sha256": "78b635ac7f121f8edd46ffc13f910ea6a9818dd4f86b444e0557bce185a10703"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-ThinItalic.woff",
+      "size_bytes": 55500,
+      "sha256": "4a3b9e8b33496c754b383fd73d17c8c3324388e757569b0b27c08678254b3241"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/IBMPlexSansCond-ThinItalic.woff2",
+      "size_bytes": 40240,
+      "sha256": "9108fcb0dd399f7ab5ea20b528807ac5977b58824f7946cb234ac6b836dde0b9"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/demo.html",
+      "size_bytes": 31600,
+      "sha256": "5d238fa2d5961941991c18df767efba4ac56a1d8f5ed4cef9b29898de57cddd2"
+    },
+    {
+      "path": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans Condensed/stylesheet.css",
+      "size_bytes": 3600,
+      "sha256": "fda1351f398a371744baeb601971e92550f0b07cedd37548a171c9a07dd50dbd"
+    },
+    {
+      "path": "02_FONTS/README_PENDING.md",
+      "size_bytes": 890,
+      "sha256": "419562ede18bfc43265c4e880b6ba82ecd7819a9425fc91c528ef48244ca16df"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/OTF/SpaceGrotesk-Bold.otf",
+      "size_bytes": 76152,
+      "sha256": "5ff543f2c1945ebfa24a49c593bafa7f31b8f6531d0e3bfd8e8c54384da48bdd"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/OTF/SpaceGrotesk-Light.otf",
+      "size_bytes": 75836,
+      "sha256": "8b9f7869eab5a2620032ebed3648fd15ef5c9f74fd6c184d47446f781d159e81"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/OTF/SpaceGrotesk-Medium.otf",
+      "size_bytes": 77656,
+      "sha256": "935db4409ad6ed070e0542633a28ad3af46c4b55e918cd312fb4e2fbccc92cf4"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/OTF/SpaceGrotesk-Regular.otf",
+      "size_bytes": 79896,
+      "sha256": "43b0d4b4d3cd5abc3a6c9a2194e62e4af4decadffdbab5b05fa4d88bf8e24eef"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/OTF/SpaceGrotesk-SemiBold.otf",
+      "size_bytes": 79856,
+      "sha256": "179b1d9c494d810f2496521029cf22110e9a204fd783fcac0cc0ceaad1391c1c"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/TTF/SpaceGrotesk-Variable.ttf",
+      "size_bytes": 243512,
+      "sha256": "76a671a02c013c1d6dc26c6f7bff17596e23e9b9bcc116618f8ad8389cffe627"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/README.md",
+      "size_bytes": 850,
+      "sha256": "62f52342712c8cc24e8c0901c002e042214c2b4b55db5abc00a41676fabb05ad"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/css/space-grotesk.css",
+      "size_bytes": 2400,
+      "sha256": "a47b3952f92c6aab3b69a401605484432011dc1bc4064fe138855d9542e136d5"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Bold.eot",
+      "size_bytes": 76348,
+      "sha256": "df2918410c06e68c47c84145596c9183a0b06646a95bb53155110cf9088123ee"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Bold.ttf",
+      "size_bytes": 140452,
+      "sha256": "42c2abe5fddba9a6da76fabab653246fcf48daa3ae3fc6251e61f8215fdda006"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Bold.woff",
+      "size_bytes": 43640,
+      "sha256": "bf996ab5242bb97a7320a229d090afc414b43636566bc43ddf1ef93d263fa40c"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Bold.woff2",
+      "size_bytes": 35584,
+      "sha256": "355c4b0328ffe7a2e1ea98398cf548d081bbf175d9e2f2d806a1cea32549f323"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Light.eot",
+      "size_bytes": 76052,
+      "sha256": "e9df730267515d13f5f3e76d8bc06a43a0bac8321f6a2f4fe9782004bf536bbe"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Light.ttf",
+      "size_bytes": 141032,
+      "sha256": "0a2228ffe3b2e63e97239e1386f83839f4eb55afd42477192e3c6687b196e05d"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Light.woff",
+      "size_bytes": 43780,
+      "sha256": "eeb4c721cd3a4f587897cc45ebc1543bdf9ea683892b06090d47253f3540cd9e"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Light.woff2",
+      "size_bytes": 36064,
+      "sha256": "86edfd50ad3574d8ac72586908bd97128182feeea02b2252bd160239b9aa9c17"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Medium.eot",
+      "size_bytes": 77876,
+      "sha256": "5b4e30f90589c7af54dd5f1ca04919f1f465a16d14e2f6067c5aea5193675b7a"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Medium.ttf",
+      "size_bytes": 141520,
+      "sha256": "5ac7805812bc1ab17c7c8483f1665a52eefe54e3cefaf991ee0ba587d1f8ffff"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Medium.woff",
+      "size_bytes": 45792,
+      "sha256": "91aaa84bbdf079287900f3016384948329af7efc61ef699649a2444fe340540d"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Medium.woff2",
+      "size_bytes": 37516,
+      "sha256": "f6fd6a6966129f00b3474a7579cc95e5575824c480ec8b930cd0bf9fd722d379"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Regular.eot",
+      "size_bytes": 80104,
+      "sha256": "298911d32e0efd4ab297b34cde78aff06d3b042d1121d3f5ce76988f6db7c23e"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Regular.ttf",
+      "size_bytes": 142024,
+      "sha256": "77152b2ff1e6420ee7e27fa95ea2491a86f91b7c35ed71521fa16c16ef8aa010"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Regular.woff",
+      "size_bytes": 47092,
+      "sha256": "553ffe7c40026890cf94f1614068ce46bda550bb8a2244433928be4637994241"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Regular.woff2",
+      "size_bytes": 39028,
+      "sha256": "b3451ee4882242c2c34ce70af304733310ecf0f7c15747b6ccf9dac4b3069136"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-SemiBold.eot",
+      "size_bytes": 80084,
+      "sha256": "7e085b9eb84acd7219cd442566edcc1040777ccdc305b09fb3a92dbd81891c72"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-SemiBold.ttf",
+      "size_bytes": 141508,
+      "sha256": "bf3418f8ab02be51ee47cb80a526fc9da42a03bde4292797d3d592e01ffa8b1b"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-SemiBold.woff",
+      "size_bytes": 47060,
+      "sha256": "75ce921069a265fbb1e98b2dc22960c37b26f8097cb93727966ebedf2991a21a"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-SemiBold.woff2",
+      "size_bytes": 38904,
+      "sha256": "02c7b1c90b161303269b49b4dda30e39206f99eee6a02ec21b376b310e69b19f"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Variable.eot",
+      "size_bytes": 243764,
+      "sha256": "312e87f05eca9dc02a836e5414f15d078017fb9bb6c64f4916f1c0d7f57a76c1"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Variable.ttf",
+      "size_bytes": 243512,
+      "sha256": "76a671a02c013c1d6dc26c6f7bff17596e23e9b9bcc116618f8ad8389cffe627"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Variable.woff",
+      "size_bytes": 51844,
+      "sha256": "a995ed91c9dca659ad034950dd0630da8f20fe042472191daee1870addb42115"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/SpaceGrotesk-Variable.woff2",
+      "size_bytes": 59700,
+      "sha256": "3874f67f3fd5ff747b113a950147e63c8a6afe59c61388ed430ec4f542c2789d"
+    },
+    {
+      "path": "02_FONTS/SpaceGrotesk/License/OFL.txt",
+      "size_bytes": 4216,
+      "sha256": "5134a4aedeef9cf7db7aa28babceaf4f3c89ca3ef5b556d4c701acfd2b402437"
+    },
+    {
+      "path": "02_FONTS/font_file_inventory.csv",
+      "size_bytes": 4102,
+      "sha256": "bba93c15eca0a99dcefbeac47712a350b3dc36942200bba5377473253f4e42ae"
+    },
+    {
+      "path": "03_TEMPLATES/README_PENDING.md",
+      "size_bytes": 1100,
+      "sha256": "b33dbb3fc5d9438e9b79e8047a0a92f57c1b3907dc8c9504ddba626f4fae12b8"
+    },
+    {
+      "path": "03_TEMPLATES/README_TEMPLATES.md",
+      "size_bytes": 3316,
+      "sha256": "79ef9361d1ba9b248c17fe244113630262d5cefbd5feba88298ec6c302bf6114"
+    },
+    {
+      "path": "03_TEMPLATES/VALIDA_Facebook_Editable_Template.pptx",
+      "size_bytes": 33879,
+      "sha256": "7ad66f81d8837a74dadf2c98ab111f5ff620ea44676c28d89d13d08806874ad0"
+    },
+    {
+      "path": "03_TEMPLATES/VALIDA_Instagram_Feed_Grid_Editable_Template.pptx",
+      "size_bytes": 33844,
+      "sha256": "ece46532e908969167c303cf96ac010db9054018e3740da1dbb9e0956d3b2e1b"
+    },
+    {
+      "path": "03_TEMPLATES/VALIDA_Instagram_Story_Reel_Editable_Template.pptx",
+      "size_bytes": 31962,
+      "sha256": "b0088512fc0a9c674b3bde8e856b8a66d00072a1565f85a0b2aabe6af70848ad"
+    },
+    {
+      "path": "03_TEMPLATES/VALIDA_LinkedIn_Carousel_Editable_Template.pptx",
+      "size_bytes": 435302,
+      "sha256": "eb870c5d9af85f56562b12358cfdc02451f31b9e0416cac3b52c14342ca5ef96"
+    },
+    {
+      "path": "03_TEMPLATES/VALIDA_Report_Editable_Template.docx",
+      "size_bytes": 38747,
+      "sha256": "1e4ba28e9187fda61dff442e56aeea0a69c8abe611f99b17d21c5f3b8be98ec1"
+    },
+    {
+      "path": "03_TEMPLATES/VALIDA_Sales_Deck_Editable_Template.pptx",
+      "size_bytes": 438363,
+      "sha256": "cb5b1c283e03897de08abd50ade6e2c31c357771c65d1bf53793a4ce539b8589"
+    },
+    {
+      "path": "03_TEMPLATES/VALIDA_TikTok_Editable_Template.pptx",
+      "size_bytes": 33900,
+      "sha256": "675a786424d7d4a51178d63b8f586a2a98dda0550c83facff64d14e1bafa9166"
+    },
+    {
+      "path": "03_TEMPLATES/VALIDA_Website_Landing_Page_Editable_Wireframe.pptx",
+      "size_bytes": 29349,
+      "sha256": "d6d3644a2e9b8a188468e001708f275e2de4f2aa5e1373cb4aaae97ff346a6f9"
+    },
+    {
+      "path": "03_TEMPLATES/VALIDA_YouTube_Editable_Template.pptx",
+      "size_bytes": 33716,
+      "sha256": "8cc2354bcf0af92238cf274a89fc630dbea4ea6cf206cf1b1cd5cc4a7bfbb33b"
+    },
+    {
+      "path": "04_APPROVED/BRAND_MANUAL/BRAND_MANUAL_REVISION_LOG_v1.93.md",
+      "size_bytes": 1796,
+      "sha256": "63a98f2dea268c95c7ded83976d26979b16688b2828e6f2c6a3ceeb8b3f66d94"
+    },
+    {
+      "path": "04_APPROVED/BRAND_MANUAL/VALIDA_Brand_Application_Manual_v1.92_FINAL.pdf",
+      "size_bytes": 21908953,
+      "sha256": "aab7965a995f2ff3617515cd51547ea14151c7ef6ce21fc252339d15609488b8"
+    },
+    {
+      "path": "04_APPROVED/BRAND_MANUAL/VALIDA_Brand_Application_Manual_v1.93_WORKING.pdf",
+      "size_bytes": 21923736,
+      "sha256": "860c7ce23cf215e8400f7052cd9443ba33fc6e4cd95b8e263012c88c4c16d8c1"
+    },
+    {
+      "path": "04_APPROVED/BRAND_MANUAL/VALIDA_Brand_Application_Manual_v1.94_WORKING.pdf",
+      "size_bytes": 21932125,
+      "sha256": "bfcd33c6043b52cab9221aa50d4693985942e003a611cab0cbbeb3702f591bc3"
+    },
+    {
+      "path": "04_APPROVED/BRAND_MANUAL/VALIDA_Brand_Application_Manual_v1.97_WORKING.pdf",
+      "size_bytes": 21947691,
+      "sha256": "f36a0ac6a6a1c39d7830583b009a9695fca9ee5c1705d4bc3eacc5a8edec29a6"
+    },
+    {
+      "path": "04_APPROVED/BRAND_MANUAL/VALIDA_Brand_Application_Manual_v2.0_FINAL_DIGITAL_INTEGRATED.pdf",
+      "size_bytes": 22164605,
+      "sha256": "f131833e19a85b945b1ffc3439da87306cdcbd7f145a65addc088362ee272084"
+    },
+    {
+      "path": "04_APPROVED/LOGO/VALIDA_Logo_Black_BlueV_Vector_Preview.png",
+      "size_bytes": 39540,
+      "sha256": "a44d037766a790619f5a7c0d6bb9c9662ad2f7cf9fb1f3b9142de95542bd4ddf"
+    },
+    {
+      "path": "04_APPROVED/LOGO/VALIDA_Logo_White_BlueV_Vector_Dark_Preview.png",
+      "size_bytes": 54261,
+      "sha256": "a9762a49b765dd96adeb09a28991d71234cea3e6c77731225c906674e96590fe"
+    },
+    {
+      "path": "04_GOVERNANCE/SOCIAL_TEMPLATE_QA_v1.0.md",
+      "size_bytes": 1601,
+      "sha256": "bd553419d55928371a4f6d899ae202c3575c3695081d4044d3c46810ba775fdc"
+    },
+    {
+      "path": "06_ARCHIVE/BRAND_MANUAL/VALIDA_Brand_Application_Manual_v1.91_FINAL.pdf",
+      "size_bytes": 21908876,
+      "sha256": "4ca083f3d28782f6d6edd310030ac003257a716d451b0fa469c7851d5b825045"
+    },
+    {
+      "path": "06_ARCHIVE/BRAND_MANUAL/WITHDRAWN_Visual_Defect_VALIDA_Brand_Application_Manual_v1.99_FINAL_DIGITAL.pdf",
+      "size_bytes": 21849239,
+      "sha256": "624f59bd006c869b6850ca980a975e6127216037afd421cc83ad85dde18ebda5"
+    },
+    {
+      "path": "07_GOVERNANCE/BRAND_MANUAL_REVISION_LOG_v1.93.md",
+      "size_bytes": 1796,
+      "sha256": "63a98f2dea268c95c7ded83976d26979b16688b2828e6f2c6a3ceeb8b3f66d94"
+    },
+    {
+      "path": "07_GOVERNANCE/BRAND_MANUAL_REVISION_LOG_v1.94.md",
+      "size_bytes": 339,
+      "sha256": "f778e640ff2f1e18a8cc893751a0b3f90138393b83911943a400ccc030f9faa1"
+    },
+    {
+      "path": "07_GOVERNANCE/BRAND_MANUAL_REVISION_LOG_v1.97.md",
+      "size_bytes": 1313,
+      "sha256": "f9357c6c9aee58d57e0cdaeb9fc36cb5941d9ed7ad7217457019198779234c58"
+    },
+    {
+      "path": "07_GOVERNANCE/BRAND_MANUAL_REVISION_LOG_v2.10.md",
+      "size_bytes": 562,
+      "sha256": "770a127332f5ae00a3991510806d78635ddb85ce8451ac91ecc44fbcbb33632e"
+    },
+    {
+      "path": "07_GOVERNANCE/BRAND_STORY_MESSAGING_AUDIT_v2.12.md",
+      "size_bytes": 2941,
+      "sha256": "b11bceecd6e45fe08eb6a0f1b50830c807008cc6a76b1e3a60f2d9c0c5e1b78e"
+    },
+    {
+      "path": "07_GOVERNANCE/CORE_IDENTITY_ASSET_AUDIT_v2.10.md",
+      "size_bytes": 4074,
+      "sha256": "56772f9e892979716bd42c3d5d07339e8d3a743c08c05e375816e06f81a4db5a"
+    },
+    {
+      "path": "07_GOVERNANCE/CORE_IDENTITY_DIGITAL_SYSTEM_AUDIT_v1.94.md",
+      "size_bytes": 2049,
+      "sha256": "808a85b75b1f5a87f749901181b0bdc0f837c2f52d4eeddc9f4afebb5450c852"
+    },
+    {
+      "path": "07_GOVERNANCE/DOCUMENT_CONTROL_AUDIT_v2.13.md",
+      "size_bytes": 1049,
+      "sha256": "7125ec41c6e42fcc5367e80f4de47ba6a3b804a2ff9d0bd684156dd9394e026e"
+    },
+    {
+      "path": "07_GOVERNANCE/FINAL_HANDOVER_AUDIT_v2.14.md",
+      "size_bytes": 5168,
+      "sha256": "13a21c6f4e56979de313b07ae84dd365649dae67516ed5fcfd4e4d452c0e0082"
+    },
+    {
+      "path": "07_GOVERNANCE/FINAL_RELEASE_RECORD_v2.15.md",
+      "size_bytes": 2568,
+      "sha256": "12a5d195aa176201e2e3fafbacf33e75e73e6354132a671707582a9f52c74584"
+    },
+    {
+      "path": "07_GOVERNANCE/FINAL_RELEASE_RECORD_v2.16.md",
+      "size_bytes": 3018,
+      "sha256": "1ed159f826d1916fbc832b6fc85fb9356b1d94122b3752232b064855e72c49ed"
+    },
+    {
+      "path": "07_GOVERNANCE/GOVERNANCE_HANDOVER_AUDIT_v2.11.md",
+      "size_bytes": 1672,
+      "sha256": "ae5ade844bff8cce70ee650c71420bdaa89c4329a9dfa00dbd479bff20a71d74"
+    },
+    {
+      "path": "07_GOVERNANCE/LOCK_RECORD_v1.4.json",
+      "size_bytes": 510,
+      "sha256": "faa92dbda56867ffd5bfccfc8375c3d802a16f3241ea7ec7e83e4a91dcf3aa1f"
+    },
+    {
+      "path": "07_GOVERNANCE/PACKAGE_FILE_INTEGRITY_v2.14.csv",
+      "size_bytes": 29307,
+      "sha256": "bcb8a9fe2413ff508881c5b7868dfc0731b439169ffe21c661935c98177b51a3"
+    },
+    {
+      "path": "07_GOVERNANCE/PACKAGE_FILE_INTEGRITY_v2.15.csv",
+      "size_bytes": 29547,
+      "sha256": "737e1f6e6d6c544e4fb96fd3a08136d1468417a7991b18beaf69efe7032cea8f"
+    },
+    {
+      "path": "07_GOVERNANCE/PACKAGE_FILE_INTEGRITY_v2.16.csv",
+      "size_bytes": 30099,
+      "sha256": "208faae5dae5b2461ee6112a7c967ed71bb2bc965c9ce4819e490620a3a78b54"
+    },
+    {
+      "path": "07_GOVERNANCE/QA_STAGE7/PACKAGE_FILE_INTEGRITY_v2.18_STAGE7.csv",
+      "size_bytes": 30807,
+      "sha256": "75af9aad25cc0eb7a11d7ea860b087b98420ad8acb02c62c276d13276b525747"
+    },
+    {
+      "path": "07_GOVERNANCE/QA_STAGE7/VALIDA_v2.17_stage7_powerpoint_visual_contact_sheet.jpg",
+      "size_bytes": 270023,
+      "sha256": "ccf465f627f07dd5ac02abc1c60bd5db020d39e17aecd49414511c9c9764fbf4"
+    },
+    {
+      "path": "07_GOVERNANCE/QA_STAGE7/VALIDA_v2.17_stage7_word_visual_fonts_loaded.jpg",
+      "size_bytes": 238345,
+      "sha256": "d241c19a55e09483fc64f420f9a94795450547f3f24caab0400a2cb421710c0c"
+    },
+    {
+      "path": "07_GOVERNANCE/QA_STAGE7/VALIDA_v2.18_Stage7_Visual_QA_Report.pdf",
+      "size_bytes": 4089,
+      "sha256": "d09f4d9938298483a6ccb7572a2897ba81fa033606b2533052cb75361fde6b53"
+    },
+    {
+      "path": "07_GOVERNANCE/QA_STAGE8/VALIDA_v2.19_Stage8_Repository_Integrity_Report.pdf",
+      "size_bytes": 3785,
+      "sha256": "a3eba581a937f28c9157d2762c9ea7d407abe5b9216094dd7daf3a04c9eded51"
+    },
+    {
+      "path": "07_GOVERNANCE/QA_STAGE9/VALIDA_v2.20_Stage9_Pagination_Correction_Report.pdf",
+      "size_bytes": 3442,
+      "sha256": "e8cf69e22c7ecfcc95d4c7996606025938d2390fa20740e4403aa255ed183f43"
+    },
+    {
+      "path": "07_GOVERNANCE/RELEASE_READINESS_v1.0/VALIDA_Repository_v2.17_Stage6_Change_Log.txt",
+      "size_bytes": 1399,
+      "sha256": "ad59ea0beef6ff7a9e838694a03b1dd3677abaa44be176c649c9cb489a005ef8"
+    },
+    {
+      "path": "07_GOVERNANCE/RELEASE_READINESS_v1.0/VALIDA_Six_Workstreams_Completion_Report.docx",
+      "size_bytes": 38663,
+      "sha256": "64f64c01c0c7d283798c0f91096675988e6ce4307f642d14076ecfaacd6fa084"
+    },
+    {
+      "path": "07_GOVERNANCE/RELEASE_READINESS_v1.0/VALIDA_Six_Workstreams_Release_Readiness_Tracker.xlsx",
+      "size_bytes": 14455,
+      "sha256": "30de090058b09c17db1ca478e24144d92487174cf6de2c5b7aa32e22b8dbb110"
+    },
+    {
+      "path": "07_GOVERNANCE/REPOSITORY_CONTROL.md",
+      "size_bytes": 1239,
+      "sha256": "fa96897b6f13dd6447a17bf2c487382ffa838218c4543c761f5c22e2e4f13b32"
+    },
+    {
+      "path": "07_GOVERNANCE/RESTORATION_INTEGRATION_QA_v2.0.md",
+      "size_bytes": 2053,
+      "sha256": "91e4065051e489b4370e000d114cb45ca2e28661d81e3151398e24a36fabc0b2"
+    },
+    {
+      "path": "07_GOVERNANCE/SOCIAL_MEDIA_AUDIT_v1.0.md",
+      "size_bytes": 1740,
+      "sha256": "616ae33481bfd09ed29f5b43e92efebd75260acd35a8b3f497db3dbe560efea9"
+    },
+    {
+      "path": "07_GOVERNANCE/SOCIAL_MEDIA_AUDIT_v1.1.md",
+      "size_bytes": 1740,
+      "sha256": "616ae33481bfd09ed29f5b43e92efebd75260acd35a8b3f497db3dbe560efea9"
+    },
+    {
+      "path": "07_GOVERNANCE/SOCIAL_MEDIA_AUDIT_v1.2.md",
+      "size_bytes": 1740,
+      "sha256": "616ae33481bfd09ed29f5b43e92efebd75260acd35a8b3f497db3dbe560efea9"
+    },
+    {
+      "path": "07_GOVERNANCE/SOCIAL_MEDIA_AUDIT_v1.3.md",
+      "size_bytes": 2796,
+      "sha256": "cb5d7fce9a3fdc7925d68b76de402d94cea3e67a25b901a1f0e87336d9ddcd79"
+    },
+    {
+      "path": "07_GOVERNANCE/STAGE8_RELEASE_AUDIT_v2.19.md",
+      "size_bytes": 3020,
+      "sha256": "0f03f8333c6764859c46b8101c4debf0a02fc9ad9c7882935d3398da7361b50e"
+    },
+    {
+      "path": "07_GOVERNANCE/STAGE8_RELEASE_MANIFEST_v2.19.json",
+      "size_bytes": 47418,
+      "sha256": "e9de46fee0dd3940fa9a32a062b13c5a297e5d33adcf39c8bf72768ff2efeaf8"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.0/TEMPLATE_EXPORT_QA_REPORT.md",
+      "size_bytes": 1310,
+      "sha256": "71b38230f704e465b591fc58d9fa5025a9b98447195fca40088b64932e68cf51"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.0/template_export_qa.json",
+      "size_bytes": 1589,
+      "sha256": "78541a85539b1f11cb1d5cfac727cd438077aa6c95e2784550ab67c9e403a225"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/BRAND_OWNER_FINAL_APPROVAL_v1.4.md",
+      "size_bytes": 1468,
+      "sha256": "8670c46019db1a882fcce69ea41f62c1c59b948d68e617a799c51cc9c9c0b291"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/CONTACT_SHEETS/VALIDA_LinkedIn_Carousel_Editable_Template_contact.png",
+      "size_bytes": 71267,
+      "sha256": "d1d571ac618715f6fcbff9f5eb6f4a3f672e628c75403c5a24338b6372c277ec"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/CONTACT_SHEETS/VALIDA_Report_Editable_Template_contact.png",
+      "size_bytes": 47731,
+      "sha256": "7a91f3b59b7bede8248dcf620fee4ddaf6b1dea03911ffe4bf04eda9acfb0c13"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/CONTACT_SHEETS/VALIDA_Sales_Deck_Editable_Template_contact.png",
+      "size_bytes": 52917,
+      "sha256": "1b33e59f6cae73774c03fd3d2bd63ceab89e0ae8674848ff3d1dfe515c6ad7a0"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/CONTACT_SHEETS/VALIDA_Website_Landing_Page_Editable_Wireframe_contact.png",
+      "size_bytes": 20179,
+      "sha256": "941ad51e15e2913e697dece85edcfe6d8816742918b1eb2fbe6d2e94f06cdaa4"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/PDF_PROOFS/VALIDA_LinkedIn_Carousel_Editable_Template.pdf",
+      "size_bytes": 128312,
+      "sha256": "bdb5976f741b732ecbbd924184bbc2e1dfb7e83d5cf2c02379e0f909be4bce47"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/PDF_PROOFS/VALIDA_Report_Editable_Template.pdf",
+      "size_bytes": 40306,
+      "sha256": "d9a40b72a8e7b04ab94c4eb402ab2de189037feafdd10f5b5668e406b3a69f3d"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/PDF_PROOFS/VALIDA_Sales_Deck_Editable_Template.pdf",
+      "size_bytes": 108841,
+      "sha256": "bf94a876031d75595ed21ec73bdabda6a64b4d86995fc279f54f5974b06e763b"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/PDF_PROOFS/VALIDA_Website_Landing_Page_Editable_Wireframe.pdf",
+      "size_bytes": 70830,
+      "sha256": "f1d04ff2875b9dbfa677ed4c5bb5b07d5e126dcff66ccbbb66183bc34993090e"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/REPORT_RENDERED_PAGES/report_page_1.png",
+      "size_bytes": 71044,
+      "sha256": "8e10fd91a797b79b12e465fbd699730cf57cf03b3b5a9e6034f9cfafbd4d3d6a"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/REPORT_RENDERED_PAGES/report_page_2.png",
+      "size_bytes": 27164,
+      "sha256": "995873c8c64d968457aa24f42ba1c835f2f689d406bc89a25354fcc104fd33a2"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/TECHNICAL_QA_AND_APPROVAL_STATUS_v1.3.md",
+      "size_bytes": 1875,
+      "sha256": "d11c68d4001d2622f400c7214fe4c43033c35ea359b754572be64e7ec5271d8c"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/TEMPLATE_VISUAL_QA_REPORT.md",
+      "size_bytes": 1409,
+      "sha256": "aad6651e027cbf736a6a8b6dbcac84d5f5aa13baa889c2c2658f9600501a3073"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/VALIDA_Approval_and_Signoff_Register.xlsx",
+      "size_bytes": 6570,
+      "sha256": "d4fe5284d288d6443d36ff0112143761aad60710f6a6ddc40247bc0338929677"
+    },
+    {
+      "path": "07_GOVERNANCE/TEMPLATE_QA_v1.1/visual_qa_results.json",
+      "size_bytes": 3236,
+      "sha256": "a7d717d2e361a726955701e29b11ab4fe34f4e81bebf4f4cef54819fe30c0ca9"
+    },
+    {
+      "path": "07_GOVERNANCE/VALIDA_Brand_Governance_Framework_v1.0.md",
+      "size_bytes": 5366,
+      "sha256": "7332161aea93eab7ff15bcaed2394a451aed7b90a3956a607b95bb4ae9aa8916"
+    },
+    {
+      "path": "07_GOVERNANCE/asset_register.csv",
+      "size_bytes": 23080,
+      "sha256": "059e26250377b0ce22b370d985095425b832eccf98e1bb0d436c901a33aa660c"
+    },
+    {
+      "path": "07_GOVERNANCE/brand_approval_manifest.json",
+      "size_bytes": 371,
+      "sha256": "7cea8343a35d7aca154d84b03f9185c71c9fcc83762b0bd99010ccf0c10723fc"
+    },
+    {
+      "path": "07_GOVERNANCE/brand_manual_v1.93_manifest.json",
+      "size_bytes": 421,
+      "sha256": "a0589f01a0475f733be5966f74ce23f70d9a0788e320d4bcfbec95e183780ad9"
+    },
+    {
+      "path": "07_GOVERNANCE/brand_manual_v1.94_manifest.json",
+      "size_bytes": 426,
+      "sha256": "ac9148a6671fb2f0a3540acba672e394f5df1cc4013f5d1f1f7b3b3992105af8"
+    },
+    {
+      "path": "07_GOVERNANCE/brand_manual_v1.97_manifest.json",
+      "size_bytes": 488,
+      "sha256": "f825e904c846d3e4894b5e7a309b5d0dfb07dca08aad2eb79a185ffbc472f7f0"
+    },
+    {
+      "path": "07_GOVERNANCE/manifest.json",
+      "size_bytes": 9810,
+      "sha256": "c6cdb12631349a12427112f6ed2563eacbe44b57b2ee8a82355729e2688114c9"
+    },
+    {
+      "path": "08_DIGITAL_IMPLEMENTATION/DIGITAL_BRAND_ROLLOUT_v1.0/README.md",
+      "size_bytes": 380,
+      "sha256": "7bcd0856fde606afeeba25858f63b692419de551eb621f19f2a5e271f00ed9c0"
+    },
+    {
+      "path": "08_DIGITAL_IMPLEMENTATION/DIGITAL_BRAND_ROLLOUT_v1.0/VALIDA_Digital_Brand_Implementation_Plan_v1.0.md",
+      "size_bytes": 5499,
+      "sha256": "df2fd6099a42500fe4d5e3630f41e8cf6c8fbe6ab3e3956fd772a3b8755e8257"
+    },
+    {
+      "path": "09_WEBSITE_HANDOFF/README_WEBSITE_HANDOFF.md",
+      "size_bytes": 592,
+      "sha256": "999a146769ba069e008d5566d3709face8aa7f04faddf4aa2a6a42c12043384a"
+    },
+    {
+      "path": "09_WEBSITE_HANDOFF/VALIDA_Website_Design_and_Development_Handoff_v1.0.docx",
+      "size_bytes": 41719,
+      "sha256": "81ba7c4562241f30ca764724e2c48135fd086e9fd8bcfa276fde496cb39ff3c4"
+    },
+    {
+      "path": "09_WEBSITE_HANDOFF/VALIDA_Website_Design_and_Development_Handoff_v1.0.pdf",
+      "size_bytes": 35228,
+      "sha256": "edb30cce794bd750592f44f3c292a11dec8a44af38e0c8639c006f022b4431a6"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4282,
+      "sha256": "f597006df5a009134289a6ca258b3231991c4220874dcbb408e3afc2a9ee3ef4"
+    }
+  ]
+}

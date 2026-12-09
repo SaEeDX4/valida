@@ -1,0 +1,23 @@
+{
+  "revision": "1.97 WORKING",
+  "baseline": "1.92 FINAL",
+  "prior_working_revision": "1.96 WORKING",
+  "date": "2026-12-01",
+  "manual_file": "04_APPROVED/BRAND_MANUAL/VALIDA_Brand_Application_Manual_v1.97_WORKING.pdf",
+  "sha256": "f36a0ac6a6a1c39d7830583b009a9695fca9ee5c1705d4bc3eacc5a8edec29a6",
+  "pages": 131,
+  "status": "working revision; not final approval",
+  "revised_pages": [
+    3,
+    4,
+    7,
+    10,
+    12,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131
+  ]
+}

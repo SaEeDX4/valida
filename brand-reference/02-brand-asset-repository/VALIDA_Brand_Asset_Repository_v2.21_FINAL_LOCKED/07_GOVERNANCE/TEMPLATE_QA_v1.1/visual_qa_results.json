@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-30",
+  "environment": "LibreOffice headless on Linux; Space Grotesk and IBM Plex Sans font files installed in the test user's font directory; fontconfig resolves both families.",
+  "font_resolution": {
+    "Space Grotesk": "PASS — fc-match resolves Space Grotesk Regular",
+    "IBM Plex Sans": "PASS — fc-match resolves IBM Plex Sans Regular"
+  },
+  "pdf_font_usage": {
+    "VALIDA_Sales_Deck_Editable_Template.pdf": [
+      "BAAAAA+SpaceGrotesk-Bold",
+      "CAAAAA+IBMPlexSans",
+      "DAAAAA+IBMPlexSans-Bold"
+    ],
+    "VALIDA_LinkedIn_Carousel_Editable_Template.pdf": [
+      "BAAAAA+SpaceGrotesk-Bold",
+      "CAAAAA+IBMPlexSans",
+      "DAAAAA+IBMPlexSans-Bold"
+    ],
+    "VALIDA_Report_Editable_Template.pdf": [
+      "BAAAAA+IBMPlexSans-Bold",
+      "CAAAAA+IBMPlexSans",
+      "DAAAAA+SpaceGrotesk-Bold"
+    ],
+    "VALIDA_Website_Landing_Page_Editable_Wireframe.pdf": [
+      "BAAAAA+IBMPlexSans",
+      "CAAAAA+IBMPlexSans-Bold",
+      "DAAAAA+SpaceGrotesk-Bold"
+    ]
+  },
+  "findings": [
+    {
+      "template": "LinkedIn carousel",
+      "status": "PASS WITH REVIEW",
+      "observation": "6-slide export renders and text is extractable. Visual review shows consistent logo placement, blue accent and dark closing slide. Placeholder copy and chart/image blocks remain; replace before publication."
+    },
+    {
+      "template": "Sales deck",
+      "status": "PASS WITH REVIEW",
+      "observation": "8-slide 16:9 export renders and text is extractable. Layout system is consistent, but slides are intentionally sparse placeholders; add approved content, evidence and imagery before client use."
+    },
+    {
+      "template": "Website landing-page wireframe",
+      "status": "PASS AS WIREFRAME ONLY",
+      "observation": "Single-slide wireframe exports. This is a design reference, not a responsive website; responsive behavior, links, forms, accessibility and legal/privacy implementation are not tested."
+    },
+    {
+      "template": "Report template",
+      "status": "PASS — FONT FALLBACK FIXED",
+      "observation": "Restored clean DOCX source and corrected theme font mappings. Two-page PDF proof now contains IBM Plex Sans, IBM Plex Sans Bold and Space Grotesk Bold; Carlito fallback no longer appears."
+    }
+  ],
+  "limitations": [
+    "Microsoft PowerPoint and Microsoft Word are not installed in this environment; these are LibreOffice compatibility proofs, not Microsoft Office sign-off.",
+    "LinkedIn mobile preview/crop behavior is not tested.",
+    "Website browser responsiveness and accessibility are not tested.",
+    "No Brand Owner sign-off has been received in this turn."
+  ],
+  "overall": "Technical QA approved within stated scope; formal Brand Owner/legal/rights/channel approvals remain pending.",
+  "visual_contact_sheet_review": "Completed on 2026-11-30 for all four templates; source proofs retained in CONTACT_SHEETS.",
+  "technical_approval": "Approved for local LibreOffice export and basic visual layout only.",
+  "formal_approvals": {
+    "brand_owner": "pending",
+    "legal_claims": "pending",
+    "asset_rights": "pending",
+    "microsoft_office_and_target_device": "pending",
+    "print_supplier_proof": "not applicable to this template QA"
+  }
+}

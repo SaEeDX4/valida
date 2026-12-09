@@ -1,0 +1,48 @@
+{
+  "test_date": "2026-11-30",
+  "method": "LibreOffice headless conversion to PDF and PyMuPDF page/text extraction",
+  "results": [
+    {
+      "file": "VALIDA_LinkedIn_Carousel_Editable_Template.pptx",
+      "conversion": "PASS",
+      "pages": 6,
+      "text_extractable_pages": 6,
+      "check": "Opens and exports to PDF; 6 slides"
+    },
+    {
+      "file": "VALIDA_Sales_Deck_Editable_Template.pptx",
+      "conversion": "PASS",
+      "pages": 8,
+      "text_extractable_pages": 8,
+      "check": "Opens and exports to PDF; 8 slides"
+    },
+    {
+      "file": "VALIDA_Website_Landing_Page_Editable_Wireframe.pptx",
+      "conversion": "PASS",
+      "pages": 1,
+      "text_extractable_pages": 1,
+      "check": "Opens and exports to PDF; 1 wireframe slide"
+    },
+    {
+      "file": "VALIDA_Report_Editable_Template.docx",
+      "conversion": "PASS",
+      "pages": 2,
+      "text_extractable_pages": 2,
+      "check": "Opens and exports to PDF; 2 pages"
+    }
+  ],
+  "passed": [
+    "All four editable sources opened and exported to PDF",
+    "Expected slide/page counts observed",
+    "Text was extractable on every exported page"
+  ],
+  "not_tested": [
+    "Actual Microsoft PowerPoint/Word rendering",
+    "Exact font rendering on systems with the supplied font binaries installed",
+    "Mobile LinkedIn preview and platform crop behavior",
+    "Responsive browser implementation of website wireframe",
+    "Accessibility audit",
+    "Final Brand Owner sign-off and content/legal approval"
+  ],
+  "status": "TECHNICAL OPEN/EXPORT QA PASS; CHANNEL AND OWNER APPROVAL PENDING"
+}

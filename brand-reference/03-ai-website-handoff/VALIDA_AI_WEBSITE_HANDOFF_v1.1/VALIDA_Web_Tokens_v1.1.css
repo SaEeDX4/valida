@@ -1,0 +1,55 @@
+/* VALIDA website tokens — derived from locked Brand Manual v2.0.
+   Do not add invented breakpoints, spacing, radii, shadows or brand colors here. */
+:root {
+  --valida-canvas: #05070A;
+  --valida-surface-1: #0E151D;
+  --valida-surface-2: #121B25;
+  --valida-surface-3: #16212D;
+  --valida-text-primary: #F4F7FA;
+  --valida-text-secondary: #B6C0CC;
+  --valida-text-muted: #7E8997;
+  --valida-border: #BED2E6;
+  --valida-accent: #087EF7;
+  --valida-link: #66B3FF;
+  --valida-success: #39C993;
+  --valida-warning: #E8B34D;
+  --valida-danger: #FF667C;
+  /* Legacy #328FFF is intentionally excluded from active UI tokens. */
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./REFERENCE_ASSETS/FONTS/Space_Grotesk/SpaceGrotesk-Regular.woff2") format("woff2");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./REFERENCE_ASSETS/FONTS/Space_Grotesk/SpaceGrotesk-Medium.woff2") format("woff2");
+  font-style: normal; font-weight: 500; font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./REFERENCE_ASSETS/FONTS/Space_Grotesk/SpaceGrotesk-SemiBold.woff2") format("woff2");
+  font-style: normal; font-weight: 600; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("./REFERENCE_ASSETS/FONTS/IBM_Plex_Sans/IBMPlexSans.woff2") format("woff2");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("./REFERENCE_ASSETS/FONTS/IBM_Plex_Sans/IBMPlexSans-Medium.woff2") format("woff2");
+  font-style: normal; font-weight: 500; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("./REFERENCE_ASSETS/FONTS/IBM_Plex_Sans/IBMPlexSans-SemiBold.woff2") format("woff2");
+  font-style: normal; font-weight: 600; font-display: swap;
+}
+html { background: var(--valida-canvas); color: var(--valida-text-primary); }
+body { font-family: "IBM Plex Sans", sans-serif; }
+h1, h2, h3, h4, .display { font-family: "Space Grotesk", sans-serif; }
+a { color: var(--valida-link); }
+:focus-visible { outline: 2px solid var(--valida-accent); outline-offset: 3px; }
+/* Add layout dimensions only after Brand Owner/developer confirms values;
+   the current source does not define breakpoints, gutters or spacing tokens. */

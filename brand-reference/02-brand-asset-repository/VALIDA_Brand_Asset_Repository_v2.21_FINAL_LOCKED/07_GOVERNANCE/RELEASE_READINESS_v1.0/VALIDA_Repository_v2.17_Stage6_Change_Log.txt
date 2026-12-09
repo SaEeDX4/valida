@@ -1,0 +1,21 @@
+VALIDA REPOSITORY v2.17 — STAGE 6 CHANGE LOG
+
+Baseline: VALIDA_Brand_Asset_Repository_v2.16_FINAL_DIGITAL_INTEGRATED.zip
+Scope: editable digital templates and document typography only.
+
+Changes:
+1. Website Landing Page Editable Wireframe: moved the page marker TextBox 15 (label “01”) inside the slide boundary by 0.25 in from the right edge.
+2. Report Editable Template, Six Workstreams Completion Report, and Website Design & Development Handoff: applied explicit IBM Plex Sans body styles and Space Grotesk title/heading styles, preserving wording and document structure.
+3. Existing PowerPoint templates already used IBM Plex Sans and Space Grotesk in their explicit text runs; no global font replacement was applied to them.
+
+QA:
+- All 8 PPTX templates inspected for shape geometry.
+- The previously detected single out-of-bounds object in the website wireframe was corrected.
+- All PPTX files now have zero out-of-bounds shapes.
+- Six social/sales PPTX templates retained their existing font assignments.
+- DOCX styles were updated; visual rendering in Microsoft Word and cross-device font availability still require user-environment QA.
+
+Limitations:
+- This package does not prove that fonts are installed on every recipient device.
+- No Office application acceptance test was performed.
+- No logo artwork, color tokens, approved master PDF, or physical-production assets were changed.

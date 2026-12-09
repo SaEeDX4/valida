@@ -1,0 +1,9 @@
+{
+  "locked_release": "VALIDA Brand Asset Repository v1.4",
+  "locked_on": "2026-11-30",
+  "source_archive": "VALIDA_Brand_Asset_Repository_v1.4.zip",
+  "source_archive_sha256": "96c4286e2dcb5788334d6a160e918f41abcef245d924d5238c1f22c040373000",
+  "policy_baseline": "VALIDA Brand Application Manual v1.92 (locked separately)",
+  "logo_masters": "Approved black and white logo masters remain locked",
+  "change_control": "Do not overwrite v1.4; all future changes must be issued as a new repository version."
+}

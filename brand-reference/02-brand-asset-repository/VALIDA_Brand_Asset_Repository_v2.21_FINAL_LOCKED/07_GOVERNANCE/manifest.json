@@ -1,0 +1,213 @@
+{
+  "repository_version": "2.16 FINAL DIGITAL INTEGRATED",
+  "prepared_date": "2026-12-01",
+  "current_manual": "VALIDA_Brand_Application_Manual_v2.0_FINAL_DIGITAL_INTEGRATED.pdf",
+  "included_files": 214,
+  "included_assets": [
+    {
+      "path": "01_MASTERS/LOGO/SVG/VALIDA_Logo_Black_BlueV_Vector.svg",
+      "description": "Approved vector master - black",
+      "size_bytes": 23303,
+      "sha256": "2820c19e639a2f648cdf1f8b5c6735f3723c9b548456bc715399ebed7862d59e"
+    },
+    {
+      "path": "01_MASTERS/LOGO/SVG/VALIDA_Logo_White_BlueV_Vector.svg",
+      "description": "Approved vector master - white",
+      "size_bytes": 23303,
+      "sha256": "603ad5189bb9b7d812b855d8a2a0facc68f3e25ed38e01f96848b3f2aceae07f"
+    },
+    {
+      "path": "01_MASTERS/LOGO/PDF/VALIDA_Logo_Black_BlueV_Vector.pdf",
+      "description": "Vector PDF export - black",
+      "size_bytes": 35452,
+      "sha256": "908d50029c17500b9cb99594489030d3d04b3162d2bc9da47cd1d78103522b32"
+    },
+    {
+      "path": "01_MASTERS/LOGO/PDF/VALIDA_Logo_White_BlueV_Vector.pdf",
+      "description": "Vector PDF export - white",
+      "size_bytes": 35437,
+      "sha256": "ae0dd64ac42ef6ae9dd9da7aa3399f66d3cfa35fc2966de624cbc07ff71c75b3"
+    },
+    {
+      "path": "01_MASTERS/LOGO/ORIGINAL_RASTER/VALIDA_Logo_Black_BlueV_No_CyberSecurity_2x.png",
+      "description": "Approved source raster - black",
+      "size_bytes": 224620,
+      "sha256": "69649a140b85bfe9a9cf4ae31cdcc6b0a40083e991648472af938c4e1c900a56"
+    },
+    {
+      "path": "01_MASTERS/LOGO/ORIGINAL_RASTER/VALIDA_Logo_White_BlueV_No_CyberSecurity_2x.png",
+      "description": "Approved source raster - white",
+      "size_bytes": 184753,
+      "sha256": "856ac03d4ad6a0ce134b32cc87d2639795222dd179de679b26f0e28abd53434b"
+    },
+    {
+      "path": "04_APPROVED/LOGO/VALIDA_Logo_Black_BlueV_Vector_Preview.png",
+      "description": "Preview only; not a production master",
+      "size_bytes": 39540,
+      "sha256": "a44d037766a790619f5a7c0d6bb9c9662ad2f7cf9fb1f3b9142de95542bd4ddf"
+    },
+    {
+      "path": "04_APPROVED/LOGO/VALIDA_Logo_White_BlueV_Vector_Dark_Preview.png",
+      "description": "Preview on dark background only; not a production master",
+      "size_bytes": 54261,
+      "sha256": "a9762a49b765dd96adeb09a28991d71234cea3e6c77731225c906674e96590fe"
+    },
+    {
+      "path": "04_APPROVED/BRAND_MANUAL/VALIDA_Brand_Application_Manual_v1.92_FINAL.pdf",
+      "description": "Current locked brand manual",
+      "size_bytes": 21908953,
+      "sha256": "aab7965a995f2ff3617515cd51547ea14151c7ef6ce21fc252339d15609488b8"
+    },
+    {
+      "path": "06_ARCHIVE/BRAND_MANUAL/VALIDA_Brand_Application_Manual_v1.91_FINAL.pdf",
+      "description": "Prior locked release; retained for history",
+      "size_bytes": 21908876,
+      "sha256": "4ca083f3d28782f6d6edd310030ac003257a716d451b0fa469c7851d5b825045"
+    },
+    {
+      "path": "04_APPROVED/BRAND_MANUAL/VALIDA_Brand_Application_Manual_v2.0_FINAL_DIGITAL_INTEGRATED.pdf",
+      "description": "Current integrated Digital Brand System manual; v1.92 visual baseline preserved with 13-page addendum",
+      "size_bytes": 22313209,
+      "sha256": "0f146e9dbf6bfef29ec92239f990adf97661a20f1583f60760068dddd6a4ee53"
+    }
+  ],
+  "pending": [
+    "Certify traced SVG/vector-PDF derivatives against approved raster masters before production use",
+    "Establish evidence-based universal clear-space/minimum-size values or explicitly retain case-by-case rules",
+    "Complete Office/device font-rendering checks",
+    "Complete live platform/device upload, crop, accessibility and export QA for social templates",
+    "Record third-party image/icon/customer-mark permissions",
+    "Substantiate public claims and complete legal/privacy review where applicable",
+    "Provision and independently verify Saeed's full repository access in the actual storage platform",
+    "Verify actual Saeed full-access permissions in the external storage platform",
+    "Certify traced SVG/vector-PDF derivatives before any scale-critical use",
+    "Substantiate public claims and complete applicable legal/privacy review",
+    "Correct the website wireframe out-of-bounds shape before implementation reliance"
+  ],
+  "templates_created": [
+    "VALIDA_LinkedIn_Carousel_Editable_Template.pptx",
+    "VALIDA_Instagram_Feed_Grid_Editable_Template.pptx",
+    "VALIDA_Instagram_Story_Reel_Editable_Template.pptx",
+    "VALIDA_Facebook_Editable_Template.pptx",
+    "VALIDA_TikTok_Editable_Template.pptx",
+    "VALIDA_YouTube_Editable_Template.pptx"
+  ],
+  "release_readiness_pack": {
+    "version": "1.0",
+    "files": [
+      "07_GOVERNANCE/RELEASE_READINESS_v1.0/VALIDA_Six_Workstreams_Release_Readiness_Tracker.xlsx",
+      "07_GOVERNANCE/RELEASE_READINESS_v1.0/VALIDA_Six_Workstreams_Completion_Report.docx"
+    ],
+    "scope": [
+      "fonts/licences",
+      "editable templates",
+      "governance",
+      "rights register",
+      "legal/claims review",
+      "print production"
+    ],
+    "status": "WORKING PACK - pending source evidence, named approvals and supplier proofs"
+  },
+  "font_packages": {
+    "Space Grotesk": {
+      "status": "received",
+      "archive": "SpaceGrotesk_Complete.zip",
+      "license": "SIL Open Font License 1.1 included",
+      "formats": [
+        "OTF",
+        "TTF",
+        "WOFF",
+        "WOFF2",
+        "EOT"
+      ],
+      "files": 33
+    },
+    "IBM Plex Sans": {
+      "status": "received and extracted",
+      "note": "48 main-family font files and OFL notice are present; IBM Plex Sans Condensed is supplementary and not approved as VALIDA primary family."
+    }
+  },
+  "typography_assets": {
+    "Space Grotesk": {
+      "status": "received and added in v1.3",
+      "source_archive": "SpaceGrotesk_Complete.zip"
+    },
+    "IBM Plex Sans": {
+      "status": "received, ZIP integrity checked, extracted and SHA-256 registered in v1.4",
+      "source_archive": "IBM-Plex-Sans-Full-Version (1).zip",
+      "main_family_font_files": 48,
+      "condensed_family_font_files": 42,
+      "ofl_files": [
+        "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans/OFL.txt",
+        "02_FONTS/IBM_Plex_Sans/Desktop Fonts/IBM Plex Sans Condensed/OFL.txt"
+      ],
+      "note": "IBM Plex Sans Condensed retained as supplied supplementary family; not approved as VALIDA primary family."
+    }
+  },
+  "v1_4_lock": {
+    "locked": true,
+    "archive_sha256": "96c4286e2dcb5788334d6a160e918f41abcef245d924d5238c1f22c040373000",
+    "record": "07_GOVERNANCE/LOCK_RECORD_v1.4.json"
+  },
+  "template_export_qa": {
+    "status": "technical export QA passed; visual/channel approval pending",
+    "report": "07_GOVERNANCE/TEMPLATE_QA_v1.0/TEMPLATE_EXPORT_QA_REPORT.md"
+  },
+  "template_visual_qa_v1_1": {
+    "status": "partial; report font fallback and final owner sign-off open",
+    "report": "07_GOVERNANCE/TEMPLATE_QA_v1.1/TEMPLATE_VISUAL_QA_REPORT.md"
+  },
+  "template_visual_qa_v1_2": {
+    "status": "all four templates export locally; owner sign-off and Microsoft Office/device validation pending",
+    "report": "07_GOVERNANCE/TEMPLATE_QA_v1.1/TEMPLATE_VISUAL_QA_REPORT.md"
+  },
+  "approval_status_v1_3": {
+    "technical_qa": "approved within local LibreOffice export and visual review scope",
+    "brand_owner": "pending",
+    "legal_claims": "pending",
+    "rights": "pending",
+    "target_channel_device": "pending",
+    "signoff_register": "07_GOVERNANCE/TEMPLATE_QA_v1.1/VALIDA_Approval_and_Signoff_Register.xlsx"
+  },
+  "locked_historical_manual_baseline": "VALIDA_Brand_Application_Manual_v1.92_FINAL.pdf",
+  "governance_roles": {
+    "brand_owner": "Shervin Fallahdoust",
+    "brand_owner_authority": "Final authority for brand policy, logo masters, exceptions and public release decisions",
+    "co_administrator": "Saeed",
+    "co_administrator_access": "Full repository access: view, create, edit, organize and manage all files and folders including governance, archives, masters, templates and approved assets",
+    "authority_note": "Repository access parity does not transfer Brand Owner authority; no second approval is required for decisions within Brand Owner authority."
+  },
+  "release_status": {
+    "repository": "FINAL DIGITAL INTEGRATED — controlled handover package",
+    "manual": "v2.0 FINAL DIGITAL INTEGRATED (144 pages)",
+    "visual_baseline": "v1.92 FINAL — original 131 pages preserved unchanged",
+    "withdrawn_revision": "v1.99 FINAL DIGITAL — withdrawn for visual inconsistency; archived for traceability",
+    "public_release": "CONDITIONAL — applicable rights, claims/legal review and live-channel QA remain unverified",
+    "physical_production": "OUT OF SCOPE — no print/physical production authorization"
+  },
+  "manual_status": "v2.0 FINAL DIGITAL INTEGRATED — v1.92 visual baseline preserved; 13-page controlled digital addendum appended; evidence limitations remain explicit",
+  "last_updated": "2026-12-01",
+  "final_audit": {
+    "revision": "2.16 FINAL DIGITAL INTEGRATED",
+    "manual_page_count": 144,
+    "baseline_pages_preserved": 131,
+    "addendum_pages": 13,
+    "baseline_visual_integrity": "all 131 pages pixel-identical at 0.35x render comparison",
+    "status": "Digital scope integrated for controlled handover; evidence limitations disclosed",
+    "physical_production": "excluded"
+  },
+  "scope": {
+    "included": "Digital Brand System: identity rules, digital tokens, messaging, editable digital/social templates, governance and repository handover",
+    "excluded": [
+      "physical print",
+      "packaging",
+      "signage",
+      "merchandise",
+      "large-format production",
+      "supplier specifications",
+      "signed physical proofs"
+    ]
+  },
+  "final_release_record": "07_GOVERNANCE/FINAL_RELEASE_RECORD_v2.16.md",
+  "restoration_qa": "07_GOVERNANCE/RESTORATION_INTEGRATION_QA_v2.0.md"
+}

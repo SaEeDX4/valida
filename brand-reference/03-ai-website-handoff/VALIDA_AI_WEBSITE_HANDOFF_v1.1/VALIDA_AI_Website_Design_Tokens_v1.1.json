@@ -1,0 +1,180 @@
+{
+  "document": {
+    "title": "VALIDA AI Website Implementation Handoff",
+    "version": "1.1",
+    "status": "Implementation brief; not a change to the locked Brand Manual",
+    "prepared_date": "2026-12-03",
+    "brand_owner": "Shervin",
+    "developer_handoff_recipient": "Saeed",
+    "website": "CyberValida.com",
+    "controlling_manual": "VALIDA_Brand_Application_Manual_v2.0_FINAL_LOCKED.pdf",
+    "repository_checkpoint": "VALIDA_Brand_Asset_Repository_v2.21_FINAL_LOCKED.zip"
+  },
+  "source_hierarchy": [
+    "Locked Brand Manual v2.0 FINAL (including approved pagination and the two approved DO NOT logo-use examples on pages 4 and 99)",
+    "This AI Website Implementation Handoff v1.1 for website-specific implementation guidance",
+    "Approved original logo masters and supplied font packages in the locked repository",
+    "Website wireframe as a structural starter only, not a finished design or authority to invent content"
+  ],
+  "brand": {
+    "promise": "Less complexity. More control.",
+    "preferred_homepage_headline": "Secure systems. Deliberate engineering.",
+    "positioning": "Security belongs in the architecture.",
+    "engineering_statement": "Precision over noise.",
+    "supporting_statement": "Build for the system you need to trust.",
+    "company_short_description": "Valida is a Lithuanian technology company focused on cybersecurity, secure technology, and security engineering.",
+    "voice": [
+      "Confident",
+      "Technical",
+      "Precise",
+      "Modern",
+      "Restrained"
+    ],
+    "copy_rules": [
+      "Use specific, supportable statements.",
+      "Avoid hype, sensationalism, fearmongering and absolute security guarantees.",
+      "Do not invent clients, case studies, project results, certifications, assurance reports, offices, partnerships, awards, company scale, operating history or technical capabilities.",
+      "Do not present a focus area as a commercially available service until scope, delivery resources and current availability are established and Brand Owner-verified.",
+      "Mark unverified content as a placeholder and do not publish it."
+    ]
+  },
+  "logo": {
+    "rules": [
+      "Use only approved original transparent logo masters.",
+      "Use white/silver master on approved dark backgrounds.",
+      "Use black master on approved light backgrounds.",
+      "Preserve complete artwork, original proportions and blue V.",
+      "Never stretch, compress, rotate, crop, recolor, add effects, rebuild from text or insert a tagline/descriptor inside the artwork.",
+      "Do not use the traced SVG/PDF derivatives as certified production vectors; their production fidelity is not certified."
+    ],
+    "assets": {
+      "dark_background_white_logo": "01_MASTERS/LOGO/ORIGINAL_RASTER/VALIDA_Logo_White_BlueV_No_CyberSecurity_2x.png",
+      "light_background_black_logo": "01_MASTERS/LOGO/ORIGINAL_RASTER/VALIDA_Logo_Black_BlueV_No_CyberSecurity_2x.png",
+      "svg_derivatives_note": "01_MASTERS/LOGO/SVG/ (traced derivatives; not certified production vectors)"
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "Space Grotesk",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "usage": "Headings, page titles, campaign statements"
+    },
+    "body_ui": {
+      "family": "IBM Plex Sans",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "usage": "Body copy, navigation, forms, tables, labels"
+    },
+    "rules": [
+      "Use supplied web font files and map the authorized weights explicitly.",
+      "Do not use IBM Plex Sans Condensed as a primary brand typeface.",
+      "Do not synthesize bold or silently substitute another family.",
+      "After any font loading change, retest wrapping, line-height and responsive layout."
+    ],
+    "font_assets": {
+      "space_grotesk_web": "02_FONTS/SpaceGrotesk/Fonts/WEB/fonts/",
+      "ibm_plex_sans_web": "02_FONTS/IBM_Plex_Sans/Web Fonts/IBM Plex Sans/",
+      "license": "Retain the supplied SIL Open Font License notices."
+    }
+  },
+  "colors": {
+    "canvas": "#05070A",
+    "surface_1": "#0E151D",
+    "surface_2": "#121B25",
+    "surface_3": "#16212D",
+    "text_primary": "#F4F7FA",
+    "text_secondary": "#B6C0CC",
+    "text_muted": "#7E8997",
+    "border": "#BED2E6",
+    "accent": "#087EF7",
+    "link": "#66B3FF",
+    "success": "#39C993",
+    "warning": "#E8B34D",
+    "danger": "#FF667C",
+    "legacy_not_for_active_ui": "#328FFF"
+  },
+  "layout_and_components": {
+    "known_requirements": [
+      "Use a predictable 12-column desktop content grid.",
+      "Align navigation, headline, body copy and primary action to the same grid.",
+      "Use up to four primary navigation links and one contact action.",
+      "Hero order: navigation; concise category/service context; one value headline; supporting copy; one verb-led primary CTA; verified proof only.",
+      "Desktop hero concept: two columns, copy plus one relevant product/technical visual, one focal point.",
+      "On mobile, reflow rather than shrink; stack copy before image; keep primary action visible; prevent horizontal scrolling.",
+      "Vary page rhythm by purpose; do not repeat identical card layouts on every page."
+    ],
+    "component_states": {
+      "buttons": [
+        "Primary",
+        "Secondary",
+        "Text action"
+      ],
+      "forms": [
+        "Default",
+        "Focus",
+        "Error",
+        "Disabled",
+        "Success (only after actual success)"
+      ],
+      "feedback": [
+        "Visible keyboard focus",
+        "Text labels for success/error/status; never color alone"
+      ],
+      "interaction_sequence_for_consequential_flows": [
+        "Discover",
+        "Configure",
+        "Review",
+        "Confirm"
+      ]
+    },
+    "not_specified_do_not_invent": [
+      "Exact breakpoints",
+      "Grid gutters and outer margins",
+      "Spacing scale beyond what is explicitly stated in the controlling manual",
+      "Border radii, shadows and animation timings",
+      "Exact icon library",
+      "Final sitemap and page count",
+      "Final service catalogue and commercial availability"
+    ]
+  },
+  "homepage": {
+    "known_structure": [
+      "Navigation",
+      "Eyebrow/category context",
+      "Preferred headline: Secure systems. Deliberate engineering.",
+      "Supporting copy that explains audience, problem and scope",
+      "One primary verb-led CTA",
+      "Verified proof only",
+      "Sections such as benefits, how it works, focus areas or resources only where content is verified",
+      "Contact"
+    ],
+    "wireframe_file": "03_TEMPLATES/VALIDA_Website_Landing_Page_Editable_Wireframe.pptx",
+    "wireframe_status": "Editable structural starter with placeholders; not approved final copy, not a finished visual composition"
+  },
+  "publication_gate": [
+    "Brand Owner approves final content and claims.",
+    "Service scope and commercial availability are verified.",
+    "Contact details and form destination are verified.",
+    "Logo and font assets are the approved supplied files.",
+    "Responsive tests completed at mobile, tablet and desktop widths.",
+    "Keyboard navigation and visible focus tested.",
+    "Contrast reviewed; status is never conveyed by color alone.",
+    "Links and forms tested; do not show success unless action actually completed.",
+    "Third-party media rights documented.",
+    "Screenshots, test notes, final URL, version, date, known limitations and approver recorded."
+  ],
+  "owner_decisions_required": [
+    "Which services are actually offered now and exact scope/delivery model",
+    "Approved customer marks, case studies, metrics, certifications, partnerships, awards or outcomes (if any)",
+    "Official email, phone, address/location and contact form destination",
+    "Final sitemap and final page copy",
+    "Any additional technical capability claims"
+  ]
+}

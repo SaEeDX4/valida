@@ -1,0 +1,86 @@
+{
+  "pack": "VALIDA AI Website Handoff v1.1",
+  "source_manual": "Locked v2.0 FINAL",
+  "entries": [
+    {
+      "path": "AI_BUILD_INSTRUCTIONS_CLAUDE_CHATGPT.md",
+      "size_bytes": 4355,
+      "sha256": "ca2cfd96693d1f17820ae01bd91585c76beda164691e3de93a772d74ca77776c"
+    },
+    {
+      "path": "LOCKED_BRAND_MANUAL_v2.0_FINAL.pdf",
+      "size_bytes": 22571450,
+      "sha256": "28b947f57415d30b50253469e37b5fa6f00d2eacc9a57949d057df38267c11df"
+    },
+    {
+      "path": "README_FOR_SAEED.md",
+      "size_bytes": 1681,
+      "sha256": "ebd603f7733872427860f51232e6f25553f569e13115938a624532a40d13957d"
+    },
+    {
+      "path": "REFERENCE_ASSETS/FONTS/IBM_Plex_Sans/IBMPlexSans-Medium.woff2",
+      "size_bytes": 43820,
+      "sha256": "dcb8e3d4b7a7e13989ef45d324aff6d8837c0bcab2d4324cc972465a4370fbb8"
+    },
+    {
+      "path": "REFERENCE_ASSETS/FONTS/IBM_Plex_Sans/IBMPlexSans-Regular.woff2",
+      "size_bytes": 41676,
+      "sha256": "8de9c59bcaccf712f61ee446fa5473eba517ed7f9c566bd87066bfac1fdc1cb5"
+    },
+    {
+      "path": "REFERENCE_ASSETS/FONTS/IBM_Plex_Sans/IBMPlexSans-SemiBold.woff2",
+      "size_bytes": 43812,
+      "sha256": "6b675a8439427ed6c1e71ca3ed616c17467a00b303bbd57f9a7a95eb68fafa94"
+    },
+    {
+      "path": "REFERENCE_ASSETS/FONTS/IBM_Plex_Sans/OFL.txt",
+      "size_bytes": 4456,
+      "sha256": "0fc74640fdcd67c036e1fced58d7e4478897a333cd92b981115a3e324337577f"
+    },
+    {
+      "path": "REFERENCE_ASSETS/FONTS/Space_Grotesk/OFL.txt",
+      "size_bytes": 4216,
+      "sha256": "5134a4aedeef9cf7db7aa28babceaf4f3c89ca3ef5b556d4c701acfd2b402437"
+    },
+    {
+      "path": "REFERENCE_ASSETS/FONTS/Space_Grotesk/SpaceGrotesk-Regular.woff2",
+      "size_bytes": 39028,
+      "sha256": "b3451ee4882242c2c34ce70af304733310ecf0f7c15747b6ccf9dac4b3069136"
+    },
+    {
+      "path": "REFERENCE_ASSETS/LOGO_MASTERS/VALIDA_Logo_Black_BlueV_No_CyberSecurity_2x.png",
+      "size_bytes": 224620,
+      "sha256": "69649a140b85bfe9a9cf4ae31cdcc6b0a40083e991648472af938c4e1c900a56"
+    },
+    {
+      "path": "REFERENCE_ASSETS/LOGO_MASTERS/VALIDA_Logo_White_BlueV_No_CyberSecurity_2x.png",
+      "size_bytes": 184753,
+      "sha256": "856ac03d4ad6a0ce134b32cc87d2639795222dd179de679b26f0e28abd53434b"
+    },
+    {
+      "path": "REFERENCE_ASSETS/WEBSITE_WIREFRAME/VALIDA_Website_Landing_Page_Editable_Wireframe.pptx",
+      "size_bytes": 29349,
+      "sha256": "d6d3644a2e9b8a188468e001708f275e2de4f2aa5e1373cb4aaae97ff346a6f9"
+    },
+    {
+      "path": "VALIDA_AI_Website_Design_Development_Handoff_v1.1.docx",
+      "size_bytes": 41247,
+      "sha256": "29ab55a3713de10aa245e8b714e4339d74efdc2fd9cd6d68d9f9b70630aa08b4"
+    },
+    {
+      "path": "VALIDA_AI_Website_Design_Development_Handoff_v1.1.pdf",
+      "size_bytes": 36123,
+      "sha256": "761572fad41d50044d30b7efe8abebc8a25db62550f3a0b4da0cb7e46ec0bcc4"
+    },
+    {
+      "path": "VALIDA_AI_Website_Design_Tokens_v1.1.json",
+      "size_bytes": 7842,
+      "sha256": "5833570cff7c74159a510ccedbe15a3e0ba56704760c1b527aa524a210368037"
+    },
+    {
+      "path": "VALIDA_Web_Tokens_v1.1.css",
+      "size_bytes": 2309,
+      "sha256": "7b4dfd1554f093699d108d44ccdfdcfa5f3987ddda667dbed7fef919c72a4f1c"
+    }
+  ]
+}

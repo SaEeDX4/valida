@@ -283,7 +283,7 @@ export function grossForEmployee(emp: Employee): { gross: number; hours: number 
   return { gross: emp.monthlySalary ?? 0, hours: null };
 }
 
-function computeLine(
+export function computeLine(
   emp: Employee,
   period: string,
   hoursWorked: number | null,
@@ -453,8 +453,11 @@ export interface StoreState {
   readNotificationIds: string[];
 }
 
-interface StoreApi extends StoreState {
+export interface StoreApi extends StoreState {
   ready: boolean;
+  /** True when backed by the real API (production build); demo tooling
+   *  (role switcher, demo bank states, reset) is hidden in that mode. */
+  production?: boolean;
   login: (userId: string) => void;
   logout: () => void;
   createRun: (period: string, opts?: { offCycle?: boolean }) => PayrollRun;
@@ -483,7 +486,13 @@ interface StoreApi extends StoreState {
   resetDemo: () => void;
 }
 
-const StoreCtx = createContext<StoreApi | null>(null);
+/** The full demo seed state — used by the production seed command to load
+ *  the same dataset into MongoDB (PRODUCTION-SPEC Phase 2 migration). */
+export function buildSeedState(): StoreState {
+  return initialState();
+}
+
+export const StoreCtx = createContext<StoreApi | null>(null);
 const STORAGE_KEY = "valida-dashboard-v2";
 
 function initialState(): StoreState {

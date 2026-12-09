@@ -2,6 +2,7 @@
 import { TAX_RULE_REGISTER, LT_2026 } from "@/lib/payroll/rules";
 import { eur } from "@/lib/format";
 import { Card, PageHeader, Pill, Icon } from "@/components/ui";
+import UsersAdmin from "@/components/UsersAdmin";
 
 function RuleRow({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
@@ -22,6 +23,7 @@ export default function SettingsPage() {
       <PageHeader title="Tax Rules & Settings"
         sub="The versioned Tax Rule Register. Rates are configuration with a source and a validity period — never constants buried in code. This page is read-only: registering a new version is a controlled, audited change." />
 
+      <UsersAdmin />
       {TAX_RULE_REGISTER.map((rs) => (
         <Card key={rs.id} className="mb-4 overflow-hidden">
           <div className="flex flex-wrap items-center gap-3 border-b border-[#BED2E6]/10 bg-[#121B25] px-6 py-4 text-[#F4F7FA]">
@@ -71,9 +73,9 @@ export default function SettingsPage() {
           <Icon name="bank" size={20} className="text-[#087EF7]" />
           <div className="flex-1">
             <div className="font-semibold tracking-wide">Bank connection — Revolut Business (go-live)</div>
-            <div className="text-[12px] text-[#7E8997]">This build runs on a labelled demo dataset. The steps below are what management must do to connect the real account — the dashboard code needs no redesign, only configuration.</div>
+            <div className="text-[12px] text-[#7E8997]">The dashboard is built for the real Revolut API (read-only key + Ed25519 signing). Until management creates the key, the Bank page honestly shows “Not connected” and no figures. The steps below are what management must do.</div>
           </div>
-          <Pill tone="amber">Demo data</Pill>
+          <Pill tone="amber">Not connected</Pill>
         </div>
         <div className="grid gap-x-10 px-6 py-2 lg:grid-cols-2">
           <div className="divide-y divide-[#BED2E6]/10">
@@ -94,7 +96,7 @@ export default function SettingsPage() {
       <Card className="p-5">
         <h2 className="text-[15px] font-semibold text-[#F4F7FA]">System settings (production)</h2>
         <div className="mt-2 grid gap-3 text-[13px] leading-relaxed text-[#B6C0CC] sm:grid-cols-2">
-          <div className="flex gap-2"><Icon name="shield" size={15} className="mt-0.5 shrink-0 text-[#087EF7]" />MFA is mandatory for every role in production (passkey/TOTP — never SMS). This local build uses a clearly-marked demo role switcher instead.</div>
+          <div className="flex gap-2"><Icon name="shield" size={15} className="mt-0.5 shrink-0 text-[#087EF7]" />Sign-in is invite-only: Argon2id passwords, mandatory TOTP MFA (never SMS), server-side sessions with device revocation.</div>
           <div className="flex gap-2"><Icon name="lock" size={15} className="mt-0.5 shrink-0 text-[#087EF7]" />Payroll runs as a separate subsystem with its own database, keys, logs and encrypted backups — hosted in the EEA only.</div>
           <div className="flex gap-2"><Icon name="users" size={15} className="mt-0.5 shrink-0 text-[#087EF7]" />Roles: Super Admin · Finance · Manager · Employee Self-Service. There is deliberately no accountant role — the system is autonomous, and legal responsibility for filings stays with the company.</div>
           <div className="flex gap-2"><Icon name="scroll" size={15} className="mt-0.5 shrink-0 text-[#087EF7]" />Every settings or rule change is versioned and written to the audit log with before/after values.</div>

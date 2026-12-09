@@ -1,7 +1,12 @@
 "use client";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { USERS, useStore } from "@/lib/store";
 import { Avatar, Icon } from "@/components/ui";
+import AuthShell, { AUTH_BUTTON, AUTH_ERROR, AUTH_INPUT, AUTH_LABEL } from "@/components/AuthShell";
+import { apiFetch, ApiError, clearCsrf } from "@/lib/apiClient";
+
+const DEMO = process.env.NEXT_PUBLIC_APP_MODE === "demo";
 
 const ROLE_BLURB: Record<string, string> = {
   "Super Admin": "Full access — people, payroll, approvals, audit, settings.",
@@ -10,13 +15,11 @@ const ROLE_BLURB: Record<string, string> = {
   Employee: "Self-service — only your own payslips and records.",
 };
 
-export default function LoginPage() {
+function DemoLogin() {
   const { login } = useStore();
   const router = useRouter();
-
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#05070A] px-4 py-10">
-      {/* ambient background — official accent at low intensity on the brand canvas */}
       <div className="pointer-events-none absolute -left-40 -top-40 h-[480px] w-[480px] rounded-full bg-[#087EF7]/20 blur-[130px]" />
       <div className="pointer-events-none absolute -bottom-48 -right-32 h-[520px] w-[520px] rounded-full bg-[#66B3FF]/10 blur-[140px]" />
       <div className="pointer-events-none absolute inset-0 opacity-[0.04]"
@@ -24,7 +27,6 @@ export default function LoginPage() {
 
       <div className="relative w-full max-w-[430px]">
         <div className="mb-7 flex flex-col items-center text-center text-[#F4F7FA]">
-          {/* Official Valida logo master (white on dark) — intact, never redrawn */}
           <img src="/brand/valida-logo-white.png" alt="VALIDA" className="h-[194px] w-auto" />
           <p className="mt-4 text-sm text-[#B6C0CC]">Management Console — sign in to continue</p>
         </div>
@@ -60,4 +62,56 @@ export default function LoginPage() {
       </div>
     </div>
   );
+}
+
+function ProductionLogin() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    clearCsrf();
+    try {
+      const res = await apiFetch<{ mfaEnrolled: boolean }>("/api/auth/login", { method: "POST", body: { email, password } });
+      router.push(res.mfaEnrolled ? "/login/mfa" : "/login/mfa?enroll=1");
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Sign-in failed. Please retry.");
+      setBusy(false);
+    }
+  };
+
+  return (
+    <AuthShell>
+      <form onSubmit={submit}>
+        {error && (
+          <div className={AUTH_ERROR} role="alert">
+            <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
+        <div className="mb-4">
+          <label className={AUTH_LABEL} htmlFor="email">Email</label>
+          <input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className={AUTH_INPUT} placeholder="you@cybervalida.com" />
+        </div>
+        <div className="mb-6">
+          <label className={AUTH_LABEL} htmlFor="password">Password</label>
+          <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className={AUTH_INPUT} placeholder="Your password" />
+        </div>
+        <button type="submit" disabled={busy} className={AUTH_BUTTON}>{busy ? "Signing in…" : "Sign in"}</button>
+        <p className="mt-4 text-center text-[12px] leading-relaxed text-[#7E8997]">
+          Accounts are invite-only. After your password, a 6-digit authenticator
+          code is required — MFA is mandatory for every role.
+        </p>
+      </form>
+    </AuthShell>
+  );
+}
+
+export default function LoginPage() {
+  return DEMO ? <DemoLogin /> : <ProductionLogin />;
 }

@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/bank/layout,_N_T_/bank/page,_N_T_/bank"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/9de951ff4b49e35ca740b3ee15eb93d2a94eceadb8622bf57dce2a2eaaaf9238/$/bank",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/bank/page"
+    },
+    "isFallback": false
+  }
+}

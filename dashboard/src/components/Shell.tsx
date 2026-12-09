@@ -64,7 +64,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const bellRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const isLogin = pathname === "/login";
+  const isLogin = pathname === "/login" || pathname.startsWith("/login/") || pathname === "/accept-invite";
 
   useEffect(() => {
     if (ready && !user && !isLogin) router.replace("/login");
@@ -192,7 +192,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <p className="hidden px-5 pb-4 pt-2 text-[10.5px] leading-relaxed text-[#7E8997] lg:block">
-            Local demo build — sample data only. Real authentication &amp; database arrive with production integration.
+            {store.production ? "Production build — real accounts, server-side data. Every action is written to the audit log." : "Local demo build — sample data only. Real authentication & database arrive with production integration."}
           </p>
         </aside>
 
@@ -287,10 +287,17 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                     className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[13px] text-[#B6C0CC] transition hover:bg-[#16212D] hover:text-[#F4F7FA]">
                     <Icon name="command" size={15} className="text-[#7E8997]" /> Keyboard shortcuts
                   </button>
-                  <button onClick={() => { store.resetDemo(); setMenuOpen(false); router.push("/login"); }}
-                    className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[13px] text-[#B6C0CC] transition hover:bg-[#16212D] hover:text-[#F4F7FA]">
-                    <Icon name="refresh" size={15} className="text-[#7E8997]" /> Reset demo data
-                  </button>
+                  {store.production ? (
+                    <button onClick={() => { setMenuOpen(false); router.push("/settings/security"); }}
+                      className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[13px] text-[#B6C0CC] transition hover:bg-[#16212D] hover:text-[#F4F7FA]">
+                      <Icon name="shield" size={15} className="text-[#7E8997]" /> Devices &amp; password
+                    </button>
+                  ) : (
+                    <button onClick={() => { store.resetDemo(); setMenuOpen(false); router.push("/login"); }}
+                      className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[13px] text-[#B6C0CC] transition hover:bg-[#16212D] hover:text-[#F4F7FA]">
+                      <Icon name="refresh" size={15} className="text-[#7E8997]" /> Reset demo data
+                    </button>
+                  )}
                   <button onClick={() => { logout(); setMenuOpen(false); router.push("/login"); }}
                     className="flex w-full items-center gap-2.5 border-t border-[#BED2E6]/10 px-4 py-2.5 text-left text-[13px] text-[#B6C0CC] transition hover:bg-[#16212D] hover:text-[#F4F7FA]">
                     <Icon name="logout" size={15} className="text-[#7E8997]" /> Sign out
@@ -348,7 +355,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                     <Icon name="logout" size={17} className="text-[#7E8997]" /> Sign out
                   </button>
                   <p className="px-2.5 pb-1 pt-2 text-[10.5px] leading-relaxed text-[#7E8997]">
-                    Local demo build — sample data only. Real authentication &amp; database arrive with production integration.
+                    {store.production ? "Production build — real accounts, server-side data. Every action is written to the audit log." : "Local demo build — sample data only. Real authentication & database arrive with production integration."}
                   </p>
                 </div>
               </div>

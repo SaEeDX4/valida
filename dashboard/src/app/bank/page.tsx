@@ -103,13 +103,43 @@ export default function BankPage() {
   if (user?.role === "Employee") return <Restricted what="The bank module" />;
 
   const conn = bank.connection;
+
+  if (conn.status === "not-connected") {
+    return (
+      <div>
+        <PageHeader title="Bank — Revolut Business"
+          sub="Read-only connection to the company bank. The system never moves money." />
+        <Card className="p-6">
+          <div className="flex items-start gap-3.5">
+            <span className="rounded-xl bg-[#E8B34D]/12 p-2.5 text-[#E8B34D] ring-1 ring-inset ring-[#E8B34D]/30"><Icon name="bank" size={19} /></span>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-[15.5px] font-semibold text-[#F4F7FA]">Not connected — no bank figures are shown</h2>
+              <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-[#B6C0CC]">
+                This console never displays invented or sample bank data. Balances, transactions and reconciliation
+                appear only after a real read-only Revolut Business API key is configured by management and the
+                first sync completes. Payroll continues to work without the bank connection — funding checks and
+                reconciliation simply stay unavailable until then.
+              </p>
+              <div className="mt-4 grid gap-2.5 text-[12.5px] leading-relaxed text-[#B6C0CC] sm:grid-cols-2">
+                <div className="flex gap-2"><Icon name="check" size={14} className="mt-0.5 shrink-0 text-[#39C993]" />Revolut plan Grow or higher, admin enables API access</div>
+                <div className="flex gap-2"><Icon name="check" size={14} className="mt-0.5 shrink-0 text-[#39C993]" />Read-only key: Accounts / Transactions / Counterparties — Read; everything else None</div>
+                <div className="flex gap-2"><Icon name="check" size={14} className="mt-0.5 shrink-0 text-[#39C993]" />Fresh Ed25519 signing pair for production; key + private key stored only as server secrets</div>
+                <div className="flex gap-2"><Icon name="check" size={14} className="mt-0.5 shrink-0 text-[#39C993]" />Webhook registered for transaction events; first sync verified against the Revolut app</div>
+              </div>
+              <p className="mt-4 text-[12px] text-[#7E8997]">Full step-by-step: Settings → “Bank connection — Revolut Business (go-live)”.</p>
+            </div>
+          </div>
+        </Card>
+      </div>
+    );
+  }
   const applyView = (v: ViewDef) => { setViewId(v.id); setFilters({ ...v.filters }); setPage(0); setSelection(new Set()); };
   const patchFilters = (patch: Partial<LedgerFilters>) => { setFilters((f) => ({ ...f, ...patch })); setViewId("custom"); setPage(0); };
 
   const refresh = () => {
     setLoading(true);
     store.refreshBankSync();
-    setTimeout(() => { setLoading(false); toast.show("Bank sync refreshed — balances and the ledger are up to date."); }, 650);
+    setTimeout(() => { setLoading(false); if (!store.production) toast.show("Bank sync refreshed — balances and the ledger are up to date."); }, 650);
   };
 
   const exportCsv = (rows: LedgerRow[], name: string) => {
@@ -139,7 +169,7 @@ export default function BankPage() {
         action={
           <div className="flex items-center gap-2">
             <div className="relative">
-              <GhostButton onClick={() => setMenuOpen((o) => !o)}><Icon name="sliders" size={15} /> Demo states</GhostButton>
+              {!store.production && <GhostButton onClick={() => setMenuOpen((o) => !o)}><Icon name="sliders" size={15} /> Demo states</GhostButton>}
               {menuOpen && (
                 <div className="absolute right-0 top-[calc(100%+6px)] z-40 w-64 rounded-xl bg-[#121B25] py-1.5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.8)] ring-1 ring-[#BED2E6]/15">
                   <p className="px-3.5 py-2 text-[11px] leading-relaxed text-[#7E8997]">Demo tooling — preview the designed connection states. Every state is labelled in the UI when active.</p>
@@ -162,7 +192,7 @@ export default function BankPage() {
       <div className="mb-4 flex flex-wrap items-center gap-2.5">
         <Pill tone={conn.status === "connected" ? "green" : conn.status === "auth-expired" ? "red" : "amber"}>
           <span className={`h-1.5 w-1.5 rounded-full ${conn.status === "connected" ? "bg-[#39C993]" : conn.status === "auth-expired" ? "bg-[#FF667C]" : "bg-[#E8B34D]"}`} />
-          {conn.status === "connected" ? "Connected — demo dataset" : conn.status === "auth-expired" ? "Authorisation expired" : "Sync may be stale"}
+          {conn.status === "connected" ? (store.production ? `Connected — Revolut (${conn.environment})` : "Connected — demo dataset") : conn.status === "auth-expired" ? "Authorisation expired" : "Sync may be stale"}
         </Pill>
         <span className="text-[12.5px] text-[#7E8997]">
           Source: {conn.sourceLabel} · Last synced {timeAgo(conn.lastSyncAt)} ({fmtDateTime(conn.lastSyncAt)}) · Read-only key — the dashboard can never initiate payments.

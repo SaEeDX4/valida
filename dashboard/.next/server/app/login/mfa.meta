@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/login/layout,_N_T_/login/mfa/layout,_N_T_/login/mfa/page,_N_T_/login/mfa"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/6dd78a8e3c5d16ed8c91faac198fb4afb8b38e0d950419235dc262366bd75976/$/login/mfa",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/login/mfa/page"
+    },
+    "isFallback": false
+  }
+}

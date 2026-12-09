@@ -1,0 +1,1 @@
+"use strict";(()=>{var a={};a.id=6183,a.ids=[6183],a.modules={12518:a=>{a.exports=require("mongodb")},45957:(a,b,c)=>{async function d(){{let{registerNode:a}=await c.e(8810).then(c.bind(c,88810));await a()}}c.r(b),c.d(b,{register:()=>d})}};var b=require("./webpack-runtime.js");b.C(a);var c=b(b.s=45957);module.exports=c})();

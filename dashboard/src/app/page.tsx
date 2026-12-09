@@ -163,7 +163,7 @@ export default function DashboardHome() {
         </div>
         <div className="flex items-center gap-2">
           <Pill tone="blue"><Icon name="shield" size={12} />RuleSet {LT_2026.id} v{LT_2026.version} active</Pill>
-          <Pill tone="slate">Local demo data</Pill>
+          <Pill tone="slate">{store.production ? "Live server data" : "Local demo data"}</Pill>
         </div>
       </div>
 
@@ -193,18 +193,20 @@ export default function DashboardHome() {
 
       {/* Tier 1 — KPI strip with breakdowns */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi icon="bank" label="Cash position" value={eur(totalCash)}
-          sub={<>Across {bank.accounts.length} accounts · as of {timeAgo(bank.connection.lastSyncAt)} · demo data</>}
+        <Kpi icon="bank" label="Cash position" value={store.production && bank.connection.status === "not-connected" ? "—" : eur(totalCash)}
+          sub={store.production && bank.connection.status === "not-connected"
+            ? <>Bank not connected — no figures until the Revolut key is configured</>
+            : <>Across {bank.accounts.length} accounts · as of {timeAgo(bank.connection.lastSyncAt)}{store.production ? "" : " · demo data"}</>}
           breakdown={[
             ...bank.accounts.map((a) => ({ label: `${a.name} (${a.currency})`, value: `${money(a.balance, a.currency)}${a.currency !== "EUR" ? ` ≈ ${eur(toEur(a.balance, a.currency))}` : ""}` })),
-            { label: "Converted at indicative demo rates (GBP 1.17, USD 0.92)", value: "" },
+            { label: store.production ? "Converted at indicative rates (GBP 1.17 · USD 0.92)" : "Converted at indicative demo rates (GBP 1.17, USD 0.92)", value: "" },
           ]} />
         <Kpi icon="wallet" label={totals ? `${periodLabel(period)} net pay` : `${periodLabel(period)} net pay (est.)`}
           value={eur(totals ? totals.net : estNet)}
           sub={<>Total employer cost {eur(totals ? totals.totalCost : estimate.reduce((a, r) => a + r.totalEmployerCost, 0))}</>}
           breakdown={employees.map((e, i) => ({ label: `${e.firstName} ${e.lastName}`, value: eur(run ? run.lines.find((l) => l.employeeId === e.id)?.result.net ?? 0 : estimate[i].net) }))} />
         <Kpi icon="calendar" label="Next pay date" value={fmtDate(payDate.toISOString().slice(0, 10))}
-          sub={<>{daysUntil(payDate)} days away · {funded ? <span className="text-[#39C993]">Funded — EUR {eur(eurBalance)}</span> : <span className="text-[#FF667C]">Shortfall {eur(fundingNeed - eurBalance)}</span>}</>}
+          sub={<>{daysUntil(payDate)} days away · {store.production && bank.connection.status === "not-connected" ? <span className="text-[#B6C0CC]">Bank not connected — funding unknown</span> : funded ? <span className="text-[#39C993]">Funded — EUR {eur(eurBalance)}</span> : <span className="text-[#FF667C]">Shortfall {eur(fundingNeed - eurBalance)}</span>}</>}
           breakdown={[
             { label: "Net pay due", value: eur(fundingNeed) },
             ...bank.accounts.filter((a) => a.currency === "EUR").map((a) => ({ label: `${a.name} balance`, value: eur(a.balance) })),
@@ -262,7 +264,7 @@ export default function DashboardHome() {
             <h2 className="font-display text-[15px] font-semibold text-[#F4F7FA]">Cash — {periodLabel(period)}</h2>
             <Link href="/bank" className="text-[12.5px] font-semibold text-[#66B3FF] hover:underline">Bank →</Link>
           </div>
-          <p className="text-[12px] text-[#7E8997]">EUR accounts · completed transactions · demo data</p>
+          <p className="text-[12px] text-[#7E8997]">EUR accounts · completed transactions{store.production ? "" : " · demo data"}</p>
           <div className="mt-3 grid grid-cols-3 gap-2 text-center">
             <div><div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#7E8997]">In</div><div className="mt-1 text-[14px] font-semibold tabular-nums text-[#F4F7FA]">{eur(monthTotals.moneyIn)}</div></div>
             <div><div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#7E8997]">Out</div><div className="mt-1 text-[14px] font-semibold tabular-nums text-[#F4F7FA]">{eur(monthTotals.moneyOut)}</div></div>

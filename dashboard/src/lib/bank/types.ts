@@ -17,7 +17,7 @@ export interface BankConnection {
   provider: "revolut";
   /** "demo" in the local build — labelled as such everywhere it matters. */
   environment: "demo" | "sandbox" | "production";
-  status: "connected" | "syncing" | "stale" | "auth-expired" | "error";
+  status: "connected" | "syncing" | "stale" | "auth-expired" | "error" | "not-connected";
   /** ISO timestamp of the last successful sync. */
   lastSyncAt: string;
   /** Human label of the sync source, e.g. "Demo dataset" / "Revolut Business API". */

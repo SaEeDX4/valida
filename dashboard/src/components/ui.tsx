@@ -39,6 +39,7 @@ const P: Record<string, React.ReactNode> = {
   info: (<><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5" /><circle cx="12" cy="8" r="0.6" fill="currentColor" /></>),
   command: (<><path d="M9 9V6.5A2.5 2.5 0 1 0 6.5 9H9ZM9 9v6M9 15v2.5A2.5 2.5 0 1 1 6.5 15H9ZM15 9h2.5A2.5 2.5 0 1 0 15 6.5V9ZM15 9v6M15 15h-6M15 15v2.5a2.5 2.5 0 1 0 2.5-2.5H15Z" /></>),
   flag: (<><path d="M5 21V4" /><path d="M5 4.5c4-2 7 2 12 0v9c-5 2-8-2-12 0" /></>),
+  menu: (<><path d="M4 7h16M4 12h16M4 17h16" /></>),
 };
 
 export function Icon({ name, size = 20, className = "" }: { name: string; size?: number; className?: string }) {

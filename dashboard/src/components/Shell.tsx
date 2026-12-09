@@ -29,6 +29,26 @@ function pageTitle(pathname: string): string {
   return "Overview";
 }
 
+/* Shield emblem for the mobile top bar — the shield region of the official
+   stacked master, shown through a CSS window (overflow hidden). The master
+   file itself is never altered, cropped on disk, recoloured or redrawn;
+   only its display window changes. Measured on the shipped PNG
+   (1792×1136 canvas): shield artwork occupies x 580–1218, y 2–756, with a
+   clean empty band (y 757–876) separating it from the wordmark, so the
+   window frames exactly the shield and nothing else. Owner-directed
+   2026-12-08 (small screens show the mark alone); flagged for the Brand
+   Owner's confirmation in BRAND-AUDIT.md §8. BRAND-005's shield-only
+   minimum is ≥24 px height — rendered here at 32 px. */
+function ShieldMark({ height = 32 }: { height?: number }) {
+  return (
+    <span className="relative block shrink-0 overflow-hidden" style={{ height, width: (height * 639) / 755 }} aria-hidden>
+      <img src="/brand/valida-logo-white.png" alt=""
+        className="absolute max-w-none"
+        style={{ width: `${(1792 / 639) * 100}%`, left: `${(-580 / 639) * 100}%`, top: `${(-2 / 755) * 100}%` }} />
+    </span>
+  );
+}
+
 const SEVERITY_ICON: Record<string, string> = { danger: "text-[#FF667C]", warning: "text-[#E8B34D]", info: "text-[#66B3FF]", success: "text-[#39C993]" };
 
 export default function Shell({ children }: { children: React.ReactNode }) {
@@ -40,6 +60,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const bellRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -57,11 +78,20 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       const typing = target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPaletteOpen((o) => !o); }
       else if (e.key === "?" && !typing) { e.preventDefault(); setShortcutsOpen(true); }
-      else if (e.key === "Escape") { setBellOpen(false); setMenuOpen(false); }
+      else if (e.key === "Escape") { setBellOpen(false); setMenuOpen(false); setDrawerOpen(false); }
     };
     window.addEventListener("keydown", fn);
     return () => window.removeEventListener("keydown", fn);
   }, []);
+
+  // Drawer follows route changes and locks body scroll while open.
+  useEffect(() => { setDrawerOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [drawerOpen]);
 
   // Close dropdowns on outside click.
   useEffect(() => {
@@ -127,10 +157,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       ? { dot: "bg-[#FF667C]", text: "Bank · Action needed" }
       : { dot: "bg-[#E8B34D]", text: "Bank · Check sync" };
 
-  const navLink = (item: NavItem) => {
+  const navLink = (item: NavItem, onNavigate?: () => void) => {
     const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
     return (
-      <Link key={item.href} href={item.href}
+      <Link key={item.href} href={item.href} onClick={onNavigate}
         className={`group flex items-center gap-2.5 whitespace-nowrap rounded-lg px-2.5 py-[7px] text-[13.5px] font-medium transition ${
           active ? "bg-[#087EF7]/15 text-[#F4F7FA] ring-1 ring-[#087EF7]/25" : "text-[#B6C0CC] hover:bg-[#BED2E6]/8 hover:text-[#F4F7FA]"
         }`}>
@@ -157,7 +187,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             {nav.map((g) => (
               <div key={g.title}>
                 <div className="px-2.5 pb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#7E8997]">{g.title}</div>
-                <div className="flex flex-col gap-0.5">{g.items.map(navLink)}</div>
+                <div className="flex flex-col gap-0.5">{g.items.map((i) => navLink(i))}</div>
               </div>
             ))}
           </nav>
@@ -168,21 +198,21 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
         {/* Main column */}
         <div className="flex min-w-0 flex-1 flex-col">
-          {/* Mobile brand band (manual: no cropped/shield-only lockup exists, so
-              the stacked master rides at the 140px provisional floor). */}
-          <div className="border-b border-[#BED2E6]/10 bg-[#0E151D] lg:hidden print:hidden">
-            <div className="flex justify-center px-4 pb-1 pt-4">
-              <img src="/brand/valida-logo-white.png" alt="VALIDA" className="h-[97px] w-auto" />
+          {/* Top bar — ONE row at every width (research: agent-header-ux.md).
+              Mobile (56px): menu · shield emblem only · page title · search
+              icon · bell · avatar. Desktop (64px): title · palette field ·
+              bank chip · bell · user. No brand band, no pill nav, no stacked
+              search row — navigation lives in the drawer below lg. */}
+          <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-[#BED2E6]/10 bg-[#05070A]/92 px-3 backdrop-blur sm:px-6 lg:h-16 lg:gap-3 lg:px-8 print:hidden">
+            <div className="flex shrink-0 items-center gap-1 lg:hidden">
+              <button onClick={() => setDrawerOpen(true)} aria-label="Open navigation"
+                className="-ml-1.5 rounded-lg p-2.5 text-[#B6C0CC] transition hover:bg-[#BED2E6]/10 hover:text-[#F4F7FA]">
+                <Icon name="menu" size={21} />
+              </button>
+              <ShieldMark height={32} />
             </div>
-            <nav className="flex gap-1 overflow-x-auto px-3 pb-3" aria-label="Main">
-              {nav.flatMap((g) => g.items).map(navLink)}
-            </nav>
-          </div>
-
-          {/* Top bar — 64px: title · search · bank chip · bell · user (Azure/M3). */}
-          <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-[#BED2E6]/10 bg-[#05070A]/92 px-4 backdrop-blur sm:px-6 lg:px-8 print:hidden">
-            <h1 className="hidden shrink-0 font-display text-[17px] font-semibold tracking-tight text-[#F4F7FA] md:block">{pageTitle(pathname)}</h1>
-            <div className="flex flex-1 justify-center px-2">
+            <h1 className="min-w-0 flex-1 truncate font-display text-[15.5px] font-semibold tracking-tight text-[#F4F7FA] lg:flex-none lg:text-[17px]">{pageTitle(pathname)}</h1>
+            <div className="hidden flex-1 justify-center px-2 sm:flex">
               <button onClick={() => setPaletteOpen(true)}
                 className="flex h-9 w-full max-w-[420px] items-center gap-2.5 rounded-lg bg-[#0E151D] px-3 text-[13px] text-[#7E8997] ring-1 ring-[#BED2E6]/12 transition hover:ring-[#BED2E6]/25">
                 <Icon name="search" size={15} />
@@ -190,8 +220,12 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 <kbd className="rounded bg-[#16212D] px-1.5 py-0.5 font-mono text-[10px] ring-1 ring-[#BED2E6]/15">⌘K</kbd>
               </button>
             </div>
+            <button onClick={() => setPaletteOpen(true)} aria-label="Search or command"
+              className="shrink-0 rounded-lg p-2.5 text-[#B6C0CC] transition hover:bg-[#BED2E6]/10 hover:text-[#F4F7FA] sm:hidden">
+              <Icon name="search" size={19} />
+            </button>
             {user.role !== "Employee" && (
-              <Link href="/bank" className="hidden shrink-0 items-center gap-2 rounded-full bg-[#0E151D] py-1.5 pl-3 pr-3.5 text-[12px] font-medium text-[#B6C0CC] ring-1 ring-[#BED2E6]/12 transition hover:text-[#F4F7FA] sm:flex">
+              <Link href="/bank" className="hidden shrink-0 items-center gap-2 rounded-full bg-[#0E151D] py-1.5 pl-3 pr-3.5 text-[12px] font-medium text-[#B6C0CC] ring-1 ring-[#BED2E6]/12 transition hover:text-[#F4F7FA] md:flex">
                 <span className={`h-2 w-2 rounded-full ${bankChip.dot}`} /> {bankChip.text}
               </Link>
             )}
@@ -265,6 +299,61 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               )}
             </div>
           </header>
+
+          {/* Mobile navigation drawer — the SAME grouped navigation as the
+              sidebar (M3/Fluent many-destination pattern), full-height with
+              large rows; replaces the old horizontal pill strip. */}
+          {drawerOpen && (
+            <div className="fixed inset-0 z-50 lg:hidden print:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
+              <button aria-label="Close navigation" onClick={() => setDrawerOpen(false)}
+                className="absolute inset-0 h-full w-full cursor-default bg-[#05070A]/70 backdrop-blur-[2px]" />
+              <div className="absolute inset-y-0 left-0 flex w-[280px] max-w-[85vw] flex-col bg-[#0E151D] shadow-[24px_0_48px_-12px_rgba(0,0,0,0.8)] ring-1 ring-[#BED2E6]/15">
+                <div className="flex items-start justify-between px-5 pb-1 pt-5">
+                  <div>
+                    {/* Full lockup belongs to brand surfaces like this drawer
+                        head — at the manual's 140px provisional floor. */}
+                    <img src="/brand/valida-logo-white.png" alt="VALIDA" className="h-[97px] w-auto" />
+                    <div className="mt-2.5 text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#7E8997]">Management Console</div>
+                  </div>
+                  <button onClick={() => setDrawerOpen(false)} aria-label="Close navigation"
+                    className="-mr-2 rounded-lg p-2.5 text-[#B6C0CC] transition hover:bg-[#BED2E6]/10 hover:text-[#F4F7FA]">
+                    <Icon name="x" size={19} />
+                  </button>
+                </div>
+                <div className="px-3 pt-3">
+                  <button onClick={() => { setDrawerOpen(false); setPaletteOpen(true); }}
+                    className="flex h-10 w-full items-center gap-2.5 rounded-lg bg-[#121B25] px-3 text-[13px] text-[#7E8997] ring-1 ring-[#BED2E6]/12 transition hover:ring-[#BED2E6]/25">
+                    <Icon name="search" size={15} />
+                    <span className="flex-1 text-left">Search or command…</span>
+                  </button>
+                </div>
+                <nav className="nice-scroll flex flex-1 flex-col gap-4 overflow-y-auto px-3 py-4" aria-label="Main">
+                  {nav.map((g) => (
+                    <div key={g.title}>
+                      <div className="px-2.5 pb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#7E8997]">{g.title}</div>
+                      <div className="flex flex-col gap-0.5">{g.items.map((i) => navLink(i, () => setDrawerOpen(false)))}</div>
+                    </div>
+                  ))}
+                </nav>
+                <div className="border-t border-[#BED2E6]/10 px-3 py-3">
+                  <div className="flex items-center gap-2.5 px-2 pb-2">
+                    <Avatar name={user.name} size={30} />
+                    <span className="min-w-0 text-left">
+                      <span className="block truncate text-[12.5px] font-semibold leading-tight text-[#F4F7FA]">{user.name}</span>
+                      <span className="block text-[10.5px] leading-tight text-[#7E8997]">{user.role}</span>
+                    </span>
+                  </div>
+                  <button onClick={() => { logout(); setDrawerOpen(false); router.push("/login"); }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] font-medium text-[#B6C0CC] transition hover:bg-[#BED2E6]/8 hover:text-[#F4F7FA]">
+                    <Icon name="logout" size={17} className="text-[#7E8997]" /> Sign out
+                  </button>
+                  <p className="px-2.5 pb-1 pt-2 text-[10.5px] leading-relaxed text-[#7E8997]">
+                    Local demo build — sample data only. Real authentication &amp; database arrive with production integration.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
 
           <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
         </div>

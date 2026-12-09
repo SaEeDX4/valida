@@ -119,9 +119,11 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
 
   let lastGroup = "";
   return (
-    <div className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh] print:hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div className="fixed inset-0 z-[60] flex items-start justify-center sm:px-4 sm:pt-[12vh] print:hidden" role="dialog" aria-modal="true" aria-label="Command palette">
       <button aria-label="Close" onClick={onClose} className="absolute inset-0 h-full w-full cursor-default bg-[#05070A]/70 backdrop-blur-[2px]" />
-      <div className="relative w-full max-w-[560px] overflow-hidden rounded-2xl bg-[#121B25] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.85)] ring-1 ring-[#BED2E6]/20">
+      {/* Full-screen search view on compact widths (M3 search pattern);
+          the familiar centred modal from sm up. */}
+      <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#121B25] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.85)] ring-1 ring-[#BED2E6]/20 sm:h-auto sm:max-w-[560px] sm:rounded-2xl">
         <div className="flex items-center gap-3 border-b border-[#BED2E6]/10 px-4">
           <Icon name="search" size={18} className="shrink-0 text-[#7E8997]" />
           <input ref={inputRef} value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onKey}
@@ -130,7 +132,7 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
             aria-label="Search or command" />
           <kbd className="shrink-0 rounded-md bg-[#16212D] px-1.5 py-0.5 font-mono text-[10.5px] text-[#7E8997] ring-1 ring-[#BED2E6]/15">ESC</kbd>
         </div>
-        <div className="nice-scroll max-h-[46vh] overflow-y-auto p-2">
+        <div className="nice-scroll flex-1 overflow-y-auto p-2 sm:max-h-[46vh] sm:flex-none">
           {visible.length === 0 && (
             <p className="px-3 py-8 text-center text-[13px] text-[#7E8997]">No results for “{query}”. Try a name, a reference like PAY-2026-11, or an amount.</p>
           )}

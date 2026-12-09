@@ -13,15 +13,10 @@ import {
 } from "@/lib/filings";
 import { eur, periodLabel, fmtDate, daysUntil } from "@/lib/format";
 import { Card, PageHeader, Pill, StatusPill, PrimaryButton, GhostButton, Icon, Restricted } from "@/components/ui";
+import { useToast, downloadTextFile } from "@/components/Toast";
 
 function downloadXml(name: string, xml: string) {
-  const blob = new Blob([xml], { type: "application/xml;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  downloadTextFile(name, xml, "application/xml;charset=utf-8");
 }
 
 function CopyBlock({ label, text }: { label: string; text: string }) {
@@ -50,8 +45,7 @@ function CopyBlock({ label, text }: { label: string; text: string }) {
 
 export default function FilingsPage() {
   const { user, runs, employees, filings, generateFilings, setFilingStatus } = useStore();
-  const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const toast = useToast();
 
   if (user?.role === "Employee") return <Restricted what="Statutory filings" />;
 
@@ -59,15 +53,26 @@ export default function FilingsPage() {
 
   const doGenerate = (runId: string) => {
     const res = generateFilings(runId);
-    if (!res.ok) { setError(res.error ?? "Generation failed."); setNotice(null); }
-    else { setError(null); setNotice("Filings generated from the locked run figures. They are files only — submission happens in EDS/EDAS with the MD's e-signature."); }
+    if (!res.ok) toast.show(res.error ?? "Generation failed.");
+    else toast.show("Filings generated from the locked run figures. They are files only — submission happens in EDS/EDAS with the MD's e-signature.", { long: true });
   };
 
   const doStatus = (f: Filing, next: "uploaded" | "accepted", receiptNo?: string) => {
     const res = setFilingStatus(f.id, next, receiptNo);
-    if (!res.ok) { setError(res.error ?? "Status change failed."); setNotice(null); }
-    else { setError(null); setNotice(`${f.kind} for ${periodLabel(f.period)} → ${next}. Recorded in the audit log.`); }
+    if (!res.ok) toast.show(res.error ?? "Status change failed.");
+    else toast.show(`${f.kind} for ${periodLabel(f.period)} → ${next}. Recorded in the audit log.`);
   };
+
+  // KPI strip — deadlines and what is still owed, from the same records.
+  const openDeadlines = sortedRuns
+    .filter((r) => r.status === "locked")
+    .map((r) => ({ period: r.period, deadline: filingDeadlineForPeriod(r.period), accepted: filings.filter((f) => f.runId === r.id && f.status === "accepted").length }))
+    .filter((x) => x.accepted < 2)
+    .sort((a, b) => a.deadline.getTime() - b.deadline.getTime());
+  const nextDeadline = openDeadlines[0];
+  const outstanding = filings.filter((f) => f.status !== "accepted")
+    .reduce((a, f) => a + (f.kind === "GPM313" ? (f.gpmTotal ?? 0) : f.payableTotal), 0);
+  const acceptedCount = filings.filter((f) => f.status === "accepted").length;
 
   return (
     <div>
@@ -85,16 +90,35 @@ export default function FilingsPage() {
         </span>
       </div>
 
-      {error && (
-        <div className="mb-4 flex items-start gap-2.5 rounded-2xl bg-[#FF667C]/10 px-4 py-3.5 text-sm text-[#FF667C] ring-1 ring-[#FF667C]/25">
-          <Icon name="alert" size={16} className="mt-0.5 shrink-0" /> {error}
-        </div>
-      )}
-      {notice && (
-        <div className="mb-4 flex items-start gap-2.5 rounded-2xl bg-[#39C993]/10 px-4 py-3.5 text-sm text-[#39C993] ring-1 ring-[#39C993]/25">
-          <Icon name="check" size={16} className="mt-0.5 shrink-0" /> {notice}
-        </div>
-      )}
+      <div className="mb-4 grid gap-4 sm:grid-cols-3">
+        <Card className="relative overflow-hidden p-5">
+          <div className="absolute inset-x-0 top-0 h-[3px] opacity-90" style={{ background: "linear-gradient(90deg, #087EF7, #66B3FF)" }} />
+          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7E8997]">Next open deadline</div>
+          {nextDeadline ? (
+            <>
+              <div className="mt-2 font-display text-[20px] font-semibold leading-none text-[#F4F7FA]">{fmtDate(nextDeadline.deadline.toISOString().slice(0, 10))}</div>
+              <div className="mt-2 text-[12px] text-[#B6C0CC]">{periodLabel(nextDeadline.period)} filings · {daysUntil(nextDeadline.deadline)} days left</div>
+            </>
+          ) : (
+            <>
+              <div className="mt-2 font-display text-[20px] font-semibold leading-none text-[#39C993]">All accepted</div>
+              <div className="mt-2 text-[12px] text-[#B6C0CC]">Every generated filing has an acceptance receipt recorded.</div>
+            </>
+          )}
+        </Card>
+        <Card className="relative overflow-hidden p-5">
+          <div className="absolute inset-x-0 top-0 h-[3px] opacity-90" style={{ background: "linear-gradient(90deg, #087EF7, #66B3FF)" }} />
+          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7E8997]">Filings accepted</div>
+          <div className="mt-2 font-display text-[20px] font-semibold leading-none text-[#F4F7FA]">{acceptedCount} of {filings.length}</div>
+          <div className="mt-2 text-[12px] text-[#B6C0CC]">Acceptance is proven only by the EDS/EDAS receipt number recorded on the filing.</div>
+        </Card>
+        <Card className="relative overflow-hidden p-5">
+          <div className="absolute inset-x-0 top-0 h-[3px] opacity-90" style={{ background: "linear-gradient(90deg, #087EF7, #66B3FF)" }} />
+          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7E8997]">Payable on open filings</div>
+          <div className="mt-2 font-display text-[20px] font-semibold leading-none tabular-nums text-[#F4F7FA]">{eur(outstanding)}</div>
+          <div className="mt-2 text-[12px] text-[#B6C0CC]">GPM + Sodra totals of filings not yet accepted — paid manually in Revolut.</div>
+        </Card>
+      </div>
 
       {sortedRuns.length === 0 ? (
         <Card className="p-10 text-center">

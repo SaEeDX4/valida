@@ -11,9 +11,21 @@ import { Card, Pill, StatusPill, Icon } from "@/components/ui";
  * name, figure or document appears here, by construction.
  */
 export default function MySpace() {
-  const { user, employees, runs, leaveRequests } = useStore();
+  const { user, employees, runs, leaveRequests, bank } = useStore();
   const emp = employees.find((e) => e.id === user?.employeeId);
   if (!user || !emp) return null;
+
+  // Bank confirmation for this employee's own payments only — computed from
+  // the same reconciliation the Bank page uses (locked runs vs bank ledger).
+  const bankStatusFor = (reference: string, amount: number): { label: string; tone: "green" | "amber" | "red" | "slate" } => {
+    const tx = bank.transactions.find((t) => t.reference === reference);
+    if (!tx) return { label: "Not yet seen in the bank", tone: "amber" };
+    if (tx.state === "declined" || tx.state === "failed") return { label: "Payment failed — contact the MD", tone: "red" };
+    if (tx.state === "pending" || tx.state === "created") return { label: "Payment on its way", tone: "amber" };
+    const paid = Math.abs(tx.legs.filter((l) => l.amount < 0).reduce((a, l) => a + l.amount, 0));
+    if (Math.abs(paid - amount) > 0.005) return { label: `Bank shows ${eur(paid)} — differs from payslip`, tone: "red" };
+    return { label: "Confirmed in the bank", tone: "green" };
+  };
 
   const issued = runs
     .filter((r) => r.status === "approved" || r.status === "locked")
@@ -133,11 +145,13 @@ export default function MySpace() {
               {issued.map((run) => {
                 const line = myLine(run.id);
                 if (!line) return null;
+                const bs = run.status === "locked" ? bankStatusFor(line.paymentReference, line.result.net) : null;
                 return (
                   <div key={run.id} className="flex flex-wrap items-center gap-3 py-3">
                     <div className="min-w-[130px] flex-1">
                       <div className="text-sm font-semibold text-[#F4F7FA]">{periodLabel(run.period)}</div>
                       <div className="font-mono text-[11.5px] text-[#7E8997]">{line.paymentReference}</div>
+                      {bs && <div className="mt-1"><Pill tone={bs.tone}>{bs.label}</Pill></div>}
                     </div>
                     <StatusPill status={run.status} />
                     <div className="text-right">

@@ -1,10 +1,46 @@
 export function eur(n: number): string {
+  return money(n, "EUR");
+}
+
+/** Currency-aware money formatting — one formatter for every currency so a
+ *  figure reads identically wherever it appears (NN/g consistency rule). */
+export function money(n: number, currency: string): string {
   return new Intl.NumberFormat("lt-LT", {
     style: "currency",
-    currency: "EUR",
+    currency,
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(n);
+}
+
+/** Plain number with LT grouping, 2dp — for table cells where the currency
+ *  is carried by the column/account context. */
+export function num(n: number): string {
+  return new Intl.NumberFormat("lt-LT", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(n);
+}
+
+export function fmtDateTime(iso: string): string {
+  return new Date(iso).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+/** "2 min ago" / "3 h ago" / a date beyond a day — for sync timestamps. */
+export function timeAgo(iso: string, now: Date = new Date()): string {
+  const secs = Math.max(0, Math.round((now.getTime() - new Date(iso).getTime()) / 1000));
+  if (secs < 60) return "just now";
+  const mins = Math.round(secs / 60);
+  if (mins < 60) return `${mins} min ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs} h ago`;
+  return fmtDateTime(iso);
 }
 
 export function maskIban(iban: string): string {

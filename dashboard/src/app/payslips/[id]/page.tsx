@@ -148,6 +148,24 @@ export default function PayslipDetail({ params }: { params: Promise<{ id: string
           </p>
         </div>
       </div>
+
+      {/* Formula breakdown — every figure on the paper, traced (Stripe pattern) */}
+      <div className="mt-4 rounded-2xl bg-[#121B25] p-5 ring-1 ring-[#BED2E6]/10 print:hidden">
+        <h2 className="font-display text-[15px] font-semibold text-[#F4F7FA]">How this net was calculated</h2>
+        <p className="mt-0.5 text-[12.5px] text-[#7E8997]">The same decomposition the payroll engine computed — no figure on the payslip is unexplained.</p>
+        <div className="mt-3 space-y-1.5 font-mono text-[12.5px] leading-relaxed text-[#B6C0CC]">
+          <div className="flex justify-between gap-3"><span>Gross pay</span><span className="tabular-nums text-[#F4F7FA]">{eur(r.gross)}</span></div>
+          <div className="flex justify-between gap-3"><span>− NPD (tax-free allowance{emp.npdRequested ? ", on written request" : " — not applied"})</span><span className="tabular-nums">{eur(r.npd)}</span></div>
+          <div className="flex justify-between gap-3 border-t border-dashed border-[#BED2E6]/15 pt-1.5"><span>= Taxable income</span><span className="tabular-nums font-semibold text-[#F4F7FA]">{eur(r.taxableIncome)}</span></div>
+          <div className="flex justify-between gap-3"><span>− GPM (progressive 20/25/32% on annual taxable income)</span><span className="tabular-nums">{eur(r.gpm)}</span></div>
+          <div className="flex justify-between gap-3"><span>− Sodra VSD 12.52% × {eur(r.sodraBase)} base</span><span className="tabular-nums">{eur(r.sodraVsd)}</span></div>
+          <div className="flex justify-between gap-3"><span>− Sodra PSD 6.98% × {eur(r.sodraBase)} base</span><span className="tabular-nums">{eur(r.sodraPsd)}</span></div>
+          {r.sodraPillarII > 0 && <div className="flex justify-between gap-3"><span>− Pillar II 3.00%</span><span className="tabular-nums">{eur(r.sodraPillarII)}</span></div>}
+          <div className="flex justify-between gap-3 border-t border-dashed border-[#BED2E6]/15 pt-1.5"><span>= Net pay</span><span className="tabular-nums font-semibold text-[#39C993]">{eur(r.net)}</span></div>
+          <div className="flex justify-between gap-3 pt-1"><span>+ Employer Sodra {(r.employerRate * 100).toFixed(2)}% (company cost, not a deduction)</span><span className="tabular-nums">{eur(r.employerSodra)}</span></div>
+          <div className="flex justify-between gap-3"><span>= Total cost to Valida</span><span className="tabular-nums font-semibold text-[#F4F7FA]">{eur(r.totalEmployerCost)}</span></div>
+        </div>
+      </div>
     </div>
   );
 }

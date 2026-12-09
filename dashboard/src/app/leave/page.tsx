@@ -10,6 +10,7 @@ import {
 } from "@/lib/leave";
 import { fmtDate } from "@/lib/format";
 import { Card, PageHeader, Pill, StatusPill, PrimaryButton, GhostButton, Icon, Avatar } from "@/components/ui";
+import { useToast } from "@/components/Toast";
 
 const inputCls =
   "w-full rounded-xl bg-[#05070A] px-3.5 py-2.5 text-sm text-[#F4F7FA] ring-1 ring-[#BED2E6]/20 placeholder:text-[#7E8997] focus:outline-none focus:ring-2 focus:ring-[#087EF7]";
@@ -17,13 +18,14 @@ const labelCls = "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1
 
 export default function LeavePage() {
   const { user, employees, leaveRequests, createLeaveRequest, decideLeaveRequest } = useStore();
-  const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const toast = useToast();
   const [formKey, setFormKey] = useState(0);
+  const [statusFilter, setStatusFilter] = useState("");
 
   const isEmployee = user?.role === "Employee";
   const visibleEmployees = isEmployee ? employees.filter((e) => e.id === user?.employeeId) : employees;
-  const visibleRequests = leaveRequests.filter((r) => visibleEmployees.some((e) => e.id === r.employeeId));
+  const visibleRequests = leaveRequests.filter((r) =>
+    visibleEmployees.some((e) => e.id === r.employeeId) && (!statusFilter || r.status === statusFilter));
   const year = new Date().getFullYear();
 
   const empName = (id: string) => {
@@ -41,18 +43,17 @@ export default function LeavePage() {
       endDate: String(fd.get("endDate") ?? ""),
       note: String(fd.get("note") ?? ""),
     });
-    if (!res.ok) { setError(res.error ?? "Request failed."); setNotice(null); }
+    if (!res.ok) toast.show(res.error ?? "Request failed.");
     else {
-      setError(null);
-      setNotice(`Request ${res.request?.id} created and sent for a manager decision. Every step is written to the audit log.`);
+      toast.show(`Request ${res.request?.id} created and sent for a manager decision. Every step is written to the audit log.`);
       setFormKey((k) => k + 1);
     }
   };
 
   const decide = (id: string, decision: "approved" | "rejected") => {
     const res = decideLeaveRequest(id, decision);
-    if (!res.ok) { setError(res.error ?? "Decision failed."); setNotice(null); }
-    else { setError(null); setNotice(`Request ${id} ${decision}. Recorded in the audit log.`); }
+    if (!res.ok) toast.show(res.error ?? "Decision failed.");
+    else toast.show(`Request ${id} ${decision}. Recorded in the audit log.`);
   };
 
   return (
@@ -72,17 +73,6 @@ export default function LeavePage() {
           calculation arrives in a later phase and is never applied silently.
         </span>
       </div>
-
-      {error && (
-        <div className="mb-4 flex items-start gap-2.5 rounded-2xl bg-[#FF667C]/10 px-4 py-3.5 text-sm text-[#FF667C] ring-1 ring-[#FF667C]/25">
-          <Icon name="alert" size={16} className="mt-0.5 shrink-0" /> {error}
-        </div>
-      )}
-      {notice && (
-        <div className="mb-4 flex items-start gap-2.5 rounded-2xl bg-[#39C993]/10 px-4 py-3.5 text-sm text-[#39C993] ring-1 ring-[#39C993]/25">
-          <Icon name="check" size={16} className="mt-0.5 shrink-0" /> {notice}
-        </div>
-      )}
 
       {/* Balances */}
       <div className={`grid gap-4 ${isEmployee ? "max-w-xl" : "sm:grid-cols-2 xl:grid-cols-4"}`}>
@@ -164,7 +154,15 @@ export default function LeavePage() {
 
         {/* Requests */}
         <Card className="p-5 xl:col-span-2">
-          <h2 className="mb-3 text-[15px] font-semibold text-[#F4F7FA]">Requests</h2>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <h2 className="text-[15px] font-semibold text-[#F4F7FA]">Requests</h2>
+            <div className="ml-auto flex gap-1.5" role="group" aria-label="Status filter">
+              {([["", "All"], ["pending", "Pending"], ["approved", "Approved"], ["rejected", "Rejected"]] as const).map(([v, l]) => (
+                <button key={l} onClick={() => setStatusFilter(v)}
+                  className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ring-1 ring-inset transition ${statusFilter === v ? "bg-[#087EF7]/20 text-[#F4F7FA] ring-[#087EF7]/40" : "bg-[#0E151D] text-[#B6C0CC] ring-[#BED2E6]/15 hover:text-[#F4F7FA]"}`}>{l}</button>
+              ))}
+            </div>
+          </div>
           {visibleRequests.length === 0 ? (
             <p className="py-6 text-center text-sm text-[#7E8997]">No leave requests yet.</p>
           ) : (

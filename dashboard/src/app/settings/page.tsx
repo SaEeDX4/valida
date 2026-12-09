@@ -66,6 +66,31 @@ export default function SettingsPage() {
         </Card>
       ))}
 
+      <Card className="mb-4 overflow-hidden">
+        <div className="flex flex-wrap items-center gap-3 border-b border-[#BED2E6]/10 bg-[#121B25] px-6 py-4 text-[#F4F7FA]">
+          <Icon name="bank" size={20} className="text-[#087EF7]" />
+          <div className="flex-1">
+            <div className="font-semibold tracking-wide">Bank connection — Revolut Business (go-live)</div>
+            <div className="text-[12px] text-[#7E8997]">This build runs on a labelled demo dataset. The steps below are what management must do to connect the real account — the dashboard code needs no redesign, only configuration.</div>
+          </div>
+          <Pill tone="amber">Demo data</Pill>
+        </div>
+        <div className="grid gap-x-10 px-6 py-2 lg:grid-cols-2">
+          <div className="divide-y divide-[#BED2E6]/10">
+            <RuleRow label="1 · Plan" value="Grow or higher" note="API access is not included in the Free plan. An admin with full account access upgrades the plan." />
+            <RuleRow label="2 · Permission" value="Manage API" note="The person creating the key needs the 'Manage API' permission (Owner/Admin by default)." />
+            <RuleRow label="3 · Create the key (Mode A)" value="Read-only" note="API Console → New API key → name 'valida-dashboard' → scope strictly READ. Payments are never requested — the system structurally cannot move money." />
+            <RuleRow label="4 · Signing key" value="Ed25519 pair" note="Generate a fresh pair for production; the private key lives only in the server secret store, never in email, chat or this repo." />
+          </div>
+          <div className="divide-y divide-[#BED2E6]/10">
+            <RuleRow label="5 · IP allowlist + expiry" value="Server IPs · ≤ 12 months" note="Allowlist the dashboard server's egress IPs and set the shortest workable expiry. The Bank page surfaces 'Authorisation expired' the day the key stops working." />
+            <RuleRow label="6 · Webhooks" value="Transaction events" note="Register a webhook for TransactionCreated / TransactionStateChanged; a scheduled sync reconciles anything a webhook misses." />
+            <RuleRow label="7 · Sandbox first, then smoke test" value="Test → live" note="Run the full flow in the Revolut sandbox, then one read-only live sync and one reconciliation pass against a locked run before declaring it live." />
+            <RuleRow label="Legacy note" value="OAuth flow deprecated" note="The older OAuth/certificate connection flow is legacy — new connections use the API-key + Ed25519 signing model above." />
+          </div>
+        </div>
+      </Card>
+
       <Card className="p-5">
         <h2 className="text-[15px] font-semibold text-[#F4F7FA]">System settings (production)</h2>
         <div className="mt-2 grid gap-3 text-[13px] leading-relaxed text-[#B6C0CC] sm:grid-cols-2">

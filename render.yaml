@@ -198,3 +198,22 @@ services:
       # container, as ops/scanner/run.sh arranges.
       - key: RESUME_SCANNER_MONGODB_URI
         sync: false
+
+  # The management console: a self-contained Next.js application
+  # (dashboard/) — company administration and the autonomous payroll
+  # module. Demo-data build for management review; production auth and
+  # its own Atlas database arrive with the go-live phase, which will add
+  # its env vars here by name only, like the services above.
+  - type: web
+    name: valida-dashboard
+    runtime: node
+    region: frankfurt
+    plan: 0.5c-512mb
+    branch: main
+    rootDir: dashboard
+    buildCommand: PUPPETEER_SKIP_DOWNLOAD=true npm ci --include=dev && npm run build
+    startCommand: npx next start -p $PORT
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        sync: false

@@ -31,13 +31,12 @@ No colour, logo, font or layout decision may be invented outside this reference.
 - Fonts: **Space Grotesk** (display) + **IBM Plex Sans** (body/UI). IBM Plex Sans Condensed is supplementary, not a primary family.
 - Logo: use only the approved original masters (white master on dark, black master on light). **Never** redraw, recolour, distort, crop or add a tagline. The SVG / vector-PDF files are traced derivatives and are **not** certified production vectors.
 
-## Size & placement note (read this before assuming something is missing)
+## Completeness note
 
-The received package is ~197 MB. Almost all of that bulk is **ten ~22 MB copies/versions of the Brand Manual PDF** (current, working and archived versions across the components).
+**This folder contains the complete received package — every file, in full.** The text layer was placed first (2026-12-08); the complete tree, including all binary assets, was then committed by direct git push and verified file-by-file against `MANIFEST.sha256`.
 
-- All text, token, font, logo, template and governance files are committed here in full.
-- The ten large Brand Manual PDFs exceed what the GitHub API placement route accepts per file, so they are **represented by their SHA-256 hashes in `MANIFEST.sha256`** (paths under `01-brand-manual/`, `02-brand-asset-repository/…/BRAND_MANUAL/` and `03-ai-website-handoff/…/LOCKED_BRAND_MANUAL_v2.0_FINAL.pdf`). The canonical current manual is the 145-page file listed in `01-brand-manual/` in the manifest.
-- The two original ZIP archives are likewise represented by hash in `archives/README.md`; their extracted trees are committed here in full.
-- The original files are retained unchanged in the received package held by Saeed. If these PDFs are later moved here via Git LFS or a direct git push, update this note and the manifest accordingly.
+- All ten Brand Manual PDFs (current, working and archived versions, ~22 MB each) are committed at their package paths. The canonical current manual is the 145-page `01-brand-manual/VALIDA_Brand_Application_Manual_v2.0_FINAL_LOCKED_WITH_SITEMAP.pdf`.
+- The Handoff Pack ZIP is committed whole in `archives/`. The Asset Repository ZIP (154,917,007 bytes) exceeds GitHub's 100 MB single-file limit, so it is stored byte-exactly as two parts in `archives/` with reassembly instructions and the original SHA-256 — see `archives/README.md`. Its extracted tree is also committed in full under `02-brand-asset-repository/`.
+- Verify any file at any time against `MANIFEST.sha256`.
 
 Nothing in the locked brand content itself was altered during placement. All changes were organisational (this README, the manifest, audit notes and folder naming).
